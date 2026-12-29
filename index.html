@@ -1,0 +1,3916 @@
+<!DOCTYPE html>
+<html lang="pl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <meta name="theme-color" content="#0b1120" />
+  <title>Prawo Jazdy — Nauka i Egzamin Państwowy</title>
+  <style>
+    :root {
+      --bg: #0b1120;
+      --nav-bg: #111827;
+      --card: #162032;
+      --card-alt: #1e293b;
+      --input-bg: #0f172a;
+      --border: #2d3b52;
+      --text: #f1f5f9;
+      --muted: #94a3b8;
+      --blue: #2b59c3;
+      --blue-hover: #3b6ee0;
+      --blue-light: #60a5fa;
+      --yellow: #f5b800;
+      --yellow-hover: #ffd028;
+      --yellow-text: #0f172a;
+      --green: #15803d;
+      --green-bright: #22c55e;
+      --red: #dc2626;
+      --red-soft: #f87171;
+      --orange: #ea580c;
+      --slider-track: #334155;
+      --slider-fill: #2b59c3;
+      --slider-thumb: #f8fafc;
+      --font-sans: "Segoe UI", system-ui, -apple-system, BlinkMacSystemFont, Roboto, Arial, sans-serif;
+      --font-mono: Consolas, "SFMono-Regular", Menlo, Monaco, monospace;
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    html, body {
+      margin: 0;
+      padding: 0;
+      background: var(--bg);
+      color: var(--text);
+      font-family: var(--font-sans);
+      min-height: 100vh;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    button, input, select {
+      font-family: inherit;
+    }
+
+    button {
+      touch-action: manipulation;
+      cursor: pointer;
+    }
+
+    .hidden {
+      display: none !important;
+    }
+
+    /* TOP NAVBAR */
+    .top-nav {
+      background: var(--nav-bg);
+      border-bottom: 1px solid var(--border);
+      padding: 10px 16px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      position: sticky;
+      top: 0;
+      z-index: 50;
+    }
+
+    .nav-left {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      align-items: center;
+    }
+
+    .nav-btn {
+      background: var(--card-alt);
+      color: var(--text);
+      border: 0;
+      border-radius: 4px;
+      padding: 8px 14px;
+      font-size: 13px;
+      font-weight: 700;
+      transition: background 0.15s ease;
+    }
+
+    .nav-btn:hover {
+      background: #273549;
+    }
+
+    .nav-btn.active {
+      background: var(--blue);
+      color: #ffffff;
+    }
+
+    .nav-right {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .top-db-info {
+      font-size: 12px;
+      color: var(--muted);
+      margin-right: 4px;
+    }
+
+    .btn-sm {
+      border: 0;
+      border-radius: 4px;
+      padding: 6px 12px;
+      font-size: 12px;
+      font-weight: 600;
+    }
+
+    .btn-secondary {
+      background: var(--card-alt);
+      color: var(--text);
+    }
+
+    .btn-secondary:hover {
+      background: #29364a;
+    }
+
+    .btn-yellow {
+      background: var(--yellow);
+      color: var(--yellow-text);
+      font-weight: 700;
+    }
+
+    .btn-yellow:hover {
+      background: var(--yellow-hover);
+    }
+
+    .btn-blue {
+      background: var(--blue);
+      color: #ffffff;
+      font-weight: 700;
+    }
+
+    .btn-blue:hover {
+      background: var(--blue-hover);
+    }
+
+    .btn-red {
+      background: var(--red);
+      color: #ffffff;
+      font-weight: 700;
+    }
+
+    .btn-red:hover {
+      background: #ef4444;
+    }
+
+    .btn-outline-yellow {
+      background: var(--card);
+      color: var(--yellow);
+      border: 1px solid var(--yellow);
+      font-weight: 700;
+    }
+
+    .btn-outline-yellow:hover {
+      background: var(--card-alt);
+    }
+
+    .btn-outline-blue {
+      background: var(--card);
+      color: var(--blue-light);
+      border: 1px solid var(--blue);
+      font-weight: 700;
+    }
+
+    .btn-outline-blue:hover {
+      background: var(--card-alt);
+    }
+
+    .btn-outline-red {
+      background: var(--card);
+      color: var(--red-soft);
+      border: 1px solid var(--red-soft);
+      font-weight: 700;
+    }
+
+    .btn-outline-red:hover {
+      background: var(--card-alt);
+    }
+
+    /* MAIN LAYOUT */
+    .main-container {
+      max-width: 1440px;
+      margin: 0 auto;
+      padding: 16px 18px;
+    }
+
+    .card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 6px;
+      padding: 16px 20px;
+    }
+
+    .study-layout, .exam-run-layout {
+      display: flex;
+      gap: 16px;
+      align-items: flex-start;
+    }
+
+    .study-main, .exam-main {
+      flex: 1;
+      min-width: 0;
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+
+    .sidebar {
+      width: 310px;
+      flex-shrink: 0;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    /* BADGES */
+    .badges-row {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      margin-bottom: 12px;
+    }
+
+    .badges-left {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .badges-right {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .badge-label {
+      font-size: 12px;
+      color: var(--muted);
+    }
+
+    .badge-val {
+      background: var(--blue);
+      color: #ffffff;
+      font-size: 12px;
+      font-weight: 700;
+      padding: 3px 10px;
+      border-radius: 3px;
+      margin-right: 8px;
+    }
+
+    .pill {
+      font-size: 11px;
+      font-weight: 700;
+      padding: 4px 9px;
+      border-radius: 3px;
+      letter-spacing: 0.2px;
+    }
+
+    .pill-mode {
+      background: var(--card-alt);
+      color: var(--yellow);
+    }
+
+    .pill-unsolved {
+      background: var(--card-alt);
+      color: var(--muted);
+    }
+
+    .pill-correct {
+      background: #14532d;
+      color: #86efac;
+    }
+
+    .pill-wrong {
+      background: #7f1d1d;
+      color: #fca5a5;
+    }
+
+    /* MEDIA PLAYER BOX 640x360 */
+    .media-box {
+      width: 100%;
+      max-width: 640px;
+      margin-bottom: 14px;
+    }
+
+    .media-stage {
+      position: relative;
+      width: 100%;
+      aspect-ratio: 16 / 9;
+      background: #000000;
+      overflow: hidden;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      border-radius: 3px;
+    }
+
+    .media-stage img,
+    .media-stage video {
+      width: 100%;
+      height: 100%;
+      object-fit: contain;
+      background: #000000;
+      display: block;
+    }
+
+    .media-stage video.exam-locked {
+      pointer-events: none;
+      user-select: none;
+    }
+
+    .media-placeholder {
+      padding: 16px;
+      text-align: center;
+      font-size: 14px;
+      line-height: 1.45;
+      color: var(--muted);
+      white-space: pre-line;
+    }
+
+    .media-play-overlay {
+      position: absolute;
+      inset: 0;
+      background: rgba(11, 17, 32, 0.72);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      z-index: 5;
+    }
+
+    .media-ctrl-bar {
+      background: var(--card-alt);
+      padding: 6px 10px;
+      margin-top: 4px;
+      border-radius: 3px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 6px;
+    }
+
+    .media-status {
+      font-size: 11px;
+      font-weight: 700;
+      color: var(--muted);
+      word-break: break-all;
+      flex: 1;
+      min-width: 140px;
+    }
+
+    .media-actions {
+      display: flex;
+      gap: 6px;
+      align-items: center;
+      flex-shrink: 0;
+    }
+
+    .media-btn {
+      border: 0;
+      border-radius: 3px;
+      padding: 4px 10px;
+      font-size: 11px;
+      font-weight: 700;
+      color: #ffffff;
+    }
+
+    /* QUESTION TEXT & ANSWERS */
+    .question-text {
+      font-size: 18px;
+      font-weight: 700;
+      line-height: 1.42;
+      margin: 4px 0 16px 0;
+      white-space: pre-wrap;
+    }
+
+    .answers-yn {
+      display: flex;
+      justify-content: center;
+      gap: 28px;
+      padding: 4px 0;
+    }
+
+    .btn-yn {
+      background: var(--blue);
+      color: #ffffff;
+      border: 0;
+      border-radius: 4px;
+      font-size: 16px;
+      font-weight: 700;
+      padding: 12px 16px;
+      min-width: 160px;
+      transition: background 0.12s ease, transform 0.06s ease;
+    }
+
+    .btn-yn:hover {
+      background: var(--blue-hover);
+    }
+
+    .answers-abc {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .btn-abc {
+      background: var(--card-alt);
+      color: var(--text);
+      border: 0;
+      border-radius: 4px;
+      text-align: left;
+      padding: 12px 14px;
+      font-size: 15px;
+      font-weight: 700;
+      line-height: 1.38;
+      transition: background 0.12s ease;
+    }
+
+    .btn-abc:hover {
+      background: var(--blue);
+      color: #ffffff;
+    }
+
+    .ans-selected-study {
+      background: #1d4ed8 !important;
+      color: #ffffff !important;
+    }
+
+    .ans-selected-exam {
+      background: var(--yellow) !important;
+      color: var(--yellow-text) !important;
+    }
+
+    .ans-correct {
+      background: var(--green) !important;
+      color: #ffffff !important;
+    }
+
+    .ans-wrong {
+      background: var(--red) !important;
+      color: #ffffff !important;
+    }
+
+    /* LEGAL CARD */
+    .legal-head {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+      margin-bottom: 8px;
+    }
+
+    .legal-title {
+      font-size: 20px;
+      font-weight: 700;
+      color: var(--blue-light);
+      margin: 0;
+    }
+
+    .check-result {
+      font-size: 14px;
+      font-weight: 700;
+    }
+
+    .legal-body {
+      font-size: 14px;
+      line-height: 1.5;
+      color: var(--muted);
+      white-space: pre-wrap;
+    }
+
+    .json-details-box {
+      background: var(--input-bg);
+      color: var(--text);
+      font-family: var(--font-mono);
+      font-size: 12px;
+      line-height: 1.5;
+      padding: 12px;
+      border-radius: 4px;
+      white-space: pre-wrap;
+      word-break: break-word;
+    }
+
+    /* SIDEBAR CONTROLS */
+    .side-btn-lg {
+      width: 100%;
+      border-radius: 4px;
+      padding: 11px 12px;
+      font-size: 14px;
+      text-align: center;
+    }
+
+    .side-btn-md {
+      width: 100%;
+      border-radius: 4px;
+      padding: 9px 12px;
+      font-size: 13px;
+      text-align: center;
+    }
+
+    .counter-box {
+      background: var(--blue);
+      color: #ffffff;
+      text-align: center;
+      font-size: 14px;
+      font-weight: 700;
+      padding: 7px 10px;
+      border-radius: 4px;
+    }
+
+    .slider-wrap {
+      padding: 8px 0 4px 0;
+    }
+
+    input[type="range"].q-slider {
+      -webkit-appearance: none;
+      appearance: none;
+      width: 100%;
+      height: 6px;
+      border-radius: 999px;
+      background: var(--slider-track);
+      outline: none;
+      cursor: pointer;
+    }
+
+    input[type="range"].q-slider::-webkit-slider-thumb {
+      -webkit-appearance: none;
+      appearance: none;
+      width: 16px;
+      height: 16px;
+      border-radius: 50%;
+      background: var(--slider-thumb);
+      border: 2px solid var(--blue-light);
+      cursor: pointer;
+    }
+
+    input[type="range"].q-slider::-moz-range-thumb {
+      width: 16px;
+      height: 16px;
+      border-radius: 50%;
+      background: var(--slider-thumb);
+      border: 2px solid var(--blue-light);
+      cursor: pointer;
+    }
+
+    .stack-gap-8 {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .checkbox-row {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      font-size: 12.5px;
+      cursor: pointer;
+      user-select: none;
+    }
+
+    .checkbox-row input {
+      accent-color: var(--blue);
+      width: 15px;
+      height: 15px;
+      cursor: pointer;
+    }
+
+    .input-dark, .select-dark {
+      background: var(--input-bg);
+      color: var(--text);
+      border: 1px solid var(--border);
+      border-radius: 4px;
+      padding: 6px 8px;
+      font-size: 12.5px;
+      width: 100%;
+    }
+
+    .input-dark:focus, .select-dark:focus {
+      outline: none;
+      border-color: var(--blue-light);
+    }
+
+    .inline-row {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .filter-grid {
+      display: grid;
+      grid-template-columns: 52px 1fr;
+      gap: 6px;
+      align-items: center;
+      font-size: 12px;
+      color: var(--muted);
+    }
+
+    .btn-row-2 {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 6px;
+    }
+
+    /* PROGRESS VIEW */
+    .page-title {
+      font-size: 24px;
+      font-weight: 700;
+      margin: 0 0 16px 0;
+    }
+
+    .kpi-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 12px;
+      margin-bottom: 16px;
+    }
+
+    .kpi-title {
+      font-size: 12.5px;
+      color: var(--muted);
+    }
+
+    .kpi-val {
+      font-size: 24px;
+      font-weight: 700;
+      margin: 6px 0 4px 0;
+    }
+
+    .kpi-sub {
+      font-size: 12px;
+      color: var(--muted);
+    }
+
+    .prog-bar-outer {
+      width: 100%;
+      height: 14px;
+      background: var(--input-bg);
+      border: 1px solid var(--border);
+      border-radius: 4px;
+      overflow: hidden;
+    }
+
+    .prog-bar-outer.sm {
+      height: 10px;
+    }
+
+    .prog-bar-inner {
+      height: 100%;
+      width: 0%;
+      transition: width 0.25s ease;
+    }
+
+    .split-2 {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 14px;
+      margin: 16px 0;
+    }
+
+    .breakdown-row {
+      margin-bottom: 10px;
+    }
+
+    .breakdown-lbl {
+      font-size: 12.5px;
+      color: var(--muted);
+      margin-bottom: 4px;
+    }
+
+    .quick-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    .quick-actions-left {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    /* EXAM SETUP & RUN & SUMMARY */
+    .exam-setup-wrap {
+      max-width: 920px;
+      margin: 24px auto;
+    }
+
+    .rules-box {
+      background: var(--card-alt);
+      border-radius: 4px;
+      padding: 16px 18px;
+      margin: 18px 0 22px 0;
+      font-size: 14px;
+      line-height: 1.6;
+    }
+
+    .rules-box div {
+      margin-bottom: 4px;
+    }
+
+    .timer-box {
+      background: var(--card-alt);
+      text-align: center;
+      font-family: var(--font-mono);
+      font-size: 26px;
+      font-weight: 700;
+      padding: 8px;
+      border-radius: 4px;
+    }
+
+    .timer-box.q-timer {
+      font-size: 24px;
+    }
+
+    .summary-header {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .summary-split {
+      display: flex;
+      gap: 14px;
+      margin-top: 14px;
+      align-items: flex-start;
+    }
+
+    .summary-list-card {
+      width: 470px;
+      flex-shrink: 0;
+      padding: 12px;
+    }
+
+    .summary-detail-card {
+      flex: 1;
+      min-width: 0;
+    }
+
+    .table-scroll {
+      max-height: 600px;
+      overflow: auto;
+      border: 1px solid var(--border);
+      border-radius: 4px;
+    }
+
+    table.dark-table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 12.5px;
+    }
+
+    table.dark-table th {
+      background: var(--card-alt);
+      color: var(--text);
+      text-align: center;
+      padding: 9px 8px;
+      position: sticky;
+      top: 0;
+      z-index: 2;
+      border-bottom: 1px solid var(--border);
+    }
+
+    table.dark-table td {
+      padding: 8px 8px;
+      border-bottom: 1px solid var(--border);
+      text-align: center;
+      cursor: pointer;
+    }
+
+    table.dark-table tbody tr:hover {
+      background: #233148;
+    }
+
+    table.dark-table tbody tr.selected {
+      background: var(--blue);
+      color: #ffffff;
+    }
+
+    .sum-answers-box {
+      background: var(--card-alt);
+      padding: 12px 14px;
+      border-radius: 4px;
+      font-size: 13.5px;
+      line-height: 1.55;
+      white-space: pre-wrap;
+      margin: 10px 0 14px 0;
+    }
+
+    /* LOADING OVERLAY & MODALS */
+    .overlay {
+      position: fixed;
+      inset: 0;
+      background: rgba(11, 17, 32, 0.82);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 18px;
+      z-index: 200;
+    }
+
+    .modal-card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 6px;
+      max-width: 520px;
+      width: 100%;
+      padding: 20px 22px;
+      box-shadow: 0 20px 45px rgba(0, 0, 0, 0.5);
+    }
+
+    .modal-title {
+      font-size: 18px;
+      font-weight: 700;
+      margin: 0 0 10px 0;
+      color: var(--yellow);
+    }
+
+    .modal-body {
+      font-size: 14px;
+      line-height: 1.5;
+      color: var(--text);
+      white-space: pre-wrap;
+      margin-bottom: 18px;
+    }
+
+    .modal-actions {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: flex-end;
+      gap: 8px;
+    }
+
+    .spinner {
+      width: 36px;
+      height: 36px;
+      border: 4px solid var(--border);
+      border-top-color: var(--yellow);
+      border-radius: 50%;
+      animation: spin 0.8s linear infinite;
+      margin: 0 auto 12px auto;
+    }
+
+    @keyframes spin {
+      to { transform: rotate(360deg); }
+    }
+
+    .db-error-banner {
+      background: #451a1a;
+      border: 1px solid var(--red-soft);
+      color: #fecaca;
+      padding: 14px 16px;
+      border-radius: 6px;
+      margin-bottom: 14px;
+      font-size: 13.5px;
+      line-height: 1.5;
+    }
+
+    /* RESPONSIVE */
+    @media (max-width: 1050px) {
+      .kpi-grid {
+        grid-template-columns: repeat(2, 1fr);
+      }
+      .summary-split {
+        flex-direction: column;
+      }
+      .summary-list-card {
+        width: 100%;
+      }
+    }
+
+    @media (max-width: 900px) {
+      .study-layout, .exam-run-layout {
+        flex-direction: column;
+      }
+      .sidebar {
+        width: 100%;
+      }
+      .split-2 {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    @media (max-width: 600px) {
+      .main-container {
+        padding: 10px 10px;
+      }
+      .card {
+        padding: 12px 14px;
+      }
+      .kpi-grid {
+        grid-template-columns: 1fr;
+      }
+      .answers-yn {
+        gap: 12px;
+      }
+      .btn-yn {
+        min-width: 0;
+        flex: 1;
+      }
+      .question-text {
+        font-size: 16px;
+      }
+      .nav-btn {
+        padding: 7px 10px;
+        font-size: 12px;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- TOP NAVIGATION -->
+  <header class="top-nav">
+    <nav class="nav-left" aria-label="Główna nawigacja">
+      <button class="nav-btn active" data-tab="all">Cała baza</button>
+      <button class="nav-btn" data-tab="difficult">Trudne pytania (0)</button>
+      <button class="nav-btn" data-tab="progress">Postęp</button>
+      <button class="nav-btn" data-tab="exam">Egzamin</button>
+      <button class="nav-btn" data-tab="results">Wyniki egzaminów (0)</button>
+    </nav>
+    <div class="nav-right">
+      <span id="lblTopDb" class="top-db-info">Baza: wczytywanie...</span>
+      <button id="btnProgressBackup" class="btn-sm btn-secondary" title="Eksport lub import postępów (.json)">Postęp (JSON)</button>
+      <button id="btnLoadDb" class="btn-sm btn-yellow">Wczytaj bazę...</button>
+      <input id="fileDbInput" type="file" accept=".txt,.json,application/json,text/plain" class="hidden" />
+      <input id="fileProgressInput" type="file" accept=".json,application/json" class="hidden" />
+    </div>
+  </header>
+
+  <main class="main-container">
+    <div id="dbBanner" class="db-error-banner hidden"></div>
+
+    <!-- ==================== VIEW: STUDY (CAŁA BAZA / TRUDNE) ==================== -->
+    <section id="viewStudy" class="study-layout">
+      <div class="study-main">
+        <!-- QUESTION CARD -->
+        <div class="card">
+          <div class="badges-row">
+            <div class="badges-left">
+              <span class="badge-label">Wartość punktowa:</span>
+              <span id="studyBadgeWeight" class="badge-val">--</span>
+              <span class="badge-label">Aktualna kategoria:</span>
+              <span id="studyBadgeCat" class="badge-val">--</span>
+              <span class="badge-label">ID:</span>
+              <span id="studyBadgeId" class="badge-val">--</span>
+            </div>
+            <div class="badges-right">
+              <span id="studySolvedPill" class="pill pill-unsolved">NIEROZWIĄZANE</span>
+              <span id="studyModePill" class="pill pill-mode">CAŁA BAZA</span>
+            </div>
+          </div>
+
+          <div id="studyMediaContainer" class="media-box"></div>
+          <div id="studyQuestionText" class="question-text">Wczytaj bazę pytań, aby rozpocząć naukę.</div>
+          <div id="studyAnswersContainer"></div>
+        </div>
+
+        <!-- LEGAL SOURCE CARD -->
+        <div class="card">
+          <div class="legal-head">
+            <h2 class="legal-title">Podstawa prawna</h2>
+            <span id="studyCheckResult" class="check-result"></span>
+          </div>
+          <div id="studyLegalSource" class="legal-body">Kliknij «Sprawdź odpowiedź» lub włącz tryb przeglądania, aby zobaczyć podstawę prawną.</div>
+        </div>
+
+        <!-- JSON DETAILS CARD -->
+        <div id="studyJsonCard" class="card hidden">
+          <div id="studyJsonDetails" class="json-details-box"></div>
+        </div>
+      </div>
+
+      <!-- SIDEBAR -->
+      <aside class="sidebar">
+        <div class="card stack-gap-8">
+          <button id="btnStudyFinish" class="btn-yellow side-btn-lg">Zakończ naukę</button>
+          <div style="text-align:center; font-size:13px; margin-top:4px;">Numer pytania</div>
+          <div id="studyCounter" class="counter-box">0 z 0</div>
+          <div class="slider-wrap">
+            <input id="studySlider" type="range" min="0" max="0" value="0" class="q-slider" aria-label="Suwak numeru pytania" />
+          </div>
+          <button id="btnStudyCheck" class="btn-outline-yellow side-btn-md">Sprawdź odpowiedź</button>
+          <button id="btnStudyDifficult" class="btn-outline-blue side-btn-md" style="margin-bottom:8px;">Dodaj do trudnych</button>
+          <button id="btnStudyNext" class="btn-yellow side-btn-lg">Następne pytanie</button>
+          <button id="btnStudyPrev" class="btn-outline-yellow side-btn-md">Poprzednie pytanie</button>
+        </div>
+
+        <div class="card stack-gap-8">
+          <label class="checkbox-row">
+            <input id="chkBrowseMode" type="checkbox" />
+            <span>Tryb przeglądania (odp. od razu)</span>
+          </label>
+          <label class="checkbox-row">
+            <input id="chkShowJson" type="checkbox" />
+            <span>Pokaż szczegóły JSON rekordu</span>
+          </label>
+
+          <button id="btnStudyRandom" class="btn-secondary side-btn-md" style="font-weight:700;">Losowe pytanie</button>
+
+          <div class="inline-row">
+            <span style="font-size:11.5px; color:var(--muted); white-space:nowrap;">ID / Nr:</span>
+            <input id="inpJump" type="text" class="input-dark" placeholder="np. 15 lub ID" />
+            <button id="btnJump" class="btn-blue btn-sm">Idź</button>
+          </div>
+
+          <div class="filter-grid">
+            <span>Typ:</span>
+            <select id="selTypeFilter" class="select-dark">
+              <option value="Wszystkie">Wszystkie</option>
+              <option value="TAK/NIE">TAK/NIE</option>
+              <option value="ABC">ABC</option>
+              <option value="ABCD">ABCD</option>
+            </select>
+
+            <span>Kat.:</span>
+            <select id="selCatFilter" class="select-dark">
+              <option value="Wszystkie">Wszystkie</option>
+            </select>
+
+            <span>Status:</span>
+            <select id="selStatusFilter" class="select-dark">
+              <option value="Wszystkie">Wszystkie</option>
+              <option value="Nierozwiązane">Nierozwiązane</option>
+              <option value="Poprawne">Poprawne</option>
+              <option value="Błędne">Błędne</option>
+            </select>
+          </div>
+
+          <div style="font-size:11.5px; color:var(--muted); margin-top:2px;">Szukaj (treść / ID / moduł):</div>
+          <input id="inpSearch" type="text" class="input-dark" placeholder="Szukaj..." />
+
+          <div class="btn-row-2">
+            <button id="btnApplyFilters" class="btn-blue btn-sm">Filtruj</button>
+            <button id="btnResetFilters" class="btn-secondary btn-sm">Reset</button>
+          </div>
+        </div>
+      </aside>
+    </section>
+
+    <!-- ==================== VIEW: PROGRESS ==================== -->
+    <section id="viewProgress" class="hidden">
+      <h1 class="page-title">Twój postęp w nauce</h1>
+
+      <div class="kpi-grid">
+        <div class="card">
+          <div class="kpi-title">Przerobione pytania</div>
+          <div id="kpiDoneVal" class="kpi-val" style="color:var(--blue-light);">0 / 0</div>
+          <div id="kpiDoneSub" class="kpi-sub">Trudnych pytań: 0</div>
+        </div>
+        <div class="card">
+          <div class="kpi-title">Poprawne odpowiedzi</div>
+          <div id="kpiAccVal" class="kpi-val" style="color:var(--green-bright);">0 (0%)</div>
+          <div id="kpiAccSub" class="kpi-sub">Zdobyte pkt: 0 / 0</div>
+        </div>
+        <div class="card">
+          <div class="kpi-title">Błędne odpowiedzi</div>
+          <div id="kpiWrongVal" class="kpi-val" style="color:var(--red-soft);">0</div>
+          <div id="kpiWrongSub" class="kpi-sub">Do powtórzenia</div>
+        </div>
+        <div class="card">
+          <div class="kpi-title">Zdane egzaminy</div>
+          <div id="kpiExamVal" class="kpi-val" style="color:var(--yellow);">0 / 0</div>
+          <div id="kpiExamSub" class="kpi-sub">Brak podejść</div>
+        </div>
+      </div>
+
+      <div class="card">
+        <div id="progBarTitle" style="font-size:15px; font-weight:700; margin-bottom:10px;">
+          Ukończenie wczytanej bazy pytań: 0%
+        </div>
+        <div class="prog-bar-outer">
+          <div id="progMainBar" class="prog-bar-inner" style="background:var(--green-bright);"></div>
+        </div>
+      </div>
+
+      <div class="split-2">
+        <div id="progWeightsCard" class="card"></div>
+        <div id="progTypesCard" class="card"></div>
+      </div>
+
+      <div class="card">
+        <div style="font-size:15px; font-weight:700; margin-bottom:12px;">Szybkie akcje</div>
+        <div class="quick-actions">
+          <div class="quick-actions-left">
+            <button id="btnActRepeatWrong" class="btn-red btn-sm" style="padding:10px 14px; font-size:13px;">Powtórz błędne pytania</button>
+            <button id="btnActUnsolved" class="btn-blue btn-sm" style="padding:10px 14px; font-size:13px;">Ucz się nierozwiązanych</button>
+            <button id="btnActDifficult" class="btn-yellow btn-sm" style="padding:10px 14px; font-size:13px;">Przejdź do trudnych</button>
+          </div>
+          <button id="btnResetProgress" class="btn-secondary btn-sm" style="color:var(--red-soft); padding:10px 14px; font-size:13px;">
+            Resetuj postęp nauki
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== VIEW: EXAM ==================== -->
+    <section id="viewExam" class="hidden">
+      <!-- SUBVIEW 1: SETUP -->
+      <div id="examSetupSub" class="exam-setup-wrap">
+        <div class="card" style="padding:26px 28px;">
+          <h1 style="margin:0 0 6px 0; font-size:24px; color:var(--yellow);">Egzamin Państwowy na Prawo Jazdy</h1>
+          <div style="font-size:13.5px; color:var(--muted);">
+            Symulacja zgodna z oficjalnymi zasadami egzaminu teoretycznego
+          </div>
+
+          <div class="rules-box">
+            <div>• Liczba pytań: 32 pytania losowane z całej bazy dla wybranej kategorii.</div>
+            <div>• Maksymalny czas trwania egzaminu: 25 minut.</div>
+            <div>• Maksymalna liczba punktów: 74 pkt • Wynik pozytywny: od 68 pkt.</div>
+            <div>• Część podstawowa (20 pytań TAK/NIE): 10×3 pkt, 6×2 pkt, 4×1 pkt.</div>
+            <div>&nbsp;&nbsp;&nbsp;&nbsp;– Czas na pytanie: 20 s na zapoznanie z treścią/filmem + 15 s na odpowiedź (łącznie 35 s).</div>
+            <div>• Część specjalistyczna (12 pytań A/B/C): 6×3 pkt, 4×2 pkt, 2×1 pkt.</div>
+            <div>&nbsp;&nbsp;&nbsp;&nbsp;– Czas na pytanie: łącznie 50 s na przeczytanie i zaznaczenie odpowiedzi.</div>
+            <div>• Zasady: brak powrotu do poprzednich pytań; film odtwarza się tylko 1 raz i zatrzymuje na stopklatce;</div>
+            <div>&nbsp;&nbsp;brak odpowiedzi oznacza 0 pkt. Odpowiedź można zmieniać do czasu przejścia dalej lub upływu czasu.</div>
+          </div>
+
+          <div class="inline-row" style="gap:12px; margin-bottom:22px; flex-wrap:wrap;">
+            <label for="selExamCat" style="font-size:15px; font-weight:700;">Wybierz kategorię egzaminu:</label>
+            <select id="selExamCat" class="select-dark" style="width:220px; font-size:14px; font-weight:700;">
+              <option value="B">B</option>
+            </select>
+          </div>
+
+          <button id="btnStartExam" class="btn-yellow" style="border:0; border-radius:4px; padding:13px 28px; font-size:16px;">
+            Rozpocznij egzamin
+          </button>
+        </div>
+      </div>
+
+      <!-- SUBVIEW 2: RUN -->
+      <div id="examRunSub" class="exam-run-layout hidden">
+        <div class="exam-main">
+          <div class="card">
+            <div class="badges-row">
+              <div class="badges-left">
+                <span class="badge-label">Wartość punktowa:</span>
+                <span id="examBadgeWeight" class="badge-val">--</span>
+                <span class="badge-label">Kategoria:</span>
+                <span id="examBadgeCat" class="badge-val">--</span>
+                <span class="badge-label">ID:</span>
+                <span id="examBadgeId" class="badge-val">--</span>
+              </div>
+            </div>
+
+            <div id="examMediaContainer" class="media-box"></div>
+            <div id="examQuestionText" class="question-text"></div>
+            <div id="examAnswersContainer"></div>
+          </div>
+        </div>
+
+        <aside class="sidebar">
+          <div class="card stack-gap-8">
+            <button id="btnExamFinishEarly" class="btn-red side-btn-md">Zakończ egzamin</button>
+
+            <div style="text-align:center; font-size:12px; color:var(--muted); margin-top:6px;">Czas całkowity egzaminu</div>
+            <div id="lblExamGlobalTimer" class="timer-box" style="color:var(--yellow);">25:00</div>
+
+            <div style="text-align:center; font-size:12px; color:var(--muted); margin-top:6px;">Numer pytania</div>
+            <div id="lblExamCounter" class="counter-box">1 z 32</div>
+            <div id="lblExamPart" style="text-align:center; font-size:12.5px; font-weight:700; color:var(--blue-light); margin-bottom:6px;">
+              Część podstawowa
+            </div>
+
+            <div id="lblExamPhase" style="text-align:center; font-size:12.5px; font-weight:700; min-height:32px; display:flex; align-items:center; justify-content:center;"></div>
+            <div id="lblExamQTimer" class="timer-box q-timer" style="color:var(--green-bright);">20 s</div>
+            <div class="prog-bar-outer sm" style="margin-bottom:10px;">
+              <div id="examQProgress" class="prog-bar-inner" style="background:var(--blue); width:100%;"></div>
+            </div>
+
+            <button id="btnExamNext" class="btn-yellow side-btn-lg">Następne pytanie</button>
+
+            <div style="text-align:center; font-size:11.5px; color:var(--muted); margin-top:6px; line-height:1.4;">
+              W trakcie egzaminu nie ma możliwości<br />powrotu do poprzednich pytań.
+            </div>
+          </div>
+        </aside>
+      </div>
+
+      <!-- SUBVIEW 3: SUMMARY -->
+      <div id="examSummarySub" class="hidden">
+        <div class="card">
+          <div class="summary-header">
+            <div id="lblSumVerdict" style="font-size:21px; font-weight:700;">WYNIK POZYTYWNY</div>
+            <div class="inline-row">
+              <button id="btnSumBack" class="btn-secondary btn-sm" style="padding:8px 14px;">Wróć</button>
+              <button id="btnSumNewExam" class="btn-yellow btn-sm" style="padding:8px 14px;">Nowy egzamin</button>
+            </div>
+          </div>
+          <div id="lblSumMeta" style="font-size:13px; color:var(--muted); margin-top:8px; line-height:1.5;"></div>
+        </div>
+
+        <div class="summary-split">
+          <div class="card summary-list-card">
+            <div style="font-size:12px; color:var(--muted); margin-bottom:8px;">
+              Kliknij pytanie, aby zobaczyć szczegóły i podstawę prawną:
+            </div>
+            <div class="table-scroll">
+              <table class="dark-table">
+                <thead>
+                  <tr>
+                    <th>#</th>
+                    <th>Część</th>
+                    <th>Pkt</th>
+                    <th>Twoja / Popr.</th>
+                    <th>Wynik</th>
+                  </tr>
+                </thead>
+                <tbody id="sumTableBody"></tbody>
+              </table>
+            </div>
+          </div>
+
+          <div class="card summary-detail-card">
+            <div class="legal-head" style="margin-bottom:12px;">
+              <div id="lblSumQHeader" style="font-size:14.5px; font-weight:700; color:var(--blue-light);">
+                Wybierz pytanie z listy
+              </div>
+              <button id="btnSumDiff" class="btn-secondary btn-sm" style="color:var(--blue-light); font-weight:700;">
+                Dodaj do trudnych
+              </button>
+            </div>
+
+            <div id="sumMediaContainer" class="media-box"></div>
+            <div id="lblSumQText" class="question-text" style="font-size:16px;"></div>
+            <div id="lblSumQAnswers" class="sum-answers-box"></div>
+
+            <h3 style="margin:0 0 6px 0; font-size:16px; color:var(--blue-light);">Podstawa prawna</h3>
+            <div id="lblSumQLegal" class="legal-body" style="color:var(--text);"></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== VIEW: RESULTS ==================== -->
+    <section id="viewResults" class="hidden">
+      <div class="summary-header" style="margin-bottom:14px;">
+        <h1 class="page-title" style="margin:0;">Historia wyników egzaminów</h1>
+        <div class="inline-row">
+          <button id="btnResOpen" class="btn-yellow btn-sm" style="padding:8px 14px;">Otwórz podsumowanie i pytania</button>
+          <button id="btnResDelete" class="btn-secondary btn-sm" style="color:var(--red-soft); padding:8px 14px;">Usuń wybrany wynik</button>
+        </div>
+      </div>
+
+      <div class="card" style="padding:12px;">
+        <div class="table-scroll">
+          <table class="dark-table">
+            <thead>
+              <tr>
+                <th>Data i godzina</th>
+                <th>Czas trwania</th>
+                <th>Kategoria</th>
+                <th>Punkty</th>
+                <th>Poprawne pytania</th>
+                <th>Wynik</th>
+              </tr>
+            </thead>
+            <tbody id="resultsTableBody"></tbody>
+          </table>
+        </div>
+      </div>
+
+      <div style="font-size:12px; color:var(--muted); margin-top:8px;">
+        Kliknij dwukrotnie dowolny egzamin na liście (lub zaznacz i kliknij «Otwórz podsumowanie i pytania»), aby przejrzeć pytania.
+      </div>
+    </section>
+  </main>
+
+  <!-- LOADING OVERLAY -->
+  <div id="loadingOverlay" class="overlay hidden">
+    <div class="modal-card" style="text-align:center; max-width:380px;">
+      <div class="spinner"></div>
+      <div id="loadingText" style="font-size:15px; font-weight:700;">Wczytywanie bazy pytań...</div>
+      <div id="loadingSub" style="font-size:12px; color:var(--muted); margin-top:6px;"></div>
+    </div>
+  </div>
+
+  <!-- MODAL DIALOG -->
+  <div id="modalOverlay" class="overlay hidden" role="dialog" aria-modal="true">
+    <div class="modal-card">
+      <h3 id="modalTitle" class="modal-title"></h3>
+      <div id="modalBody" class="modal-body"></div>
+      <div id="modalActions" class="modal-actions"></div>
+    </div>
+  </div>
+
+  <script>
+    (() => {
+      "use strict";
+
+      // =====================================================================
+      // KONFIGURACJA I STAŁE (1:1 Z APLIKACJĄ DESKTOPOWĄ)
+      // =====================================================================
+      const DEFAULT_DB_URL = "./baza_scalona_tylko_portal.txt";
+      const ONLINE_BASE_URL = "https://bezpiecznykierowca.eu/internetmedia/640x360";
+      const STORAGE_KEY = "prawo_jazdy_postep_v1";
+      const IDB_NAME = "PrawoJazdyWebDB";
+      const IDB_STORE = "progress";
+
+      const IMAGE_EXTENSIONS = new Set([".jpg", ".jpeg", ".png", ".bmp", ".gif", ".webp"]);
+      const VIDEO_EXTENSIONS = new Set([".mp4", ".wmv", ".avi", ".mov", ".mkv", ".webm", ".m4v"]);
+      const BROWSER_VIDEO_EXTS = new Set([".mp4", ".m4v", ".webm", ".mov"]);
+
+      const EXAM_TOTAL_SECONDS = 1500;       // 25 minut
+      const EXAM_MAX_SCORE = 74;
+      const EXAM_PASS_SCORE = 68;
+      const EXAM_BASIC_READ_SEC = 20;
+      const EXAM_BASIC_ANSWER_SEC = 15;
+      const EXAM_SPEC_TOTAL_SEC = 50;
+
+      const THEME = {
+        text: "#f1f5f9",
+        muted: "#94a3b8",
+        blueLight: "#60a5fa",
+        yellow: "#f5b800",
+        greenBright: "#22c55e",
+        redSoft: "#f87171",
+        orange: "#ea580c",
+      };
+
+      // =====================================================================
+      // FUNKCJE POMOCNICZE DOMENOWE
+      // =====================================================================
+      function stripPolishAccents(text) {
+        const map = {
+          "ą": "a", "ć": "c", "ę": "e", "ł": "l", "ń": "n", "ó": "o", "ś": "s", "ź": "z", "ż": "z",
+          "Ą": "A", "Ć": "C", "Ę": "E", "Ł": "L", "Ń": "N", "Ó": "O", "Ś": "S", "Ź": "Z", "Ż": "Z",
+        };
+        const replaced = String(text ?? "").replace(/[ąćęłńóśźżĄĆĘŁŃÓŚŹŻ]/g, (ch) => map[ch] || ch);
+        return replaced.normalize("NFKD").replace(/[\u0300-\u036f]/g, "");
+      }
+
+      function pathParts(filename) {
+        const clean = String(filename ?? "").trim();
+        const lastSlash = Math.max(clean.lastIndexOf("/"), clean.lastIndexOf("\\"));
+        const base = lastSlash >= 0 ? clean.slice(lastSlash + 1) : clean;
+        const dotIdx = base.lastIndexOf(".");
+        if (dotIdx <= 0) {
+          return { stem: base, ext: "" };
+        }
+        return { stem: base.slice(0, dotIdx), ext: base.slice(dotIdx).toLowerCase() };
+      }
+
+      function encodeMediaFilename(cand) {
+        // Odpowiednik Python: urllib.parse.quote(cand, safe="._-()")
+        return encodeURIComponent(cand).replace(/[!'*~]/g, (c) => "%" + c.charCodeAt(0).toString(16).toUpperCase());
+      }
+
+      function normalizeCorrectValue(ans) {
+        if (ans === null || ans === undefined) return "";
+        const v = String(ans).trim().toUpperCase();
+        if (["T", "TAK", "YES", "Y"].includes(v)) return "TAK";
+        if (["N", "NIE", "NO"].includes(v)) return "NIE";
+        return v;
+      }
+
+      function getQuestionType(q) {
+        const ansA = String(q.answerA ?? "").trim();
+        const ansB = String(q.answerB ?? "").trim();
+        const ansC = String(q.answerC ?? "").trim();
+        const ansD = String(q.answerD ?? "").trim();
+        const corr = normalizeCorrectValue(q.correct);
+        if (ansD || corr === "D") return "ABCD";
+        if (ansA || ansB || ansC || ["A", "B", "C"].includes(corr)) return "ABC";
+        return "TAK/NIE";
+      }
+
+      function getQuestionWeight(q) {
+        const w = q.weight;
+        if (typeof w === "number" && Number.isFinite(w)) {
+          const t = Math.trunc(w);
+          if (t === 1 || t === 2 || t === 3) return t;
+        }
+        return 1;
+      }
+
+      function getQuestionId(item) {
+        const q = item.question || item;
+        for (const key of ["id", "externalId"]) {
+          const val = q[key];
+          if (val !== null && val !== undefined && String(val).trim() !== "") {
+            return String(val).trim();
+          }
+        }
+        return `idx_${item._idx ?? 0}`;
+      }
+
+      function getMediaInfo(q) {
+        const name = String(q.media ?? "").trim();
+        let mtype = String(q.madiaType ?? q.mediaType ?? "").trim().toUpperCase();
+        if (!mtype && name) {
+          const { ext } = pathParts(name);
+          if (VIDEO_EXTENSIONS.has(ext)) mtype = "VIDEO";
+          else if (IMAGE_EXTENSIONS.has(ext)) mtype = "IMAGE";
+        }
+        return [name, mtype];
+      }
+
+      function getLegalText(q) {
+        const legal = String(q.legalSource ?? "").trim();
+        const expl = String(q.explenation ?? q.explanation ?? "").trim();
+        if (legal && expl && !legal.includes(expl)) {
+          return `${legal}\n\nDodatkowe wyjaśnienie: ${expl}`;
+        }
+        return legal || expl || "Brak podstawy prawnej w bazie dla tego pytania.";
+      }
+
+      function extractCategories(catsRaw) {
+        if (!catsRaw) return [];
+        const rawStr = Array.isArray(catsRaw) ? catsRaw.join(",") : String(catsRaw);
+        return rawStr
+          .toUpperCase()
+          .split(/[,;\s/|]+/)
+          .map((t) => t.trim())
+          .filter(Boolean);
+      }
+
+      function formatMmSs(seconds) {
+        const sTotal = Math.max(0, Math.trunc(seconds));
+        const m = Math.floor(sTotal / 60);
+        const s = sTotal % 60;
+        return `${String(m).padStart(2, "0")}:${String(s).padStart(2, "0")}`;
+      }
+
+      function formatDurationPl(seconds) {
+        const sTotal = Math.max(0, Math.trunc(seconds));
+        const m = Math.floor(sTotal / 60);
+        const s = sTotal % 60;
+        return m > 0 ? `${m} min ${String(s).padStart(2, "0")} s` : `${s} s`;
+      }
+
+      function formatNowTimestamp() {
+        const d = new Date();
+        const pad = (n) => String(n).padStart(2, "0");
+        return `${d.getFullYear()}-${pad(d.getMonth() + 1)}-${pad(d.getDate())} ${pad(d.getHours())}:${pad(d.getMinutes())}:${pad(d.getSeconds())}`;
+      }
+
+      function shuffleArray(arr) {
+        const copy = arr.slice();
+        for (let i = copy.length - 1; i > 0; i--) {
+          const j = Math.floor(Math.random() * (i + 1));
+          const tmp = copy[i];
+          copy[i] = copy[j];
+          copy[j] = tmp;
+        }
+        return copy;
+      }
+
+      function sampleArray(arr, count) {
+        if (count <= 0 || arr.length === 0) return [];
+        if (count >= arr.length) return shuffleArray(arr);
+        return shuffleArray(arr).slice(0, count);
+      }
+
+      function uniqueNonEmpty(arr) {
+        const seen = new Set();
+        const out = [];
+        for (const item of arr) {
+          if (item && !seen.has(item)) {
+            seen.add(item);
+            out.push(item);
+          }
+        }
+        return out;
+      }
+
+      // =====================================================================
+      // MODALE I OVERLAY ŁADOWANIA
+      // =====================================================================
+      const loadingOverlay = document.getElementById("loadingOverlay");
+      const loadingText = document.getElementById("loadingText");
+      const loadingSub = document.getElementById("loadingSub");
+
+      function showLoading(text, sub = "") {
+        loadingText.textContent = text;
+        loadingSub.textContent = sub;
+        loadingOverlay.classList.remove("hidden");
+      }
+
+      function hideLoading() {
+        loadingOverlay.classList.add("hidden");
+      }
+
+      const modalOverlay = document.getElementById("modalOverlay");
+      const modalTitle = document.getElementById("modalTitle");
+      const modalBody = document.getElementById("modalBody");
+      const modalActions = document.getElementById("modalActions");
+
+      function showModal({ title, body, buttons }) {
+        return new Promise((resolve) => {
+          modalTitle.textContent = title;
+          modalBody.textContent = "";
+          if (typeof body === "string") {
+            modalBody.textContent = body;
+          } else {
+            modalBody.appendChild(body);
+          }
+          modalActions.innerHTML = "";
+          for (const b of buttons) {
+            const btn = document.createElement("button");
+            btn.textContent = b.label;
+            btn.className = b.className || "btn-sm btn-secondary";
+            btn.style.padding = "8px 14px";
+            btn.style.fontSize = "13px";
+            btn.addEventListener("click", () => {
+              modalOverlay.classList.add("hidden");
+              resolve(b.value);
+            });
+            modalActions.appendChild(btn);
+          }
+          modalOverlay.classList.remove("hidden");
+        });
+      }
+
+      function showAlert(title, message) {
+        return showModal({
+          title,
+          body: message,
+          buttons: [{ label: "OK", value: true, className: "btn-sm btn-yellow" }],
+        });
+      }
+
+      function showConfirm(title, message, yesLabel = "Tak", noLabel = "Nie", yesClass = "btn-sm btn-yellow") {
+        return showModal({
+          title,
+          body: message,
+          buttons: [
+            { label: noLabel, value: false, className: "btn-sm btn-secondary" },
+            { label: yesLabel, value: true, className: yesClass },
+          ],
+        });
+      }
+
+      // =====================================================================
+      // WARSTWA DANYCH: BAZA PYTAŃ
+      // =====================================================================
+      class DatabaseRepository {
+        constructor() {
+          this.currentName = null;
+          this.meta = {};
+          this.items = [];
+          this.qidToItem = new Map();
+          this.categories = [];
+        }
+
+        parseRawText(rawText, filename) {
+          let data;
+          try {
+            const cleanText = rawText.charCodeAt(0) === 0xfeff ? rawText.slice(1) : rawText;
+            data = JSON.parse(cleanText);
+          } catch (e) {
+            return { ok: false, error: `Nie udało się odczytać pliku jako JSON:\n${filename}\n\n${e.message}` };
+          }
+
+          const items = [];
+          const meta = {};
+
+          if (data && !Array.isArray(data) && Array.isArray(data.execution)) {
+            for (const [k, v] of Object.entries(data)) {
+              if (k !== "execution") meta[k] = v;
+            }
+            data.execution.forEach((execItem, idx) => {
+              if (!execItem || typeof execItem !== "object") return;
+              const q = execItem.question && typeof execItem.question === "object" ? execItem.question : execItem;
+              if (!q || typeof q !== "object") return;
+              const execMeta = {};
+              for (const [k, v] of Object.entries(execItem)) {
+                if (k !== "question") execMeta[k] = v;
+              }
+              const item = {
+                _idx: idx,
+                ordinalNumber: execItem.ordinalNumber ?? idx + 1,
+                exec_meta: execMeta,
+                question: q,
+              };
+              item._qid = getQuestionId(item);
+              items.push(item);
+            });
+          } else if (Array.isArray(data)) {
+            data.forEach((entry, idx) => {
+              if (!entry || typeof entry !== "object") return;
+              const q = entry.question && typeof entry.question === "object" ? entry.question : entry;
+              if (!q || typeof q !== "object") return;
+              const item = {
+                _idx: idx,
+                ordinalNumber: idx + 1,
+                exec_meta: {},
+                question: q,
+              };
+              item._qid = getQuestionId(item);
+              items.push(item);
+            });
+          }
+
+          if (items.length === 0) {
+            return { ok: false, error: `Plik ${filename} nie zawiera pytań.` };
+          }
+
+          const catSet = new Set();
+          const map = new Map();
+          for (const it of items) {
+            map.set(it._qid, it);
+            for (const c of extractCategories(it.question.categories)) {
+              catSet.add(c);
+            }
+          }
+
+          this.currentName = filename;
+          this.meta = meta;
+          this.items = items;
+          this.qidToItem = map;
+          this.categories = Array.from(catSet).sort();
+          return { ok: true, error: "" };
+        }
+      }
+
+      // =====================================================================
+      // WARSTWA DANYCH: POSTĘP UŻYTKOWNIKA (localStorage + IndexedDB + JSON)
+      // =====================================================================
+      class ProgressRepository {
+        constructor() {
+          this.answered = {};
+          this.difficultIds = new Set();
+          this.examHistory = [];
+          this.lastStudyQid = { all: null, difficult: null };
+          this.updatedAt = "";
+          this._saveTimer = null;
+          this._lsQuotaExceeded = false;
+        }
+
+        _applyPayload(data) {
+          if (!data || typeof data !== "object") return;
+          this.answered = data.answered && typeof data.answered === "object" ? data.answered : {};
+          this.difficultIds = new Set((Array.isArray(data.difficult) ? data.difficult : []).map(String));
+          this.examHistory = Array.isArray(data.exams) ? data.exams : [];
+          const lastQ = data.last_study_qid;
+          if (lastQ && typeof lastQ === "object") {
+            this.lastStudyQid.all = lastQ.all ?? null;
+            this.lastStudyQid.difficult = lastQ.difficult ?? null;
+          }
+          this.updatedAt = String(data.updated_at || "");
+        }
+
+        toPayload() {
+          const ts = formatNowTimestamp();
+          this.updatedAt = ts;
+          return {
+            version: 1,
+            updated_at: ts,
+            answered: this.answered,
+            difficult: Array.from(this.difficultIds).sort(),
+            last_study_qid: {
+              all: this.lastStudyQid.all,
+              difficult: this.lastStudyQid.difficult,
+            },
+            exams: this.examHistory,
+          };
+        }
+
+        loadSync() {
+          try {
+            const raw = localStorage.getItem(STORAGE_KEY);
+            if (raw) {
+              this._applyPayload(JSON.parse(raw));
+            }
+          } catch (e) {
+            console.warn("Błąd odczytu localStorage:", e);
+          }
+        }
+
+        async syncFromIndexedDB() {
+          const idbData = await this._idbGet();
+          if (!idbData) return false;
+          // Jeśli localStorage był pusty albo IndexedDB ma nowszą wersję (np. po przekroczeniu limitu localStorage)
+          const idbTime = String(idbData.updated_at || "");
+          if (
+            this._lsQuotaExceeded ||
+            (!this.updatedAt && idbTime) ||
+            (idbTime && this.updatedAt && idbTime > this.updatedAt)
+          ) {
+            this._applyPayload(idbData);
+            try {
+              localStorage.setItem(STORAGE_KEY, JSON.stringify(idbData));
+            } catch (_) {}
+            return true;
+          }
+          return false;
+        }
+
+        save() {
+          if (this._saveTimer) {
+            clearTimeout(this._saveTimer);
+            this._saveTimer = null;
+          }
+          const payload = this.toPayload();
+          try {
+            localStorage.setItem(STORAGE_KEY, JSON.stringify(payload));
+            this._lsQuotaExceeded = false;
+          } catch (e) {
+            this._lsQuotaExceeded = true;
+            console.warn("Limit localStorage przekroczony — zapisuję w IndexedDB:", e);
+          }
+          this._idbPut(payload).catch((err) => console.warn("Błąd zapisu IndexedDB:", err));
+        }
+
+        scheduleSave() {
+          if (this._saveTimer) clearTimeout(this._saveTimer);
+          this._saveTimer = setTimeout(() => this.save(), 250);
+        }
+
+        recordStudyAnswer(qid, q, userAns, isCorrect) {
+          this.answered[qid] = {
+            answer: userAns,
+            correct: isCorrect,
+            weight: getQuestionWeight(q),
+            qtype: getQuestionType(q),
+            timestamp: formatNowTimestamp(),
+          };
+          this.save();
+        }
+
+        toggleDifficult(qid) {
+          let added;
+          if (this.difficultIds.has(qid)) {
+            this.difficultIds.delete(qid);
+            added = false;
+          } else {
+            this.difficultIds.add(qid);
+            added = true;
+          }
+          this.save();
+          return added;
+        }
+
+        mergeFromPayload(data) {
+          if (!data || typeof data !== "object") return;
+          if (data.answered && typeof data.answered === "object") {
+            for (const [qid, rec] of Object.entries(data.answered)) {
+              const existing = this.answered[qid];
+              if (!existing || String(rec.timestamp || "") >= String(existing.timestamp || "")) {
+                this.answered[qid] = rec;
+              }
+            }
+          }
+          if (Array.isArray(data.difficult)) {
+            for (const qid of data.difficult) {
+              this.difficultIds.add(String(qid));
+            }
+          }
+          if (Array.isArray(data.exams)) {
+            const seenIds = new Set(this.examHistory.map((ex) => ex.exam_id));
+            for (const ex of data.exams) {
+              if (ex && !seenIds.has(ex.exam_id)) {
+                this.examHistory.push(ex);
+                seenIds.add(ex.exam_id);
+              }
+            }
+            this.examHistory.sort((a, b) => String(b.date || "").localeCompare(String(a.date || "")));
+          }
+          this.save();
+        }
+
+        _openIdb() {
+          return new Promise((resolve, reject) => {
+            if (!("indexedDB" in window)) {
+              reject(new Error("Brak IndexedDB"));
+              return;
+            }
+            const req = indexedDB.open(IDB_NAME, 1);
+            req.onupgradeneeded = () => {
+              const db = req.result;
+              if (!db.objectStoreNames.contains(IDB_STORE)) {
+                db.createObjectStore(IDB_STORE);
+              }
+            };
+            req.onsuccess = () => resolve(req.result);
+            req.onerror = () => reject(req.error);
+          });
+        }
+
+        async _idbGet() {
+          try {
+            const db = await this._openIdb();
+            return await new Promise((resolve, reject) => {
+              const tx = db.transaction(IDB_STORE, "readonly");
+              const store = tx.objectStore(IDB_STORE);
+              const req = store.get("main");
+              req.onsuccess = () => resolve(req.result || null);
+              req.onerror = () => reject(req.error);
+            });
+          } catch (_) {
+            return null;
+          }
+        }
+
+        async _idbPut(payload) {
+          const db = await this._openIdb();
+          return new Promise((resolve, reject) => {
+            const tx = db.transaction(IDB_STORE, "readwrite");
+            const store = tx.objectStore(IDB_STORE);
+            const req = store.put(payload, "main");
+            req.onsuccess = () => resolve();
+            req.onerror = () => reject(req.error);
+          });
+        }
+      }
+
+      // =====================================================================
+      // KOMPONENT MULTIMEDIALNY 640x360 (TYLKO ONLINE + STOP-KLATKA)
+      // =====================================================================
+      class MediaPlayerBox {
+        constructor(containerEl) {
+          this.container = containerEl;
+          this.requestId = 0;
+          this.videoFinished = false;
+          this.allowPauseControls = true;
+          this.activeStatusText = "";
+          this.activeStatusColor = THEME.muted;
+          this.currentUrl = "";
+          this._probeTimer = null;
+
+          this.container.innerHTML = "";
+
+          this.stage = document.createElement("div");
+          this.stage.className = "media-stage";
+
+          this.placeholder = document.createElement("div");
+          this.placeholder.className = "media-placeholder";
+
+          this.imgEl = document.createElement("img");
+          this.imgEl.className = "hidden";
+          this.imgEl.alt = "Ilustracja do pytania";
+
+          this.videoEl = document.createElement("video");
+          this.videoEl.className = "hidden";
+          this.videoEl.playsInline = true;
+          this.videoEl.setAttribute("playsinline", "");
+          this.videoEl.setAttribute("webkit-playsinline", "");
+          this.videoEl.preload = "auto";
+          this.videoEl.controls = false;
+          this.videoEl.loop = false;
+          this.videoEl.addEventListener("contextmenu", (e) => e.preventDefault());
+
+          this.playOverlay = document.createElement("div");
+          this.playOverlay.className = "media-play-overlay hidden";
+          this.btnOverlayPlay = document.createElement("button");
+          this.btnOverlayPlay.className = "btn-yellow btn-sm";
+          this.btnOverlayPlay.style.padding = "10px 18px";
+          this.btnOverlayPlay.style.fontSize = "14px";
+          this.btnOverlayPlay.textContent = "▶ Odtwórz film";
+          this.btnOverlayPlay.addEventListener("click", () => {
+            this.playOverlay.classList.add("hidden");
+            this.videoEl.play().catch(() => {
+              this.videoEl.muted = true;
+              this.videoEl.play().catch(() => {});
+            });
+          });
+          this.playOverlay.appendChild(this.btnOverlayPlay);
+
+          this.stage.appendChild(this.placeholder);
+          this.stage.appendChild(this.imgEl);
+          this.stage.appendChild(this.videoEl);
+          this.stage.appendChild(this.playOverlay);
+
+          this.ctrlBar = document.createElement("div");
+          this.ctrlBar.className = "media-ctrl-bar";
+
+          this.lblStatus = document.createElement("div");
+          this.lblStatus.className = "media-status";
+          this.lblStatus.textContent = "Media: --";
+
+          this.actions = document.createElement("div");
+          this.actions.className = "media-actions";
+
+          this.btnToggle = document.createElement("button");
+          this.btnToggle.className = "media-btn hidden";
+          this.btnToggle.style.background = "#2b59c3";
+          this.btnToggle.textContent = "Pauza";
+          this.btnToggle.addEventListener("click", () => this.toggleVideo());
+
+          this.btnOpenExt = document.createElement("button");
+          this.btnOpenExt.className = "media-btn hidden";
+          this.btnOpenExt.style.background = "#0f766e";
+          this.btnOpenExt.textContent = "Otwórz w nowej karcie";
+          this.btnOpenExt.addEventListener("click", () => {
+            if (this.currentUrl) window.open(this.currentUrl, "_blank", "noopener,noreferrer");
+          });
+
+          this.actions.appendChild(this.btnToggle);
+          this.actions.appendChild(this.btnOpenExt);
+          this.ctrlBar.appendChild(this.lblStatus);
+          this.ctrlBar.appendChild(this.actions);
+
+          this.container.appendChild(this.stage);
+          this.container.appendChild(this.ctrlBar);
+
+          this.videoEl.addEventListener("ended", () => this._onVideoEnded());
+        }
+
+        _buildCandidates(mediaName, mediaType) {
+          const raw = String(mediaName ?? "").trim();
+          const clean = stripPolishAccents(raw).replace(/ /g, "_");
+          const { stem, ext } = pathParts(clean);
+          const { stem: rawStem } = pathParts(raw);
+
+          const isVideo = mediaType === "VIDEO" || VIDEO_EXTENSIONS.has(ext);
+
+          const videoCandsRaw = [];
+          if (isVideo) {
+            videoCandsRaw.push(`${stem}.mp4`, clean, `${stem}.wmv`, `${stem}.webm`, `${stem}.avi`, `${stem}.mov`);
+            if (raw !== clean) {
+              videoCandsRaw.push(`${rawStem}.mp4`, raw);
+            }
+          }
+
+          // Przeglądarka natywnie dekoduje .mp4/.webm/.mov/.m4v; .wmv/.avi odfiltrowujemy z próby <video>
+          const playableVideoCands = uniqueNonEmpty(videoCandsRaw).filter((c) => {
+            const cExt = pathParts(c).ext;
+            return BROWSER_VIDEO_EXTS.has(cExt);
+          });
+
+          const imageCandsRaw = [];
+          if (IMAGE_EXTENSIONS.has(ext)) {
+            imageCandsRaw.push(clean);
+            if (raw !== clean) imageCandsRaw.push(raw);
+          }
+          imageCandsRaw.push(`${stem}.jpg`, `${stem}.jpeg`, `${stem}.png`, `${stem}.webp`);
+          if (rawStem !== stem) imageCandsRaw.push(`${rawStem}.jpg`);
+
+          return {
+            isVideo,
+            videoCands: playableVideoCands,
+            imageCands: uniqueNonEmpty(imageCandsRaw),
+          };
+        }
+
+        _clearProbeTimer() {
+          if (this._probeTimer !== null) {
+            clearTimeout(this._probeTimer);
+            this._probeTimer = null;
+          }
+        }
+
+        _setStatus(text, color = THEME.muted) {
+          this.lblStatus.textContent = text;
+          this.lblStatus.style.color = color;
+        }
+
+        stop() {
+          this._clearProbeTimer();
+          this.playOverlay.classList.add("hidden");
+          this.videoEl.onloadeddata = null;
+          this.videoEl.onerror = null;
+          try {
+            this.videoEl.pause();
+          } catch (_) {}
+          this.videoEl.removeAttribute("src");
+          this.videoEl.load();
+          this.videoEl.classList.add("hidden");
+
+          this.imgEl.onload = null;
+          this.imgEl.onerror = null;
+          this.imgEl.removeAttribute("src");
+          this.imgEl.classList.add("hidden");
+        }
+
+        showPlaceholder(text, status = "Media: --", color = THEME.muted) {
+          this.requestId++;
+          this.stop();
+          this.currentUrl = "";
+          this.videoFinished = false;
+          this.btnToggle.classList.add("hidden");
+          this.btnOpenExt.classList.add("hidden");
+          this.placeholder.textContent = text;
+          this.placeholder.style.color = color;
+          this.placeholder.classList.remove("hidden");
+          this._setStatus(status, color);
+        }
+
+        async load(mediaName, mediaType, allowPauseControls = true) {
+          this.requestId++;
+          const reqId = this.requestId;
+          this.stop();
+
+          this.allowPauseControls = allowPauseControls;
+          this.videoFinished = false;
+          this.currentUrl = "";
+          this.btnToggle.classList.add("hidden");
+          this.btnOpenExt.classList.add("hidden");
+
+          if (allowPauseControls) {
+            this.videoEl.classList.remove("exam-locked");
+          } else {
+            this.videoEl.classList.add("exam-locked");
+          }
+
+          if (!mediaName) {
+            this.placeholder.textContent = "Brak materiału multimedialnego dla tego pytania.";
+            this.placeholder.style.color = THEME.muted;
+            this.placeholder.classList.remove("hidden");
+            this._setStatus("Media: brak w bazie", THEME.muted);
+            return;
+          }
+
+          const { isVideo, videoCands, imageCands } = this._buildCandidates(mediaName, mediaType);
+          const loadingMsg = isVideo ? "Ładowanie filmu online" : "Ładowanie obrazu online";
+
+          this.placeholder.textContent = `${loadingMsg}:\n${mediaName}...`;
+          this.placeholder.style.color = THEME.blueLight;
+          this.placeholder.classList.remove("hidden");
+          this._setStatus(`[ONLINE] ${loadingMsg}: ${mediaName}...`, THEME.blueLight);
+
+          // 1. Próba załadowania wideo (dla pytań wideo)
+          if (videoCands.length > 0) {
+            for (const cand of videoCands) {
+              if (reqId !== this.requestId) return;
+              const url = `${ONLINE_BASE_URL}/${encodeMediaFilename(cand)}`;
+              this._setStatus(`[ONLINE] Szukam filmu: ${cand}...`, THEME.blueLight);
+              const ok = await this._probeVideoOnElement(url, reqId);
+              if (reqId !== this.requestId) return;
+              if (ok) {
+                this.currentUrl = url;
+                this.placeholder.classList.add("hidden");
+                this.videoEl.classList.remove("hidden");
+                this.videoEl.loop = false;
+                this.videoEl.controls = false;
+                this.videoFinished = false;
+
+                if (this.allowPauseControls) {
+                  this.btnToggle.textContent = "Pauza";
+                  this.btnToggle.classList.remove("hidden");
+                  this.btnOpenExt.classList.remove("hidden");
+                }
+
+                this.activeStatusText = `[ONLINE • WIDEO] ${url}`;
+                this.activeStatusColor = THEME.blueLight;
+                this._setStatus(this.activeStatusText, this.activeStatusColor);
+                this._playVideoSafely(reqId);
+                return;
+              }
+            }
+          }
+
+          // Czyścimy video element przed próbą obrazów
+          this.videoEl.removeAttribute("src");
+          this.videoEl.load();
+
+          // 2. Próba załadowania obrazu / miniatury
+          for (const cand of imageCands) {
+            if (reqId !== this.requestId) return;
+            const url = `${ONLINE_BASE_URL}/${encodeMediaFilename(cand)}`;
+            const ok = await this._probeImage(url, reqId);
+            if (reqId !== this.requestId) return;
+            if (ok) {
+              this.currentUrl = url;
+              this.placeholder.classList.add("hidden");
+              this.imgEl.src = url;
+              this.imgEl.classList.remove("hidden");
+              if (this.allowPauseControls) {
+                this.btnOpenExt.classList.remove("hidden");
+              }
+              this._setStatus(`[ONLINE] ${url}`, THEME.blueLight);
+              return;
+            }
+          }
+
+          // 3. Brak mediów online
+          if (reqId !== this.requestId) return;
+          this.placeholder.textContent = `Brak materiału online dla:\n${mediaName}`;
+          this.placeholder.style.color = THEME.redSoft;
+          this.placeholder.classList.remove("hidden");
+          this._setStatus(`[NIE ZNALEZIONO] ${mediaName}`, THEME.redSoft);
+        }
+
+        _probeVideoOnElement(url, reqId) {
+          return new Promise((resolve) => {
+            if (reqId !== this.requestId) {
+              resolve(false);
+              return;
+            }
+            let settled = false;
+            const finish = (res) => {
+              if (settled) return;
+              settled = true;
+              this._clearProbeTimer();
+              this.videoEl.onloadeddata = null;
+              this.videoEl.onerror = null;
+              resolve(res);
+            };
+
+            this._clearProbeTimer();
+            this._probeTimer = setTimeout(() => finish(false), 9000);
+
+            this.videoEl.onloadeddata = () => {
+              if (reqId !== this.requestId) return finish(false);
+              finish(this.videoEl.videoWidth > 0);
+            };
+            this.videoEl.onerror = () => finish(false);
+
+            this.videoEl.muted = false;
+            this.videoEl.src = url;
+            this.videoEl.load();
+          });
+        }
+
+        _probeImage(url, reqId) {
+          return new Promise((resolve) => {
+            if (reqId !== this.requestId) {
+              resolve(false);
+              return;
+            }
+            const img = new Image();
+            let settled = false;
+            const finish = (res) => {
+              if (settled) return;
+              settled = true;
+              clearTimeout(timer);
+              img.onload = null;
+              img.onerror = null;
+              resolve(res);
+            };
+            const timer = setTimeout(() => finish(false), 7000);
+            img.onload = () => finish(img.naturalWidth > 0);
+            img.onerror = () => finish(false);
+            img.src = url;
+          });
+        }
+
+        async _playVideoSafely(reqId) {
+          if (reqId !== this.requestId) return;
+          try {
+            await this.videoEl.play();
+          } catch (_) {
+            if (reqId !== this.requestId) return;
+            // Fallback dla polityki autoplay przeglądarek (np. iOS/Chrome po automatycznej zmianie pytania)
+            this.videoEl.muted = true;
+            try {
+              await this.videoEl.play();
+            } catch (_2) {
+              if (reqId === this.requestId) {
+                this.playOverlay.classList.remove("hidden");
+              }
+            }
+          }
+        }
+
+        _onVideoEnded() {
+          this.videoFinished = true;
+          // HTML5 <video> bez loop naturalnie zatrzymuje się na ostatniej klatce (stopklatka)
+          if (this.allowPauseControls) {
+            this.btnToggle.textContent = "Odtwórz ponownie";
+            this._setStatus(
+              "[STOPKLATKA] Film zakończony — kliknij «Odtwórz ponownie», aby obejrzeć jeszcze raz",
+              THEME.yellow
+            );
+          } else {
+            this._setStatus("[STOPKLATKA] Film zakończony — trwa czas na odpowiedź", THEME.yellow);
+          }
+        }
+
+        toggleVideo() {
+          if (!this.allowPauseControls) return;
+          if (this.videoFinished || this.videoEl.ended) {
+            this.videoFinished = false;
+            this.videoEl.currentTime = 0;
+            this.btnToggle.textContent = "Pauza";
+            if (this.activeStatusText) {
+              this._setStatus(this.activeStatusText, this.activeStatusColor);
+            }
+            this._playVideoSafely(this.requestId);
+            return;
+          }
+          if (this.videoEl.paused) {
+            this.btnToggle.textContent = "Pauza";
+            this._playVideoSafely(this.requestId);
+          } else {
+            this.videoEl.pause();
+            this.btnToggle.textContent = "Wznów";
+          }
+        }
+      }
+
+      // =====================================================================
+      // WSPÓLNA GRUPA PRZYCISKÓW ODPOWIEDZI
+      // =====================================================================
+      class AnswerButtonsGroup {
+        constructor(containerEl, onSelect, selectedClass = "ans-selected-study") {
+          this.container = containerEl;
+          this.onSelect = onSelect;
+          this.selectedClass = selectedClass;
+          this.qType = "TAK/NIE";
+          this.buttons = new Map();
+        }
+
+        clear() {
+          this.container.innerHTML = "";
+          this.buttons.clear();
+        }
+
+        render(q) {
+          this.clear();
+          this.qType = getQuestionType(q);
+
+          if (this.qType === "TAK/NIE") {
+            const row = document.createElement("div");
+            row.className = "answers-yn";
+            for (const [key, label] of [["TAK", "Tak"], ["NIE", "Nie"]]) {
+              const btn = document.createElement("button");
+              btn.type = "button";
+              btn.className = "btn-yn";
+              btn.textContent = label;
+              btn.addEventListener("click", () => this.onSelect(key));
+              row.appendChild(btn);
+              this.buttons.set(key, btn);
+            }
+            this.container.appendChild(row);
+          } else {
+            const col = document.createElement("div");
+            col.className = "answers-abc";
+            const options = [
+              ["A", String(q.answerA ?? "")],
+              ["B", String(q.answerB ?? "")],
+              ["C", String(q.answerC ?? "")],
+            ];
+            if (this.qType === "ABCD") {
+              options.push(["D", String(q.answerD ?? "")]);
+            }
+            for (const [key, text] of options) {
+              const btn = document.createElement("button");
+              btn.type = "button";
+              btn.className = "btn-abc";
+              btn.textContent = `  ${key})  ${text}`;
+              btn.addEventListener("click", () => this.onSelect(key));
+              col.appendChild(btn);
+              this.buttons.set(key, btn);
+            }
+            this.container.appendChild(col);
+          }
+        }
+
+        setSelected(ans) {
+          for (const [key, btn] of this.buttons.entries()) {
+            btn.classList.remove("ans-selected-study", "ans-selected-exam", "ans-correct", "ans-wrong");
+            if (key === ans) {
+              btn.classList.add(this.selectedClass);
+            }
+          }
+        }
+
+        revealResult(correctAns, userAns) {
+          for (const [key, btn] of this.buttons.entries()) {
+            btn.classList.remove("ans-selected-study", "ans-selected-exam", "ans-correct", "ans-wrong");
+            if (key === correctAns) {
+              btn.classList.add("ans-correct");
+            } else if (userAns && key === userAns && userAns !== correctAns) {
+              btn.classList.add("ans-wrong");
+            }
+          }
+        }
+      }
+
+      // =====================================================================
+      // SILNIK EGZAMINU (1:1 Z PYTHONOWYM ExamEngine)
+      // =====================================================================
+      class ExamEngine {
+        constructor() {
+          this.active = false;
+          this.pool = [];
+          this.idx = 0;
+          this.answers = {};
+          this.qTimes = {};
+          this.category = "B";
+          this.startMono = 0;
+          this.qStartMono = 0;
+          this.startDt = "";
+        }
+
+        static analyzeAndBuildPool(allItems, category) {
+          const candidates =
+            category === "Dowolna (cała baza)"
+              ? allItems.slice()
+              : allItems.filter((it) => extractCategories(it.question.categories).includes(category));
+
+          const basicByW = { 3: [], 2: [], 1: [] };
+          const specByW = { 3: [], 2: [], 1: [] };
+
+          for (const it of candidates) {
+            const q = it.question;
+            const qt = getQuestionType(q);
+            const w = getQuestionWeight(q);
+            if (qt === "TAK/NIE") {
+              basicByW[w].push(it);
+            } else {
+              specByW[w].push(it);
+            }
+          }
+
+          const reqBasic = { 3: 10, 2: 6, 1: 4 };
+          const reqSpec = { 3: 6, 2: 4, 1: 2 };
+
+          const missingMsgs = [];
+          for (const w of [3, 2, 1]) {
+            if (basicByW[w].length < reqBasic[w]) {
+              missingMsgs.push(`Podstawowa (${w} pkt): dostępne ${basicByW[w].length}/${reqBasic[w]}`);
+            }
+          }
+          for (const w of [3, 2, 1]) {
+            if (specByW[w].length < reqSpec[w]) {
+              missingMsgs.push(`Specjalistyczna (${w} pkt): dostępne ${specByW[w].length}/${reqSpec[w]}`);
+            }
+          }
+
+          let basicChosen = [];
+          for (const w of [3, 2, 1]) {
+            basicChosen = basicChosen.concat(sampleArray(basicByW[w], reqBasic[w]));
+          }
+          basicChosen = shuffleArray(basicChosen);
+
+          let specChosen = [];
+          for (const w of [3, 2, 1]) {
+            specChosen = specChosen.concat(sampleArray(specByW[w], reqSpec[w]));
+          }
+          specChosen = shuffleArray(specChosen);
+
+          return { pool: basicChosen.concat(specChosen), missingMsgs };
+        }
+
+        start(pool, category) {
+          this.pool = pool;
+          this.category = category;
+          this.idx = 0;
+          this.answers = {};
+          this.qTimes = {};
+          this.active = true;
+          const now = performance.now() / 1000;
+          this.startMono = now;
+          this.qStartMono = now;
+          this.startDt = formatNowTimestamp();
+        }
+
+        abort() {
+          this.active = false;
+          this.pool = [];
+        }
+
+        currentItem() {
+          if (!this.active || this.idx >= this.pool.length) return null;
+          return this.pool[this.idx];
+        }
+
+        resetQuestionClock() {
+          this.qStartMono = performance.now() / 1000;
+        }
+
+        selectAnswer(ans) {
+          if (this.active) {
+            this.answers[this.idx] = ans;
+          }
+        }
+
+        recordCurrentQTime() {
+          if (this.active) {
+            this.qTimes[this.idx] = Math.trunc(performance.now() / 1000 - this.qStartMono);
+          }
+        }
+
+        advanceOrFinish() {
+          this.qTimes[this.idx] = Math.trunc(performance.now() / 1000 - this.qStartMono);
+          if (this.idx < this.pool.length - 1) {
+            this.idx++;
+            this.qStartMono = performance.now() / 1000;
+            return true;
+          }
+          return false;
+        }
+
+        getTickInfo() {
+          const now = performance.now() / 1000;
+          const totalElapsed = now - this.startMono;
+          const globalRem = Math.max(0, Math.trunc(EXAM_TOTAL_SECONDS - totalElapsed));
+          if (totalElapsed >= EXAM_TOTAL_SECONDS) {
+            return { globalExpired: true, globalRem: 0 };
+          }
+
+          const item = this.pool[this.idx];
+          const qt = getQuestionType(item.question);
+          const qElapsed = now - this.qStartMono;
+
+          let limit, rem, phaseTxt, phaseColor, timerColor, pct;
+
+          if (qt === "TAK/NIE") {
+            limit = EXAM_BASIC_READ_SEC + EXAM_BASIC_ANSWER_SEC;
+            if (qElapsed < EXAM_BASIC_READ_SEC) {
+              rem = Math.max(1, Math.trunc(EXAM_BASIC_READ_SEC - qElapsed + 0.999));
+              phaseTxt = "Faza 1/2: Zapoznanie z treścią / filmem";
+              phaseColor = THEME.blueLight;
+              timerColor = THEME.blueLight;
+              pct = Math.max(0, ((EXAM_BASIC_READ_SEC - qElapsed) / EXAM_BASIC_READ_SEC) * 100);
+            } else {
+              rem = Math.max(0, Math.trunc(limit - qElapsed + 0.999));
+              phaseTxt = "Faza 2/2: Czas na udzielenie odpowiedzi";
+              phaseColor = rem <= 5 ? THEME.orange : THEME.greenBright;
+              timerColor = rem <= 5 ? THEME.redSoft : THEME.greenBright;
+              pct = Math.max(0, ((limit - qElapsed) / EXAM_BASIC_ANSWER_SEC) * 100);
+            }
+          } else {
+            limit = EXAM_SPEC_TOTAL_SEC;
+            rem = Math.max(0, Math.trunc(limit - qElapsed + 0.999));
+            phaseTxt = "Przeczytaj pytanie i zaznacz odpowiedź";
+            phaseColor = THEME.text;
+            timerColor = rem <= 10 ? THEME.redSoft : THEME.greenBright;
+            pct = Math.max(0, ((limit - qElapsed) / limit) * 100);
+          }
+
+          return {
+            globalExpired: false,
+            globalRem,
+            qExpired: qElapsed >= limit,
+            qRem: rem,
+            phaseTxt,
+            phaseColor,
+            timerColor,
+            progressPct: pct,
+          };
+        }
+
+        finalize() {
+          this.active = false;
+          const durationSec = Math.max(1, Math.trunc(performance.now() / 1000 - this.startMono));
+          let score = 0;
+          let maxScore = 0;
+          let correctCount = 0;
+          let basicScore = 0;
+          let basicMax = 0;
+          let specScore = 0;
+          let specMax = 0;
+          const qRecords = [];
+
+          this.pool.forEach((item, i) => {
+            const q = item.question;
+            const qt = getQuestionType(q);
+            const w = getQuestionWeight(q);
+            const corr = normalizeCorrectValue(q.correct ?? "");
+            const userAns = this.answers[i] || "";
+            const isOk = Boolean(userAns) && userAns === corr;
+            const earned = isOk ? w : 0;
+
+            maxScore += w;
+            score += earned;
+            if (isOk) correctCount++;
+
+            const isBasic = qt === "TAK/NIE";
+            if (isBasic) {
+              basicMax += w;
+              basicScore += earned;
+            } else {
+              specMax += w;
+              specScore += earned;
+            }
+
+            const [mediaName, mediaType] = getMediaInfo(q);
+            qRecords.push({
+              nr: i + 1,
+              qid: item._qid,
+              part: isBasic ? "Podstawowa" : "Specjalistyczna",
+              weight: w,
+              qtype: qt,
+              user_answer: userAns,
+              correct_answer: corr,
+              is_correct: isOk,
+              points_earned: earned,
+              time_spent: this.qTimes[i] ?? 0,
+              questionText: String(q.questionText ?? ""),
+              answerA: String(q.answerA ?? ""),
+              answerB: String(q.answerB ?? ""),
+              answerC: String(q.answerC ?? ""),
+              answerD: String(q.answerD ?? ""),
+              legalSource: getLegalText(q),
+              media: mediaName,
+              mediaType: mediaType,
+            });
+          });
+
+          const passThreshold =
+            maxScore === EXAM_MAX_SCORE
+              ? EXAM_PASS_SCORE
+              : Math.round(maxScore * (EXAM_PASS_SCORE / EXAM_MAX_SCORE));
+
+          return {
+            exam_id: `ex_${Math.floor(Date.now() / 1000)}`,
+            date: this.startDt || formatNowTimestamp(),
+            duration_seconds: durationSec,
+            category: this.category,
+            score,
+            max_score: maxScore,
+            pass_threshold: passThreshold,
+            passed: score >= passThreshold,
+            correct_count: correctCount,
+            total_count: this.pool.length,
+            basic_score: basicScore,
+            basic_max: basicMax,
+            spec_score: specScore,
+            spec_max: specMax,
+            questions: qRecords,
+          };
+        }
+      }
+
+      // =====================================================================
+      // WIDOK: NAUKA (CAŁA BAZA / TRUDNE PYTANIA)
+      // =====================================================================
+      class StudyView {
+        constructor(dbRepo, progressRepo, callbacks) {
+          this.dbRepo = dbRepo;
+          this.progressRepo = progressRepo;
+          this.callbacks = callbacks;
+
+          this.mode = "all";
+          this.filtered = [];
+          this.index = 0;
+          this.selectedAnswer = "";
+
+          this.el = {
+            section: document.getElementById("viewStudy"),
+            badgeWeight: document.getElementById("studyBadgeWeight"),
+            badgeCat: document.getElementById("studyBadgeCat"),
+            badgeId: document.getElementById("studyBadgeId"),
+            solvedPill: document.getElementById("studySolvedPill"),
+            modePill: document.getElementById("studyModePill"),
+            questionText: document.getElementById("studyQuestionText"),
+            legalSource: document.getElementById("studyLegalSource"),
+            checkResult: document.getElementById("studyCheckResult"),
+            jsonCard: document.getElementById("studyJsonCard"),
+            jsonDetails: document.getElementById("studyJsonDetails"),
+            counter: document.getElementById("studyCounter"),
+            slider: document.getElementById("studySlider"),
+            btnFinish: document.getElementById("btnStudyFinish"),
+            btnCheck: document.getElementById("btnStudyCheck"),
+            btnDifficult: document.getElementById("btnStudyDifficult"),
+            btnNext: document.getElementById("btnStudyNext"),
+            btnPrev: document.getElementById("btnStudyPrev"),
+            chkBrowse: document.getElementById("chkBrowseMode"),
+            chkJson: document.getElementById("chkShowJson"),
+            btnRandom: document.getElementById("btnStudyRandom"),
+            inpJump: document.getElementById("inpJump"),
+            btnJump: document.getElementById("btnJump"),
+            selType: document.getElementById("selTypeFilter"),
+            selCat: document.getElementById("selCatFilter"),
+            selStatus: document.getElementById("selStatusFilter"),
+            inpSearch: document.getElementById("inpSearch"),
+            btnApply: document.getElementById("btnApplyFilters"),
+            btnReset: document.getElementById("btnResetFilters"),
+          };
+
+          this.mediaBox = new MediaPlayerBox(document.getElementById("studyMediaContainer"));
+          this.answerGroup = new AnswerButtonsGroup(
+            document.getElementById("studyAnswersContainer"),
+            (ans) => this.selectAnswer(ans),
+            "ans-selected-study"
+          );
+
+          this._bindEvents();
+        }
+
+        _bindEvents() {
+          this.el.btnFinish.addEventListener("click", () => {
+            this.progressRepo.save();
+            this.callbacks.onFinishSession();
+          });
+          this.el.btnCheck.addEventListener("click", () => this.checkAnswer(true));
+          this.el.btnDifficult.addEventListener("click", () => this.toggleCurrentDifficult());
+          this.el.btnNext.addEventListener("click", () => this.nextQuestion());
+          this.el.btnPrev.addEventListener("click", () => this.prevQuestion());
+          this.el.chkBrowse.addEventListener("change", () => this.loadQuestion());
+          this.el.chkJson.addEventListener("change", () => {
+            this.el.jsonCard.classList.toggle("hidden", !this.el.chkJson.checked);
+          });
+          this.el.btnRandom.addEventListener("click", () => this.randomQuestion());
+          this.el.btnJump.addEventListener("click", () => this.jumpQuestion());
+          this.el.inpJump.addEventListener("keydown", (e) => {
+            if (e.key === "Enter") this.jumpQuestion();
+          });
+          this.el.selType.addEventListener("change", () => this.applyFilters(false));
+          this.el.selCat.addEventListener("change", () => this.applyFilters(false));
+          this.el.selStatus.addEventListener("change", () => this.applyFilters(false));
+          this.el.inpSearch.addEventListener("keydown", (e) => {
+            if (e.key === "Enter") this.applyFilters(false);
+          });
+          this.el.btnApply.addEventListener("click", () => this.applyFilters(false));
+          this.el.btnReset.addEventListener("click", () => this.resetFilters());
+
+          this.el.slider.addEventListener("input", () => {
+            if (this.filtered.length === 0) return;
+            const idx = Number(this.el.slider.value);
+            this.el.counter.textContent = `${idx + 1} z ${this.filtered.length}`;
+            this._updateSliderFill();
+          });
+          this.el.slider.addEventListener("change", () => {
+            const idx = Number(this.el.slider.value);
+            if (this.filtered.length > 0 && idx >= 0 && idx < this.filtered.length) {
+              this.index = idx;
+              this.loadQuestion();
+            }
+          });
+        }
+
+        _updateSliderFill() {
+          const max = Number(this.el.slider.max) || 0;
+          const val = Number(this.el.slider.value) || 0;
+          const pct = max > 0 ? (val / max) * 100 : 0;
+          this.el.slider.style.background = `linear-gradient(to right, #2b59c3 0%, #2b59c3 ${pct}%, #334155 ${pct}%, #334155 100%)`;
+        }
+
+        setCategories(categories) {
+          const prev = this.el.selCat.value;
+          this.el.selCat.innerHTML = "";
+          for (const cat of ["Wszystkie", ...categories]) {
+            const opt = document.createElement("option");
+            opt.value = cat;
+            opt.textContent = cat;
+            this.el.selCat.appendChild(opt);
+          }
+          this.el.selCat.value = ["Wszystkie", ...categories].includes(prev) ? prev : "Wszystkie";
+        }
+
+        setMode(mode, restoreLast = true) {
+          this.mode = mode;
+          this.applyFilters(restoreLast);
+        }
+
+        launchWithStatus(statusVal) {
+          this.mode = "all";
+          this.el.selType.value = "Wszystkie";
+          this.el.selCat.value = "Wszystkie";
+          this.el.selStatus.value = statusVal;
+          this.el.inpSearch.value = "";
+          this.applyFilters(false);
+        }
+
+        applyFilters(restoreLast = false) {
+          const tFilter = this.el.selType.value;
+          const cFilter = this.el.selCat.value;
+          const sFilter = this.el.selStatus.value;
+          const query = this.el.inpSearch.value.trim().toLowerCase();
+
+          const filtered = [];
+          for (const item of this.dbRepo.items) {
+            const qid = item._qid;
+            if (this.mode === "difficult" && !this.progressRepo.difficultIds.has(qid)) continue;
+
+            const q = item.question;
+            if (tFilter !== "Wszystkie" && getQuestionType(q) !== tFilter) continue;
+            if (cFilter !== "Wszystkie" && !extractCategories(q.categories).includes(cFilter)) continue;
+
+            const ansRec = this.progressRepo.answered[qid];
+            if (sFilter === "Nierozwiązane" && ansRec !== undefined) continue;
+            if (sFilter === "Poprawne" && (!ansRec || !ansRec.correct)) continue;
+            if (sFilter === "Błędne" && (!ansRec || ansRec.correct)) continue;
+
+            if (query) {
+              const modName = q.module && typeof q.module === "object" ? q.module.name || "" : "";
+              const haystack = [
+                q.id ?? "",
+                q.externalId ?? "",
+                item.ordinalNumber ?? "",
+                q.questionText ?? "",
+                q.answerA ?? "",
+                q.answerB ?? "",
+                q.answerC ?? "",
+                q.answerD ?? "",
+                q.media ?? "",
+                q.legalSource ?? "",
+                modName,
+              ]
+                .join(" ")
+                .toLowerCase();
+              if (!haystack.includes(query)) continue;
+            }
+
+            filtered.push(item);
+          }
+
+          this.filtered = filtered;
+          this.index = 0;
+
+          if (restoreLast && filtered.length > 0) {
+            const lastQid = this.progressRepo.lastStudyQid[this.mode];
+            if (lastQid) {
+              const foundIdx = filtered.findIndex((it) => it._qid === lastQid);
+              if (foundIdx >= 0) this.index = foundIdx;
+            }
+          }
+
+          if (this.filtered.length > 0) {
+            this.loadQuestion();
+          } else {
+            this._clearView();
+          }
+        }
+
+        _clearView() {
+          const emptyMsg =
+            this.mode === "all"
+              ? "Brak pytań w tym widoku."
+              : "Brak pytań na liście trudnych.\nMożesz dodać pytanie przyciskiem «Dodaj do trudnych».";
+          this.mediaBox.showPlaceholder(emptyMsg);
+          this.el.badgeWeight.textContent = "--";
+          this.el.badgeCat.textContent = "--";
+          this.el.badgeId.textContent = "--";
+          this.el.solvedPill.textContent = "";
+          this.el.solvedPill.className = "pill";
+          this.el.modePill.textContent = this.mode === "difficult" ? "TRUDNE PYTANIA" : "CAŁA BAZA";
+          this.el.counter.textContent = "0 z 0";
+          this.el.slider.min = "0";
+          this.el.slider.max = "0";
+          this.el.slider.value = "0";
+          this._updateSliderFill();
+          this.el.questionText.textContent =
+            this.mode === "all"
+              ? "Brak pytań spełniających wybrane kryteria."
+              : "Lista trudnych pytań jest pusta.";
+          this.answerGroup.clear();
+          this.el.checkResult.textContent = "";
+          this.el.legalSource.textContent = "--";
+          this.el.legalSource.style.color = THEME.muted;
+        }
+
+        loadQuestion() {
+          if (this.filtered.length === 0) {
+            this._clearView();
+            return;
+          }
+          if (this.index >= this.filtered.length) {
+            this.index = this.filtered.length - 1;
+          }
+
+          const item = this.filtered[this.index];
+          const q = item.question;
+          const qid = item._qid;
+          this.progressRepo.lastStudyQid[this.mode] = qid;
+          this.progressRepo.scheduleSave();
+          this.selectedAnswer = "";
+
+          this.el.badgeWeight.textContent = String(getQuestionWeight(q));
+          let cats = String(q.categories || "--");
+          if (this.el.selCat.value !== "Wszystkie") cats = this.el.selCat.value;
+          this.el.badgeCat.textContent = cats;
+          this.el.badgeId.textContent = String(q.id ?? q.externalId ?? qid);
+          this.el.modePill.textContent = this.mode === "difficult" ? "TRUDNE PYTANIA" : "CAŁA BAZA";
+
+          const prevRec = this.progressRepo.answered[qid];
+          this._updateSolvedPill(prevRec);
+
+          const total = this.filtered.length;
+          this.el.counter.textContent = `${this.index + 1} z ${total}`;
+          this.el.slider.min = "0";
+          this.el.slider.max = String(Math.max(0, total - 1));
+          this.el.slider.value = String(this.index);
+          this._updateSliderFill();
+          this._refreshDifficultBtn(qid);
+
+          this.el.questionText.textContent = String(q.questionText ?? "");
+          this.answerGroup.render(q);
+
+          this.el.checkResult.textContent = "";
+          this.el.legalSource.textContent =
+            "Kliknij «Sprawdź odpowiedź» lub włącz tryb przeglądania, aby zobaczyć podstawę prawną.";
+          this.el.legalSource.style.color = THEME.muted;
+          this._fillJsonDetails(item, q);
+
+          if (prevRec !== undefined) {
+            const savedAns = prevRec.answer || "";
+            if (savedAns) this.selectAnswer(savedAns);
+            this.checkAnswer(false);
+          } else if (this.el.chkBrowse.checked) {
+            this.checkAnswer(false);
+          }
+
+          const [mediaName, mediaType] = getMediaInfo(q);
+          this.mediaBox.load(mediaName, mediaType, true);
+          window.scrollTo({ top: 0, behavior: "instant" });
+        }
+
+        _updateSolvedPill(rec) {
+          if (!rec) {
+            this.el.solvedPill.textContent = "NIEROZWIĄZANE";
+            this.el.solvedPill.className = "pill pill-unsolved";
+          } else if (rec.correct) {
+            this.el.solvedPill.textContent = "✓ ROZWIĄZANE POPRAWNIE";
+            this.el.solvedPill.className = "pill pill-correct";
+          } else {
+            this.el.solvedPill.textContent = "✗ ROZWIĄZANE BŁĘDNIE";
+            this.el.solvedPill.className = "pill pill-wrong";
+          }
+        }
+
+        selectAnswer(ans) {
+          if (this.filtered.length === 0) return;
+          this.selectedAnswer = ans;
+          this.answerGroup.setSelected(ans);
+        }
+
+        checkAnswer(recordProgress = true) {
+          if (this.filtered.length === 0) return;
+          const item = this.filtered[this.index];
+          const q = item.question;
+          const qid = item._qid;
+          const correct = normalizeCorrectValue(q.correct ?? "");
+          const userAns = this.selectedAnswer;
+
+          this.answerGroup.revealResult(correct, userAns);
+
+          if (recordProgress && userAns) {
+            const isOk = userAns === correct;
+            this.progressRepo.recordStudyAnswer(qid, q, userAns, isOk);
+            this._updateSolvedPill({ correct: isOk });
+          }
+
+          if (userAns) {
+            if (userAns === correct) {
+              this.el.checkResult.textContent = `✓ POPRAWNIE! (Twoja odp.: ${userAns})`;
+              this.el.checkResult.style.color = THEME.greenBright;
+            } else {
+              this.el.checkResult.textContent = `✗ BŁĄD! Wybrano: ${userAns} • Poprawna: ${correct}`;
+              this.el.checkResult.style.color = THEME.redSoft;
+            }
+          } else {
+            this.el.checkResult.textContent = `Poprawna odpowiedź: ${correct}`;
+            this.el.checkResult.style.color = THEME.blueLight;
+          }
+
+          this.el.legalSource.textContent = getLegalText(q);
+          this.el.legalSource.style.color = THEME.text;
+        }
+
+        _refreshDifficultBtn(qid) {
+          if (this.progressRepo.difficultIds.has(qid)) {
+            this.el.btnDifficult.textContent = "★ Usuń z trudnych";
+            this.el.btnDifficult.className = "btn-outline-red side-btn-md";
+          } else {
+            this.el.btnDifficult.textContent = "Dodaj do trudnych";
+            this.el.btnDifficult.className = "btn-outline-blue side-btn-md";
+          }
+        }
+
+        toggleCurrentDifficult() {
+          if (this.filtered.length === 0) return;
+          const qid = this.filtered[this.index]._qid;
+          this.progressRepo.toggleDifficult(qid);
+          this.callbacks.onBadgesChanged();
+          if (this.mode === "difficult") {
+            this.applyFilters(false);
+          } else {
+            this._refreshDifficultBtn(qid);
+          }
+        }
+
+        _fillJsonDetails(item, q) {
+          const mod = q.module && typeof q.module === "object" ? q.module : {};
+          const [mediaName, mediaType] = getMediaInfo(q);
+          const lines = [
+            `ID: ${q.id} | External ID: ${q.externalId} | Nr w bazie: ${item.ordinalNumber}`,
+            `Kategorie: ${q.categories} | Waga: ${getQuestionWeight(q)} | Typ: ${getQuestionType(q)} | Wersja: ${q.version}`,
+            `Moduł: ${mod.name} (id=${mod.id}, moduleId=${mod.moduleId})`,
+            `Media: '${mediaName}' | Typ mediów: ${mediaType}`,
+            `Źródło: ${q.source} | Aktualizacja: ${q.lastUpdateDate}`,
+          ];
+          this.el.jsonDetails.textContent = lines.join("\n");
+        }
+
+        nextQuestion() {
+          if (this.filtered.length > 0 && this.index < this.filtered.length - 1) {
+            this.index++;
+            this.loadQuestion();
+          }
+        }
+
+        prevQuestion() {
+          if (this.filtered.length > 0 && this.index > 0) {
+            this.index--;
+            this.loadQuestion();
+          }
+        }
+
+        randomQuestion() {
+          if (this.filtered.length > 1) {
+            let newIdx = this.index;
+            while (newIdx === this.index) {
+              newIdx = Math.floor(Math.random() * this.filtered.length);
+            }
+            this.index = newIdx;
+            this.loadQuestion();
+          }
+        }
+
+        jumpQuestion() {
+          const raw = this.el.inpJump.value.trim();
+          if (!raw || this.filtered.length === 0) return;
+
+          for (let idx = 0; idx < this.filtered.length; idx++) {
+            const q = this.filtered[idx].question;
+            if (String(q.id ?? "") === raw || String(q.externalId ?? "") === raw) {
+              this.index = idx;
+              this.loadQuestion();
+              return;
+            }
+          }
+
+          if (/^\d+$/.test(raw)) {
+            const pos = parseInt(raw, 10) - 1;
+            if (pos >= 0 && pos < this.filtered.length) {
+              this.index = pos;
+              this.loadQuestion();
+              return;
+            }
+          }
+
+          showAlert("Nie znaleziono", `Nie znaleziono pytania o ID lub numerze '${raw}'.`);
+        }
+
+        resetFilters() {
+          this.el.selType.value = "Wszystkie";
+          this.el.selCat.value = "Wszystkie";
+          this.el.selStatus.value = "Wszystkie";
+          this.el.inpSearch.value = "";
+          this.applyFilters(false);
+        }
+      }
+
+      // =====================================================================
+      // WIDOK: POSTĘP
+      // =====================================================================
+      class ProgressView {
+        constructor(dbRepo, progressRepo, callbacks) {
+          this.dbRepo = dbRepo;
+          this.progressRepo = progressRepo;
+          this.callbacks = callbacks;
+
+          this.el = {
+            section: document.getElementById("viewProgress"),
+            doneVal: document.getElementById("kpiDoneVal"),
+            doneSub: document.getElementById("kpiDoneSub"),
+            accVal: document.getElementById("kpiAccVal"),
+            accSub: document.getElementById("kpiAccSub"),
+            wrongVal: document.getElementById("kpiWrongVal"),
+            examVal: document.getElementById("kpiExamVal"),
+            examSub: document.getElementById("kpiExamSub"),
+            barTitle: document.getElementById("progBarTitle"),
+            mainBar: document.getElementById("progMainBar"),
+            weightsCard: document.getElementById("progWeightsCard"),
+            typesCard: document.getElementById("progTypesCard"),
+          };
+
+          document.getElementById("btnActRepeatWrong").addEventListener("click", () => callbacks.onLaunchStatus("Błędne"));
+          document.getElementById("btnActUnsolved").addEventListener("click", () => callbacks.onLaunchStatus("Nierozwiązane"));
+          document.getElementById("btnActDifficult").addEventListener("click", () => callbacks.onOpenDifficult());
+          document.getElementById("btnResetProgress").addEventListener("click", () => this._resetProgress());
+        }
+
+        async _resetProgress() {
+          const ok = await showConfirm(
+            "Reset postępu",
+            "Czy na pewno chcesz wyzerować statystyki przerobionych pytań?\n(Historia egzaminów i lista trudnych pytań pozostaną zachowane)."
+          );
+          if (!ok) return;
+          this.progressRepo.answered = {};
+          this.progressRepo.lastStudyQid.all = null;
+          this.progressRepo.save();
+          this.refresh();
+        }
+
+        refresh() {
+          const totalDb = this.dbRepo.items.length;
+          let solvedDb = 0;
+          let correctDb = 0;
+          let wrongDb = 0;
+          let ptsEarned = 0;
+          let ptsPossible = 0;
+
+          const weightStats = { 3: [0, 0, 0], 2: [0, 0, 0], 1: [0, 0, 0] };
+          const typeStats = { "TAK/NIE": [0, 0, 0], ABC: [0, 0, 0], ABCD: [0, 0, 0] };
+
+          for (const item of this.dbRepo.items) {
+            const q = item.question;
+            const qid = item._qid;
+            const w = getQuestionWeight(q);
+            const qt = getQuestionType(q);
+
+            ptsPossible += w;
+            weightStats[w][0]++;
+            if (!typeStats[qt]) typeStats[qt] = [0, 0, 0];
+            typeStats[qt][0]++;
+
+            const rec = this.progressRepo.answered[qid];
+            if (rec !== undefined) {
+              solvedDb++;
+              weightStats[w][1]++;
+              typeStats[qt][1]++;
+              if (rec.correct) {
+                correctDb++;
+                ptsEarned += w;
+                weightStats[w][2]++;
+                typeStats[qt][2]++;
+              } else {
+                wrongDb++;
+              }
+            }
+          }
+
+          const pctDone = totalDb > 0 ? (solvedDb / totalDb) * 100 : 0;
+          const pctAcc = solvedDb > 0 ? (correctDb / solvedDb) * 100 : 0;
+
+          const exams = this.progressRepo.examHistory;
+          const examsTotal = exams.length;
+          const examsPassed = exams.filter((ex) => ex.passed).length;
+
+          this.el.doneVal.textContent = `${solvedDb} / ${totalDb}`;
+          this.el.doneSub.textContent = `Trudnych pytań: ${this.progressRepo.difficultIds.size}`;
+          this.el.accVal.textContent = `${correctDb} (${pctAcc.toFixed(1)}%)`;
+          this.el.accSub.textContent = `Zdobyte pkt: ${ptsEarned} / ${ptsPossible}`;
+          this.el.wrongVal.textContent = String(wrongDb);
+          this.el.examVal.textContent = `${examsPassed} / ${examsTotal}`;
+          this.el.examSub.textContent = examsTotal
+            ? `Ostatni: ${exams[0].score ?? 0}/${exams[0].max_score ?? 74} pkt`
+            : "Brak podejść";
+
+          this.el.barTitle.textContent = `Ukończenie wczytanej bazy pytań: ${pctDone.toFixed(1)}% (${solvedDb} z ${totalDb})`;
+          this.el.mainBar.style.width = `${pctDone.toFixed(2)}%`;
+
+          this._renderBreakdown(
+            this.el.weightsCard,
+            "Postęp według wartości punktowej",
+            [
+              [3, "Wysokie znaczenie (3 pkt)"],
+              [2, "Średnie znaczenie (2 pkt)"],
+              [1, "Niskie znaczenie (1 pkt)"],
+            ],
+            weightStats,
+            "#2b59c3"
+          );
+
+          this._renderBreakdown(
+            this.el.typesCard,
+            "Postęp według rodzaju pytania",
+            [
+              ["TAK/NIE", "Wiedza podstawowa (TAK / NIE)"],
+              ["ABC", "Wiedza specjalistyczna (A / B / C)"],
+              ["ABCD", "Pytania A / B / C / D"],
+            ],
+            typeStats,
+            "#f5b800"
+          );
+        }
+
+        _renderBreakdown(container, title, rows, stats, barColor) {
+          container.innerHTML = "";
+          const h = document.createElement("div");
+          h.style.fontSize = "15px";
+          h.style.fontWeight = "700";
+          h.style.marginBottom = "12px";
+          h.textContent = title;
+          container.appendChild(h);
+
+          for (const [key, label] of rows) {
+            const [tot, sol, cor] = stats[key] || [0, 0, 0];
+            const pct = tot > 0 ? (sol / tot) * 100 : 0;
+
+            const row = document.createElement("div");
+            row.className = "breakdown-row";
+
+            const lbl = document.createElement("div");
+            lbl.className = "breakdown-lbl";
+            lbl.textContent = `${label}:  ${sol}/${tot} przerobionych (${cor} poprawnych)`;
+
+            const outer = document.createElement("div");
+            outer.className = "prog-bar-outer sm";
+            const inner = document.createElement("div");
+            inner.className = "prog-bar-inner";
+            inner.style.background = barColor;
+            inner.style.width = `${pct.toFixed(2)}%`;
+            outer.appendChild(inner);
+
+            row.appendChild(lbl);
+            row.appendChild(outer);
+            container.appendChild(row);
+          }
+        }
+      }
+
+      // =====================================================================
+      // WIDOK: EGZAMIN PAŃSTWOWY
+      // =====================================================================
+      class ExamView {
+        constructor(dbRepo, progressRepo, callbacks) {
+          this.dbRepo = dbRepo;
+          this.progressRepo = progressRepo;
+          this.callbacks = callbacks;
+
+          this.engine = new ExamEngine();
+          this.tickInterval = null;
+          this.currentSummaryExam = null;
+          this.currentSummaryQid = null;
+          this.summaryOrigin = "exam";
+
+          this.el = {
+            section: document.getElementById("viewExam"),
+            setupSub: document.getElementById("examSetupSub"),
+            runSub: document.getElementById("examRunSub"),
+            summarySub: document.getElementById("examSummarySub"),
+            selCat: document.getElementById("selExamCat"),
+            btnStart: document.getElementById("btnStartExam"),
+
+            badgeWeight: document.getElementById("examBadgeWeight"),
+            badgeCat: document.getElementById("examBadgeCat"),
+            badgeId: document.getElementById("examBadgeId"),
+            questionText: document.getElementById("examQuestionText"),
+            btnFinishEarly: document.getElementById("btnExamFinishEarly"),
+            lblGlobalTimer: document.getElementById("lblExamGlobalTimer"),
+            lblCounter: document.getElementById("lblExamCounter"),
+            lblPart: document.getElementById("lblExamPart"),
+            lblPhase: document.getElementById("lblExamPhase"),
+            lblQTimer: document.getElementById("lblExamQTimer"),
+            qProgress: document.getElementById("examQProgress"),
+            btnNext: document.getElementById("btnExamNext"),
+
+            lblSumVerdict: document.getElementById("lblSumVerdict"),
+            lblSumMeta: document.getElementById("lblSumMeta"),
+            btnSumBack: document.getElementById("btnSumBack"),
+            btnSumNewExam: document.getElementById("btnSumNewExam"),
+            sumTableBody: document.getElementById("sumTableBody"),
+            lblSumQHeader: document.getElementById("lblSumQHeader"),
+            btnSumDiff: document.getElementById("btnSumDiff"),
+            lblSumQText: document.getElementById("lblSumQText"),
+            lblSumQAnswers: document.getElementById("lblSumQAnswers"),
+            lblSumQLegal: document.getElementById("lblSumQLegal"),
+          };
+
+          this.examMediaBox = new MediaPlayerBox(document.getElementById("examMediaContainer"));
+          this.summaryMediaBox = new MediaPlayerBox(document.getElementById("sumMediaContainer"));
+          this.answerGroup = new AnswerButtonsGroup(
+            document.getElementById("examAnswersContainer"),
+            (ans) => this._selectAnswer(ans),
+            "ans-selected-exam"
+          );
+
+          this._bindEvents();
+          this.showSubview("setup");
+        }
+
+        get isActive() {
+          return this.engine.active;
+        }
+
+        _bindEvents() {
+          this.el.btnStart.addEventListener("click", () => this.startExam());
+          this.el.btnNext.addEventListener("click", () => this.nextQuestion());
+          this.el.btnFinishEarly.addEventListener("click", () => this._confirmFinishEarly());
+          this.el.btnSumBack.addEventListener("click", () => this._onSummaryBack());
+          this.el.btnSumNewExam.addEventListener("click", () => {
+            this.summaryMediaBox.stop();
+            this.showSubview("setup");
+          });
+          this.el.btnSumDiff.addEventListener("click", () => this._toggleSummaryDifficult());
+        }
+
+        showSubview(view) {
+          this.el.setupSub.classList.toggle("hidden", view !== "setup");
+          this.el.runSub.classList.toggle("hidden", view !== "run");
+          this.el.summarySub.classList.toggle("hidden", view !== "summary");
+        }
+
+        stopAllMedia() {
+          this.examMediaBox.stop();
+          this.summaryMediaBox.stop();
+        }
+
+        setCategories(categories) {
+          const examCats = categories.length > 0 ? categories.slice() : ["B"];
+          if (!examCats.includes("Dowolna (cała baza)")) {
+            examCats.push("Dowolna (cała baza)");
+          }
+          this.el.selCat.innerHTML = "";
+          for (const c of examCats) {
+            const opt = document.createElement("option");
+            opt.value = c;
+            opt.textContent = c;
+            this.el.selCat.appendChild(opt);
+          }
+          this.el.selCat.value = examCats.includes("B") ? "B" : examCats[0];
+        }
+
+        async startExam() {
+          if (this.dbRepo.items.length === 0) {
+            await showAlert("Brak bazy", "Najpierw wczytaj bazę pytań.");
+            return;
+          }
+
+          const cat = this.el.selCat.value || "B";
+          const { pool, missingMsgs } = ExamEngine.analyzeAndBuildPool(this.dbRepo.items, cat);
+          if (pool.length === 0) {
+            await showAlert("Brak pytań", "Nie znaleziono żadnych pytań do utworzenia egzaminu.");
+            return;
+          }
+
+          if (missingMsgs.length > 0) {
+            const proceed = await showConfirm(
+              "Niepełna pula pytań dla wybranej kategorii",
+              `W aktualnie wczytanej bazie dla kategorii '${cat}' brakuje części pytań do pełnego zestawu 32 pytań (74 pkt):\n\n` +
+                missingMsgs.join("\n") +
+                "\n\nCzy mimo to rozpocząć egzamin z dostępnych pytań?"
+            );
+            if (!proceed) return;
+          }
+
+          this.engine.start(pool, cat);
+          this.showSubview("run");
+          this._loadCurrentQuestion();
+          this._startTick();
+        }
+
+        _loadCurrentQuestion() {
+          const item = this.engine.currentItem();
+          if (!item) return;
+
+          this.engine.resetQuestionClock();
+          const q = item.question;
+          const qt = getQuestionType(q);
+          const total = this.engine.pool.length;
+
+          this.el.badgeWeight.textContent = String(getQuestionWeight(q));
+          this.el.badgeCat.textContent = this.engine.category;
+          this.el.badgeId.textContent = String(q.id ?? q.externalId ?? item._qid);
+
+          this.el.lblCounter.textContent = `${this.engine.idx + 1} z ${total}`;
+          const basicTotal = this.engine.pool.filter((x) => getQuestionType(x.question) === "TAK/NIE").length;
+          if (qt === "TAK/NIE") {
+            this.el.lblPart.textContent = `Część podstawowa (${this.engine.idx + 1} / ${basicTotal})`;
+          } else {
+            const specIdx = this.engine.idx - basicTotal + 1;
+            const specTotal = total - basicTotal;
+            this.el.lblPart.textContent = `Część specjalistyczna (${specIdx} / ${specTotal})`;
+          }
+
+          this.el.btnNext.textContent =
+            this.engine.idx === total - 1 ? "Zakończ i sprawdź egzamin" : "Następne pytanie";
+          this.el.questionText.textContent = String(q.questionText ?? "");
+          this.answerGroup.render(q);
+
+          const [mediaName, mediaType] = getMediaInfo(q);
+          // W trakcie egzaminu: brak pauzy/powtórzenia, odtwarza się raz i zostaje na stopklatce
+          this.examMediaBox.load(mediaName, mediaType, false);
+          window.scrollTo({ top: 0, behavior: "instant" });
+        }
+
+        _selectAnswer(ans) {
+          if (!this.engine.active) return;
+          this.engine.selectAnswer(ans);
+          this.answerGroup.setSelected(ans);
+        }
+
+        _stopTick() {
+          if (this.tickInterval !== null) {
+            clearInterval(this.tickInterval);
+            this.tickInterval = null;
+          }
+        }
+
+        _startTick() {
+          this._stopTick();
+          this._tick();
+          this.tickInterval = setInterval(() => this._tick(), 200);
+        }
+
+        _tick() {
+          if (!this.engine.active) return;
+          const info = this.engine.getTickInfo();
+
+          this.el.lblGlobalTimer.textContent = formatMmSs(info.globalRem);
+          this.el.lblGlobalTimer.style.color = info.globalRem <= 60 ? THEME.redSoft : THEME.yellow;
+
+          if (info.globalExpired) {
+            this.engine.recordCurrentQTime();
+            this._finishExam("Upłynął maksymalny czas egzaminu (25 minut).");
+            return;
+          }
+
+          this.el.lblPhase.textContent = info.phaseTxt;
+          this.el.lblPhase.style.color = info.phaseColor;
+          this.el.lblQTimer.textContent = `${info.qRem} s`;
+          this.el.lblQTimer.style.color = info.timerColor;
+          this.el.qProgress.style.width = `${info.progressPct.toFixed(1)}%`;
+
+          if (info.qExpired) {
+            if (this.engine.advanceOrFinish()) {
+              this._loadCurrentQuestion();
+            } else {
+              this._finishExam(null);
+            }
+          }
+        }
+
+        nextQuestion() {
+          if (!this.engine.active) return;
+          if (this.engine.advanceOrFinish()) {
+            this._loadCurrentQuestion();
+          } else {
+            this._finishExam(null);
+          }
+        }
+
+        async _confirmFinishEarly() {
+          if (!this.engine.active) return;
+          const answeredCnt = Object.keys(this.engine.answers).length;
+          const totalCnt = this.engine.pool.length;
+          const ok = await showConfirm(
+            "Zakończyć egzamin?",
+            `Udzielono odpowiedzi na ${answeredCnt} z ${totalCnt} pytań.\n` +
+              "Pytania bez odpowiedzi otrzymają 0 pkt.\n\nCzy zakończyć egzamin i zobaczyć wynik?",
+            "Tak, zakończ",
+            "Wróć do egzaminu",
+            "btn-sm btn-red"
+          );
+          if (ok && this.engine.active) {
+            this.engine.recordCurrentQTime();
+            this._finishExam(null);
+          }
+        }
+
+        abort() {
+          this.engine.abort();
+          this._stopTick();
+          this.examMediaBox.stop();
+          this.showSubview("setup");
+        }
+
+        async _finishExam(reason = null) {
+          if (!this.engine.active) return;
+          this._stopTick();
+          this.examMediaBox.stop();
+
+          const examRecord = this.engine.finalize();
+          this.progressRepo.examHistory.unshift(examRecord);
+          this.progressRepo.save();
+          this.callbacks.onExamSaved();
+
+          if (reason) {
+            await showAlert("Koniec czasu egzaminu", reason);
+          }
+          this.openSummary(examRecord, "exam");
+        }
+
+        openSummary(examRecord, origin = "exam") {
+          this.currentSummaryExam = examRecord;
+          this.summaryOrigin = origin;
+          this.showSubview("summary");
+
+          const passed = Boolean(examRecord.passed);
+          const score = examRecord.score ?? 0;
+          const maxScore = examRecord.max_score ?? 74;
+          const thresh = examRecord.pass_threshold ?? 68;
+
+          if (passed) {
+            this.el.lblSumVerdict.textContent = `WYNIK POZYTYWNY (ZDANY) — ${score} / ${maxScore} pkt`;
+            this.el.lblSumVerdict.style.color = THEME.greenBright;
+          } else {
+            this.el.lblSumVerdict.textContent = `WYNIK NEGATYWNY (NIEZDANY) — ${score} / ${maxScore} pkt`;
+            this.el.lblSumVerdict.style.color = THEME.redSoft;
+          }
+
+          const durStr = formatDurationPl(examRecord.duration_seconds ?? 0);
+          this.el.lblSumMeta.textContent =
+            `Data: ${examRecord.date}  •  Czas trwania: ${durStr}  •  Kategoria: ${examRecord.category}  •  ` +
+            `Próg: ${thresh} pkt  •  Poprawne: ${examRecord.correct_count}/${examRecord.total_count}  •  ` +
+            `Podstawowa: ${examRecord.basic_score ?? 0}/${examRecord.basic_max ?? 46} pkt  •  ` +
+            `Specjalistyczna: ${examRecord.spec_score ?? 0}/${examRecord.spec_max ?? 28} pkt`;
+
+          this.el.btnSumBack.textContent =
+            origin === "results" ? "Wróć do wyników" : "Ekran startowy egzaminu";
+
+          this.el.sumTableBody.innerHTML = "";
+          const questions = examRecord.questions || [];
+          questions.forEach((qr, idx) => {
+            const tr = document.createElement("tr");
+            tr.dataset.idx = String(idx);
+
+            const uAns = qr.user_answer || "BRAK";
+            const cAns = qr.correct_answer || "--";
+            const resTxt = qr.is_correct ? `✓ +${qr.points_earned ?? 0} pkt` : "✗ 0 pkt";
+
+            const cells = [
+              String(qr.nr ?? idx + 1),
+              String(qr.part ?? ""),
+              `${qr.weight ?? 1} pkt`,
+              `${uAns} / ${cAns}`,
+              resTxt,
+            ];
+            cells.forEach((val, cIdx) => {
+              const td = document.createElement("td");
+              td.textContent = val;
+              if (cIdx === 1) td.style.textAlign = "left";
+              if (cIdx === 4) {
+                td.style.fontWeight = "700";
+                td.style.color = qr.is_correct ? THEME.greenBright : THEME.redSoft;
+              }
+              tr.appendChild(td);
+            });
+
+            tr.addEventListener("click", () => this._selectSummaryRow(idx));
+            this.el.sumTableBody.appendChild(tr);
+          });
+
+          if (questions.length > 0) {
+            this._selectSummaryRow(0);
+          }
+        }
+
+        _selectSummaryRow(idx) {
+          const rows = this.el.sumTableBody.querySelectorAll("tr");
+          rows.forEach((r) => r.classList.toggle("selected", Number(r.dataset.idx) === idx));
+          this._displaySummaryQuestion(idx);
+        }
+
+        _displaySummaryQuestion(idx) {
+          if (!this.currentSummaryExam) return;
+          const questions = this.currentSummaryExam.questions || [];
+          if (idx < 0 || idx >= questions.length) return;
+
+          const qr = questions[idx];
+          const qid = String(qr.qid ?? "");
+          this.currentSummaryQid = qid;
+
+          const dbItem = this.dbRepo.qidToItem.get(qid);
+          const qDb = dbItem ? dbItem.question : {};
+
+          const qText = qr.questionText || qDb.questionText || "";
+          const legal = qr.legalSource || (dbItem ? getLegalText(qDb) : "Brak podstawy prawnej.");
+          const mediaName = qr.media || qDb.media || "";
+          const mediaType = qr.mediaType || (dbItem ? getMediaInfo(qDb)[1] : "");
+
+          const statusStr = qr.is_correct ? "POPRAWNIE" : "BŁĘDNIE";
+          this.el.lblSumQHeader.textContent =
+            `Pytanie ${qr.nr ?? idx + 1} • ID: ${qid} • ${qr.part} (${qr.weight} pkt) • ${statusStr}`;
+          this.el.lblSumQHeader.style.color = qr.is_correct ? THEME.greenBright : THEME.redSoft;
+
+          this._refreshSummaryDiffBtn();
+          this.el.lblSumQText.textContent = qText;
+
+          const uAns = qr.user_answer || "Brak odpowiedzi (0 pkt)";
+          const cAns = qr.correct_answer || "--";
+          const ansLines = [
+            `Twoja odpowiedź: ${uAns}`,
+            `Poprawna odpowiedź: ${cAns}`,
+            `Czas odpowiedzi: ${qr.time_spent ?? 0} s`,
+          ];
+          if ((qr.qtype || "TAK/NIE") !== "TAK/NIE") {
+            ansLines.push("");
+            for (const opt of ["A", "B", "C", "D"]) {
+              const txt = qr[`answer${opt}`] || qDb[`answer${opt}`] || "";
+              if (txt) ansLines.push(`  ${opt}) ${txt}`);
+            }
+          }
+          this.el.lblSumQAnswers.textContent = ansLines.join("\n");
+          this.el.lblSumQLegal.textContent = legal;
+
+          this.summaryMediaBox.load(mediaName, mediaType, true);
+        }
+
+        _refreshSummaryDiffBtn() {
+          if (this.currentSummaryQid && this.progressRepo.difficultIds.has(this.currentSummaryQid)) {
+            this.el.btnSumDiff.textContent = "★ Usuń z trudnych";
+            this.el.btnSumDiff.style.color = THEME.redSoft;
+          } else {
+            this.el.btnSumDiff.textContent = "Dodaj do trudnych";
+            this.el.btnSumDiff.style.color = THEME.blueLight;
+          }
+        }
+
+        _toggleSummaryDifficult() {
+          if (!this.currentSummaryQid) return;
+          this.progressRepo.toggleDifficult(this.currentSummaryQid);
+          this.callbacks.onBadgesChanged();
+          this._refreshSummaryDiffBtn();
+        }
+
+        _onSummaryBack() {
+          this.summaryMediaBox.stop();
+          if (this.summaryOrigin === "results") {
+            this.callbacks.onBackToResults();
+          } else {
+            this.showSubview("setup");
+          }
+        }
+      }
+
+      // =====================================================================
+      // WIDOK: HISTORIA WYNIKÓW EGZAMINÓW
+      // =====================================================================
+      class ResultsView {
+        constructor(progressRepo, callbacks) {
+          this.progressRepo = progressRepo;
+          this.callbacks = callbacks;
+          this.selectedIdx = null;
+
+          this.el = {
+            section: document.getElementById("viewResults"),
+            tbody: document.getElementById("resultsTableBody"),
+          };
+
+          document.getElementById("btnResOpen").addEventListener("click", () => this._openSelected());
+          document.getElementById("btnResDelete").addEventListener("click", () => this._deleteSelected());
+        }
+
+        refresh() {
+          this.el.tbody.innerHTML = "";
+          this.selectedIdx = null;
+
+          if (this.progressRepo.examHistory.length === 0) {
+            const tr = document.createElement("tr");
+            const td = document.createElement("td");
+            td.colSpan = 6;
+            td.textContent = "Brak zapisanych wyników egzaminów.";
+            td.style.color = THEME.muted;
+            td.style.padding = "22px";
+            tr.appendChild(td);
+            this.el.tbody.appendChild(tr);
+            return;
+          }
+
+          this.progressRepo.examHistory.forEach((ex, idx) => {
+            const tr = document.createElement("tr");
+            tr.dataset.idx = String(idx);
+
+            const statusTxt = ex.passed ? "✓ POZYTYWNY" : "✗ NEGATYWNY";
+            const cells = [
+              ex.date || "--",
+              formatDurationPl(ex.duration_seconds ?? 0),
+              ex.category || "--",
+              `${ex.score ?? 0} / ${ex.max_score ?? 74} pkt`,
+              `${ex.correct_count ?? 0} / ${ex.total_count ?? 32}`,
+              statusTxt,
+            ];
+            cells.forEach((val, cIdx) => {
+              const td = document.createElement("td");
+              td.textContent = val;
+              if (cIdx === 5) {
+                td.style.fontWeight = "700";
+                td.style.color = ex.passed ? THEME.greenBright : THEME.redSoft;
+              }
+              tr.appendChild(td);
+            });
+
+            tr.addEventListener("click", () => {
+              this.selectedIdx = idx;
+              this.el.tbody.querySelectorAll("tr").forEach((r) =>
+                r.classList.toggle("selected", Number(r.dataset.idx) === idx)
+              );
+            });
+            tr.addEventListener("dblclick", () => {
+              this.selectedIdx = idx;
+              this._openSelected();
+            });
+            this.el.tbody.appendChild(tr);
+          });
+        }
+
+        _openSelected() {
+          if (this.selectedIdx === null || !this.progressRepo.examHistory[this.selectedIdx]) {
+            showAlert("Wybierz egzamin", "Zaznacz egzamin na liście, aby otworzyć podsumowanie.");
+            return;
+          }
+          this.callbacks.onOpenExam(this.progressRepo.examHistory[this.selectedIdx]);
+        }
+
+        async _deleteSelected() {
+          if (this.selectedIdx === null || !this.progressRepo.examHistory[this.selectedIdx]) return;
+          const ok = await showConfirm("Usuń wynik", "Czy na pewno usunąć wybrany wynik egzaminu?");
+          if (!ok) return;
+          this.progressRepo.examHistory.splice(this.selectedIdx, 1);
+          this.progressRepo.save();
+          this.callbacks.onBadgesChanged();
+          this.refresh();
+        }
+      }
+
+      // =====================================================================
+      // GŁÓWNY KOORDYNATOR APLIKACJI
+      // =====================================================================
+      class TestApp {
+        constructor() {
+          this.dbRepo = new DatabaseRepository();
+          this.progressRepo = new ProgressRepository();
+          this.progressRepo.loadSync();
+
+          this.activeTab = "all";
+          this.navButtons = new Map();
+          document.querySelectorAll(".nav-btn").forEach((btn) => {
+            this.navButtons.set(btn.dataset.tab, btn);
+            btn.addEventListener("click", () => this.switchTab(btn.dataset.tab));
+          });
+
+          this.elTopDb = document.getElementById("lblTopDb");
+          this.elDbBanner = document.getElementById("dbBanner");
+          this.elFileDbInput = document.getElementById("fileDbInput");
+          this.elFileProgressInput = document.getElementById("fileProgressInput");
+
+          this.studyView = new StudyView(this.dbRepo, this.progressRepo, {
+            onFinishSession: () => this.switchTab("progress"),
+            onBadgesChanged: () => this.updateNavBadges(),
+          });
+          this.progressView = new ProgressView(this.dbRepo, this.progressRepo, {
+            onLaunchStatus: (st) => this.launchStudyWithStatus(st),
+            onOpenDifficult: () => this.switchTab("difficult"),
+          });
+          this.examView = new ExamView(this.dbRepo, this.progressRepo, {
+            onExamSaved: () => {
+              this.updateNavBadges();
+              this.resultsView.refresh();
+              this.progressView.refresh();
+            },
+            onBadgesChanged: () => this.updateNavBadges(),
+            onBackToResults: () => this.switchTab("results"),
+          });
+          this.resultsView = new ResultsView(this.progressRepo, {
+            onOpenExam: (rec) => {
+              this.switchTab("exam");
+              this.examView.openSummary(rec, "results");
+            },
+            onBadgesChanged: () => this.updateNavBadges(),
+          });
+
+          this._bindGlobalEvents();
+          this.updateNavBadges();
+          this.init();
+        }
+
+        _bindGlobalEvents() {
+          document.getElementById("btnLoadDb").addEventListener("click", () => this.chooseDatabaseFile());
+          this.elFileDbInput.addEventListener("change", (e) => this._handleDbFileChosen(e));
+
+          document.getElementById("btnProgressBackup").addEventListener("click", () => this._openBackupModal());
+          this.elFileProgressInput.addEventListener("change", (e) => this._handleProgressFileChosen(e));
+
+          document.addEventListener("keydown", (e) => {
+            if (this.activeTab !== "all" && this.activeTab !== "difficult") return;
+            if (!modalOverlay.classList.contains("hidden")) return;
+            const tag = (document.activeElement && document.activeElement.tagName) || "";
+            if (["INPUT", "TEXTAREA", "SELECT"].includes(tag)) return;
+            if (e.key === "ArrowLeft") {
+              e.preventDefault();
+              this.studyView.prevQuestion();
+            } else if (e.key === "ArrowRight") {
+              e.preventDefault();
+              this.studyView.nextQuestion();
+            }
+          });
+
+          window.addEventListener("pagehide", () => this.progressRepo.save());
+          window.addEventListener("beforeunload", (e) => {
+            this.progressRepo.save();
+            if (this.examView.isActive) {
+              e.preventDefault();
+              e.returnValue = "";
+            }
+          });
+        }
+
+        async init() {
+          // Przywracanie ewentualnych nowszych danych z IndexedDB
+          const idbRestored = await this.progressRepo.syncFromIndexedDB();
+          if (idbRestored) {
+            this.updateNavBadges();
+          }
+          await this.loadDefaultDatabase();
+        }
+
+        async loadDefaultDatabase() {
+          showLoading("Wczytywanie bazy pytań...", "Pobieranie baza_scalona_tylko_portal.txt");
+          try {
+            const resp = await fetch(DEFAULT_DB_URL);
+            if (!resp.ok) {
+              throw new Error(`HTTP ${resp.status} (${resp.statusText})`);
+            }
+            const text = await resp.text();
+            showLoading("Przetwarzanie pytań...", "Budowanie indeksów i kategorii");
+            // Krótki yield do przeglądarki, by pokazać status przed JSON.parse
+            await new Promise((r) => setTimeout(r, 20));
+            const res = this.dbRepo.parseRawText(text, "baza_scalona_tylko_portal.txt");
+            if (!res.ok) {
+              this._showDbError(res.error);
+            } else {
+              this.elDbBanner.classList.add("hidden");
+              this._onDatabaseLoaded();
+            }
+          } catch (err) {
+            const isFileProto = window.location.protocol === "file:";
+            const msg = isFileProto
+              ? "Wykryto otwarcie pliku lokalnie (file://). Przeglądarki blokują automatyczne pobieranie sąsiednich plików z dysku.\nKliknij przycisk «Wczytaj bazę...» w górnym pasku, aby wskazać plik baza_scalona_tylko_portal.txt ręcznie (na GitHub Pages wczyta się automatycznie)."
+              : `Nie udało się automatycznie wczytać pliku ${DEFAULT_DB_URL} (${err.message}).\nUpewnij się, że plik baza_scalona_tylko_portal.txt znajduje się w tym samym folderze co index.html, albo wczytaj go ręcznie przyciskiem «Wczytaj bazę...».`;
+            this._showDbError(msg);
+          } finally {
+            hideLoading();
+          }
+        }
+
+        _showDbError(msg) {
+          this.elDbBanner.textContent = "";
+          const span = document.createElement("div");
+          span.textContent = msg;
+          span.style.whiteSpace = "pre-wrap";
+          const btn = document.createElement("button");
+          btn.textContent = "Wybierz plik bazy (.txt / .json)";
+          btn.className = "btn-yellow btn-sm";
+          btn.style.marginTop = "10px";
+          btn.addEventListener("click", () => this.chooseDatabaseFile());
+          this.elDbBanner.appendChild(span);
+          this.elDbBanner.appendChild(btn);
+          this.elDbBanner.classList.remove("hidden");
+          this.elTopDb.textContent = "Baza: brak";
+        }
+
+        async chooseDatabaseFile() {
+          if (this.examView.isActive) {
+            const ok = await showConfirm(
+              "Trwa egzamin",
+              "Wczytanie nowej bazy przerwie trwający egzamin. Czy kontynuować?"
+            );
+            if (!ok) return;
+            this.examView.abort();
+          }
+          this.elFileDbInput.value = "";
+          this.elFileDbInput.click();
+        }
+
+        async _handleDbFileChosen(e) {
+          const file = e.target.files && e.target.files[0];
+          if (!file) return;
+          showLoading("Wczytywanie bazy pytań...", file.name);
+          try {
+            const text = await file.text();
+            const res = this.dbRepo.parseRawText(text, file.name);
+            if (!res.ok) {
+              await showAlert("Błąd bazy", res.error);
+              return;
+            }
+            this.elDbBanner.classList.add("hidden");
+            this._onDatabaseLoaded();
+          } catch (err) {
+            await showAlert("Błąd odczytu", `Nie udało się odczytać pliku:\n${err.message}`);
+          } finally {
+            hideLoading();
+          }
+        }
+
+        _onDatabaseLoaded() {
+          this.studyView.setCategories(this.dbRepo.categories);
+          this.examView.setCategories(this.dbRepo.categories);
+          this.elTopDb.textContent = `Baza: ${this.dbRepo.currentName} (${this.dbRepo.items.length} pytań) | Media: ONLINE`;
+          this.updateNavBadges();
+          this.studyView.setMode(this.studyView.mode, true);
+          this.progressView.refresh();
+          this.resultsView.refresh();
+        }
+
+        updateNavBadges() {
+          this.navButtons.get("difficult").textContent = `Trudne pytania (${this.progressRepo.difficultIds.size})`;
+          this.navButtons.get("results").textContent = `Wyniki egzaminów (${this.progressRepo.examHistory.length})`;
+        }
+
+        async switchTab(tabKey) {
+          if (this.examView.isActive && tabKey !== "exam") {
+            const ok = await showConfirm(
+              "Trwa egzamin",
+              "Egzamin jest obecnie w toku. Przerwanie spowoduje jego anulowanie.\n\nCzy na pewno chcesz opuścić egzamin?"
+            );
+            if (!ok) return;
+            this.examView.abort();
+          }
+
+          if (tabKey !== "all" && tabKey !== "difficult") {
+            this.studyView.mediaBox.stop();
+          }
+          if (tabKey !== "exam") {
+            this.examView.stopAllMedia();
+          }
+
+          this.activeTab = tabKey;
+          for (const [k, btn] of this.navButtons.entries()) {
+            btn.classList.toggle("active", k === tabKey);
+          }
+
+          this.studyView.el.section.classList.toggle("hidden", tabKey !== "all" && tabKey !== "difficult");
+          this.progressView.el.section.classList.toggle("hidden", tabKey !== "progress");
+          this.examView.el.section.classList.toggle("hidden", tabKey !== "exam");
+          this.resultsView.el.section.classList.toggle("hidden", tabKey !== "results");
+
+          if (tabKey === "all" || tabKey === "difficult") {
+            if (this.studyView.mode !== tabKey || tabKey === "difficult") {
+              this.studyView.setMode(tabKey, true);
+            } else if (this.studyView.filtered.length > 0) {
+              this.studyView.loadQuestion();
+            }
+          } else if (tabKey === "progress") {
+            this.progressView.refresh();
+          } else if (tabKey === "results") {
+            this.resultsView.refresh();
+          }
+        }
+
+        launchStudyWithStatus(statusVal) {
+          this.studyView.launchWithStatus(statusVal);
+          this.switchTab("all");
+        }
+
+        // =====================================================================
+        // ZARZĄDZANIE KOPIĄ ZAPASOWĄ POSTĘPU (JSON 1:1 Z postep_uzytkownika.json)
+        // =====================================================================
+        async _openBackupModal() {
+          this._pendingImportMode = "replace";
+          const answeredCount = Object.keys(this.progressRepo.answered).length;
+          const info =
+            `Twój postęp jest zapisywany automatycznie w pamięci tej przeglądarki (localStorage + IndexedDB).\n\n` +
+            `Aktualnie zapisano:\n` +
+            `• Przerobione pytania: ${answeredCount}\n` +
+            `• Trudne pytania: ${this.progressRepo.difficultIds.size}\n` +
+            `• Historia egzaminów: ${this.progressRepo.examHistory.length}\n\n` +
+            `Możesz pobrać plik JSON (zgodny 1:1 z postep_uzytkownika.json), aby przenieść dane na inne urządzenie lub wgrać plik z kopii zapasowej.`;
+
+          const choice = await showModal({
+            title: "Kopia zapasowa postępu (JSON)",
+            body: info,
+            buttons: [
+              { label: "Zamknij", value: "close", className: "btn-sm btn-secondary" },
+              { label: "Importuj i połącz", value: "merge", className: "btn-sm btn-blue" },
+              { label: "Importuj i zastąp", value: "replace", className: "btn-sm btn-outline-red" },
+              { label: "Pobierz JSON", value: "export", className: "btn-sm btn-yellow" },
+            ],
+          });
+
+          if (choice === "export") {
+            const payload = this.progressRepo.toPayload();
+            const blob = new Blob([JSON.stringify(payload, null, 2)], { type: "application/json" });
+            const url = URL.createObjectURL(blob);
+            const a = document.createElement("a");
+            a.href = url;
+            a.download = "postep_uzytkownika.json";
+            document.body.appendChild(a);
+            a.click();
+            a.remove();
+            URL.revokeObjectURL(url);
+          } else if (choice === "merge" || choice === "replace") {
+            this._pendingImportMode = choice;
+            this.elFileProgressInput.value = "";
+            this.elFileProgressInput.click();
+          }
+        }
+
+        async _handleProgressFileChosen(e) {
+          const file = e.target.files && e.target.files[0];
+          if (!file) return;
+          try {
+            const text = await file.text();
+            const data = JSON.parse(text);
+            if (!data || typeof data !== "object") throw new Error("Nieprawidłowy obiekt JSON");
+
+            if (this._pendingImportMode === "merge") {
+              this.progressRepo.mergeFromPayload(data);
+            } else {
+              this.progressRepo._applyPayload(data);
+              this.progressRepo.save();
+            }
+
+            this.updateNavBadges();
+            if (this.dbRepo.items.length > 0) {
+              this.studyView.applyFilters(true);
+            }
+            this.progressView.refresh();
+            this.resultsView.refresh();
+            await showAlert("Gotowe", "Postęp użytkownika został pomyślnie wczytany i zapisany w przeglądarce.");
+          } catch (err) {
+            await showAlert("Błąd importu", `Nie udało się wczytać pliku postępu:\n${err.message}`);
+          }
+        }
+      }
+
+      new TestApp();
+    })();
+  </script>
+</body>
+</html>
