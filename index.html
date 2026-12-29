@@ -1318,7 +1318,7 @@
       // =====================================================================
       // KONFIGURACJA I STAŁE (1:1 Z APLIKACJĄ DESKTOPOWĄ)
       // =====================================================================
-      const DEFAULT_DB_URL = "./baza_scalona_tylko_portal.txt";
+      const DEFAULT_DB_URL = "./baza.txt";
       const ONLINE_BASE_URL = "https://bezpiecznykierowca.eu/internetmedia/640x360";
       const STORAGE_KEY = "prawo_jazdy_postep_v1";
       const IDB_NAME = "PrawoJazdyWebDB";
@@ -3701,7 +3701,7 @@
         }
 
         async loadDefaultDatabase() {
-          showLoading("Wczytywanie bazy pytań...", "Pobieranie baza_scalona_tylko_portal.txt");
+          showLoading("Wczytywanie bazy pytań...", "Pobieranie baza.txt");
           try {
             const resp = await fetch(DEFAULT_DB_URL);
             if (!resp.ok) {
@@ -3711,7 +3711,7 @@
             showLoading("Przetwarzanie pytań...", "Budowanie indeksów i kategorii");
             // Krótki yield do przeglądarki, by pokazać status przed JSON.parse
             await new Promise((r) => setTimeout(r, 20));
-            const res = this.dbRepo.parseRawText(text, "baza_scalona_tylko_portal.txt");
+            const res = this.dbRepo.parseRawText(text, "baza.txt");
             if (!res.ok) {
               this._showDbError(res.error);
             } else {
@@ -3721,8 +3721,8 @@
           } catch (err) {
             const isFileProto = window.location.protocol === "file:";
             const msg = isFileProto
-              ? "Wykryto otwarcie pliku lokalnie (file://). Przeglądarki blokują automatyczne pobieranie sąsiednich plików z dysku.\nKliknij przycisk «Wczytaj bazę...» w górnym pasku, aby wskazać plik baza_scalona_tylko_portal.txt ręcznie (na GitHub Pages wczyta się automatycznie)."
-              : `Nie udało się automatycznie wczytać pliku ${DEFAULT_DB_URL} (${err.message}).\nUpewnij się, że plik baza_scalona_tylko_portal.txt znajduje się w tym samym folderze co index.html, albo wczytaj go ręcznie przyciskiem «Wczytaj bazę...».`;
+              ? "Wykryto otwarcie pliku lokalnie (file://). Przeglądarki blokują automatyczne pobieranie sąsiednich plików z dysku.\nKliknij przycisk «Wczytaj bazę...» w górnym pasku, aby wskazać plik baza.txt ręcznie (na GitHub Pages wczyta się automatycznie)."
+              : `Nie udało się automatycznie wczytać pliku ${DEFAULT_DB_URL} (${err.message}).\nUpewnij się, że plik baza.txt znajduje się w tym samym folderze co index.html, albo wczytaj go ręcznie przyciskiem «Wczytaj bazę...».`;
             this._showDbError(msg);
           } finally {
             hideLoading();
