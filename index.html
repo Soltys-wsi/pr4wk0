@@ -3,34 +3,43 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
-  <meta name="theme-color" content="#0b1120" />
+  <meta name="theme-color" content="#090e1a" />
   <title>Prawo Jazdy — Nauka i Egzamin Państwowy</title>
   <style>
     :root {
-      --bg: #0b1120;
-      --nav-bg: #111827;
-      --card: #162032;
-      --card-alt: #1e293b;
-      --input-bg: #0f172a;
-      --border: #2d3b52;
-      --text: #f1f5f9;
+      color-scheme: dark;
+      --bg: #090e1a;
+      --bg-accent: radial-gradient(circle at top center, #131e36 0%, #090e1a 55%);
+      --nav-bg: rgba(13, 20, 36, 0.92);
+      --card: #111a2e;
+      --card-alt: #18233c;
+      --card-hover: #21304f;
+      --input-bg: #0b1222;
+      --border: #253451;
+      --border-strong: #374c73;
+      --text: #f8fafc;
+      --text-soft: #cbd5e1;
       --muted: #94a3b8;
-      --blue: #2b59c3;
-      --blue-hover: #3b6ee0;
+      --blue: #2563eb;
+      --blue-hover: #3b82f6;
       --blue-light: #60a5fa;
+      --blue-soft-bg: rgba(59, 130, 246, 0.14);
       --yellow: #f5b800;
-      --yellow-hover: #ffd028;
-      --yellow-text: #0f172a;
-      --green: #15803d;
-      --green-bright: #22c55e;
+      --yellow-hover: #ffca28;
+      --yellow-text: #090e1a;
+      --green: #16a34a;
+      --green-bright: #4ade80;
+      --green-soft-bg: rgba(34, 197, 94, 0.14);
       --red: #dc2626;
       --red-soft: #f87171;
-      --orange: #ea580c;
-      --slider-track: #334155;
-      --slider-fill: #2b59c3;
-      --slider-thumb: #f8fafc;
-      --font-sans: "Segoe UI", system-ui, -apple-system, BlinkMacSystemFont, Roboto, Arial, sans-serif;
-      --font-mono: Consolas, "SFMono-Regular", Menlo, Monaco, monospace;
+      --red-soft-bg: rgba(239, 68, 68, 0.14);
+      --orange: #fb923c;
+      --slider-track: #263552;
+      --shadow-card: 0 10px 28px rgba(0, 0, 0, 0.28);
+      --font-sans: "Inter", "Segoe UI", system-ui, -apple-system, BlinkMacSystemFont, Roboto, Arial, sans-serif;
+      --font-mono: ui-monospace, "SFMono-Regular", Consolas, Menlo, Monaco, monospace;
+      --radius-card: 12px;
+      --radius-btn: 8px;
     }
 
     * {
@@ -41,9 +50,14 @@
       margin: 0;
       padding: 0;
       background: var(--bg);
+      background-image: var(--bg-accent);
+      background-attachment: fixed;
       color: var(--text);
       font-family: var(--font-sans);
+      line-height: 1.45;
       min-height: 100vh;
+      min-height: 100dvh;
+      -webkit-font-smoothing: antialiased;
       -webkit-tap-highlight-color: transparent;
     }
 
@@ -54,6 +68,23 @@
     button {
       touch-action: manipulation;
       cursor: pointer;
+      transition: background-color 0.15s ease, border-color 0.15s ease, transform 0.08s ease, opacity 0.15s ease;
+    }
+
+    button:active:not(:disabled) {
+      transform: translateY(1px);
+    }
+
+    button:disabled {
+      cursor: not-allowed;
+      opacity: 0.45;
+    }
+
+    button:focus-visible,
+    input:focus-visible,
+    select:focus-visible {
+      outline: 2px solid var(--blue-light);
+      outline-offset: 2px;
     }
 
     .hidden {
@@ -63,8 +94,10 @@
     /* TOP NAVBAR */
     .top-nav {
       background: var(--nav-bg);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
       border-bottom: 1px solid var(--border);
-      padding: 10px 16px;
+      padding: max(10px, env(safe-area-inset-top)) max(18px, env(safe-area-inset-right)) 10px max(18px, env(safe-area-inset-left));
       display: flex;
       flex-wrap: wrap;
       align-items: center;
@@ -84,22 +117,25 @@
 
     .nav-btn {
       background: var(--card-alt);
-      color: var(--text);
-      border: 0;
-      border-radius: 4px;
+      color: var(--text-soft);
+      border: 1px solid transparent;
+      border-radius: var(--radius-btn);
       padding: 8px 14px;
       font-size: 13px;
       font-weight: 700;
-      transition: background 0.15s ease;
+      min-height: 36px;
     }
 
     .nav-btn:hover {
-      background: #273549;
+      background: var(--card-hover);
+      color: var(--text);
     }
 
     .nav-btn.active {
       background: var(--blue);
       color: #ffffff;
+      border-color: rgba(147, 197, 253, 0.35);
+      box-shadow: 0 2px 10px rgba(37, 99, 235, 0.35);
     }
 
     .nav-right {
@@ -113,29 +149,37 @@
       font-size: 12px;
       color: var(--muted);
       margin-right: 4px;
+      background: var(--card);
+      border: 1px solid var(--border);
+      padding: 5px 10px;
+      border-radius: 999px;
     }
 
     .btn-sm {
-      border: 0;
-      border-radius: 4px;
-      padding: 6px 12px;
-      font-size: 12px;
-      font-weight: 600;
+      border: 1px solid transparent;
+      border-radius: var(--radius-btn);
+      padding: 7px 12px;
+      font-size: 12.5px;
+      font-weight: 700;
+      min-height: 34px;
     }
 
     .btn-secondary {
       background: var(--card-alt);
       color: var(--text);
+      border-color: var(--border);
     }
 
     .btn-secondary:hover {
-      background: #29364a;
+      background: var(--card-hover);
+      border-color: var(--border-strong);
     }
 
     .btn-yellow {
       background: var(--yellow);
       color: var(--yellow-text);
-      font-weight: 700;
+      font-weight: 800;
+      border: 1px solid rgba(255, 255, 255, 0.12);
     }
 
     .btn-yellow:hover {
@@ -146,6 +190,7 @@
       background: var(--blue);
       color: #ffffff;
       font-weight: 700;
+      border: 1px solid rgba(147, 197, 253, 0.2);
     }
 
     .btn-blue:hover {
@@ -156,6 +201,7 @@
       background: var(--red);
       color: #ffffff;
       font-weight: 700;
+      border: 1px solid rgba(252, 165, 165, 0.25);
     }
 
     .btn-red:hover {
@@ -163,55 +209,59 @@
     }
 
     .btn-outline-yellow {
-      background: var(--card);
+      background: rgba(245, 184, 0, 0.08);
       color: var(--yellow);
-      border: 1px solid var(--yellow);
+      border: 1px solid rgba(245, 184, 0, 0.55);
       font-weight: 700;
     }
 
     .btn-outline-yellow:hover {
-      background: var(--card-alt);
+      background: rgba(245, 184, 0, 0.18);
+      border-color: var(--yellow);
     }
 
     .btn-outline-blue {
-      background: var(--card);
+      background: rgba(59, 130, 246, 0.08);
       color: var(--blue-light);
-      border: 1px solid var(--blue);
+      border: 1px solid rgba(96, 165, 250, 0.45);
       font-weight: 700;
     }
 
     .btn-outline-blue:hover {
-      background: var(--card-alt);
+      background: rgba(59, 130, 246, 0.18);
+      border-color: var(--blue-light);
     }
 
     .btn-outline-red {
-      background: var(--card);
+      background: rgba(248, 113, 113, 0.08);
       color: var(--red-soft);
-      border: 1px solid var(--red-soft);
+      border: 1px solid rgba(248, 113, 113, 0.5);
       font-weight: 700;
     }
 
     .btn-outline-red:hover {
-      background: var(--card-alt);
+      background: rgba(248, 113, 113, 0.18);
+      border-color: var(--red-soft);
     }
 
     /* MAIN LAYOUT */
     .main-container {
-      max-width: 1440px;
+      max-width: 1420px;
       margin: 0 auto;
-      padding: 16px 18px;
+      padding: 18px max(18px, env(safe-area-inset-right)) max(28px, env(safe-area-inset-bottom)) max(18px, env(safe-area-inset-left));
     }
 
     .card {
       background: var(--card);
       border: 1px solid var(--border);
-      border-radius: 6px;
-      padding: 16px 20px;
+      border-radius: var(--radius-card);
+      padding: 18px 22px;
+      box-shadow: var(--shadow-card);
     }
 
     .study-layout, .exam-run-layout {
       display: flex;
-      gap: 16px;
+      gap: 18px;
       align-items: flex-start;
     }
 
@@ -220,15 +270,24 @@
       min-width: 0;
       display: flex;
       flex-direction: column;
-      gap: 14px;
+      gap: 16px;
     }
 
     .sidebar {
-      width: 310px;
+      width: 320px;
       flex-shrink: 0;
       display: flex;
       flex-direction: column;
-      gap: 12px;
+      gap: 14px;
+    }
+
+    .sidebar-section-title {
+      font-size: 12px;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.6px;
+      color: var(--blue-light);
+      margin-bottom: 2px;
     }
 
     /* BADGES */
@@ -238,83 +297,88 @@
       align-items: center;
       justify-content: space-between;
       gap: 8px;
-      margin-bottom: 12px;
+      margin-bottom: 16px;
+      padding-bottom: 12px;
+      border-bottom: 1px solid var(--border);
     }
 
-    .badges-left {
+    .badges-left, .badges-right {
       display: flex;
       flex-wrap: wrap;
       align-items: center;
       gap: 6px;
     }
 
-    .badges-right {
-      display: flex;
-      flex-wrap: wrap;
+    .badge-chip {
+      display: inline-flex;
       align-items: center;
       gap: 6px;
+      background: var(--card-alt);
+      border: 1px solid var(--border);
+      border-radius: 999px;
+      padding: 3px 10px 3px 9px;
+      font-size: 12px;
     }
 
     .badge-label {
-      font-size: 12px;
       color: var(--muted);
     }
 
     .badge-val {
-      background: var(--blue);
       color: #ffffff;
-      font-size: 12px;
-      font-weight: 700;
-      padding: 3px 10px;
-      border-radius: 3px;
-      margin-right: 8px;
+      font-weight: 800;
     }
 
     .pill {
       font-size: 11px;
-      font-weight: 700;
-      padding: 4px 9px;
-      border-radius: 3px;
-      letter-spacing: 0.2px;
+      font-weight: 800;
+      padding: 4px 10px;
+      border-radius: 999px;
+      letter-spacing: 0.3px;
     }
 
     .pill-mode {
-      background: var(--card-alt);
+      background: rgba(245, 184, 0, 0.14);
       color: var(--yellow);
+      border: 1px solid rgba(245, 184, 0, 0.35);
     }
 
     .pill-unsolved {
       background: var(--card-alt);
       color: var(--muted);
+      border: 1px solid var(--border);
     }
 
     .pill-correct {
-      background: #14532d;
-      color: #86efac;
+      background: var(--green-soft-bg);
+      color: var(--green-bright);
+      border: 1px solid rgba(74, 222, 128, 0.35);
     }
 
     .pill-wrong {
-      background: #7f1d1d;
-      color: #fca5a5;
+      background: var(--red-soft-bg);
+      color: var(--red-soft);
+      border: 1px solid rgba(248, 113, 113, 0.35);
     }
 
     /* MEDIA PLAYER BOX 640x360 */
     .media-box {
       width: 100%;
-      max-width: 640px;
-      margin-bottom: 14px;
+      max-width: 680px;
+      margin: 0 auto 18px auto;
     }
 
     .media-stage {
       position: relative;
       width: 100%;
       aspect-ratio: 16 / 9;
-      background: #000000;
+      background: #050811;
+      border: 1px solid var(--border);
       overflow: hidden;
       display: flex;
       align-items: center;
       justify-content: center;
-      border-radius: 3px;
+      border-radius: 10px;
     }
 
     .media-stage img,
@@ -332,18 +396,58 @@
     }
 
     .media-placeholder {
-      padding: 16px;
+      padding: 20px;
       text-align: center;
       font-size: 14px;
-      line-height: 1.45;
+      line-height: 1.5;
       color: var(--muted);
       white-space: pre-line;
+    }
+
+    .media-reading-overlay {
+      position: absolute;
+      inset: 0;
+      background: radial-gradient(circle at center, #142038 0%, #0a101f 100%);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      padding: 20px;
+      gap: 10px;
+      z-index: 6;
+    }
+
+    .reading-badge {
+      background: var(--blue-soft-bg);
+      color: var(--blue-light);
+      border: 1px solid rgba(96, 165, 250, 0.38);
+      font-size: 11.5px;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.6px;
+      padding: 4px 12px;
+      border-radius: 999px;
+    }
+
+    .reading-title {
+      font-size: 16px;
+      font-weight: 700;
+      color: var(--text);
+      max-width: 480px;
+    }
+
+    .reading-desc {
+      font-size: 13px;
+      color: var(--muted);
+      max-width: 460px;
+      line-height: 1.45;
     }
 
     .media-play-overlay {
       position: absolute;
       inset: 0;
-      background: rgba(11, 17, 32, 0.72);
+      background: rgba(9, 14, 26, 0.78);
       display: flex;
       align-items: center;
       justify-content: center;
@@ -352,21 +456,22 @@
 
     .media-ctrl-bar {
       background: var(--card-alt);
-      padding: 6px 10px;
-      margin-top: 4px;
-      border-radius: 3px;
+      border: 1px solid var(--border);
+      padding: 7px 12px;
+      margin-top: 6px;
+      border-radius: 8px;
       display: flex;
       flex-wrap: wrap;
       align-items: center;
       justify-content: space-between;
-      gap: 6px;
+      gap: 8px;
     }
 
     .media-status {
-      font-size: 11px;
+      font-size: 11.5px;
       font-weight: 700;
       color: var(--muted);
-      word-break: break-all;
+      word-break: break-word;
       flex: 1;
       min-width: 140px;
     }
@@ -380,87 +485,185 @@
 
     .media-btn {
       border: 0;
-      border-radius: 3px;
-      padding: 4px 10px;
-      font-size: 11px;
+      border-radius: 6px;
+      padding: 5px 11px;
+      font-size: 11.5px;
       font-weight: 700;
       color: #ffffff;
     }
 
     /* QUESTION TEXT & ANSWERS */
     .question-text {
-      font-size: 18px;
+      font-size: 19px;
       font-weight: 700;
-      line-height: 1.42;
-      margin: 4px 0 16px 0;
+      line-height: 1.48;
+      color: var(--text);
+      margin: 4px 0 18px 0;
       white-space: pre-wrap;
     }
 
+    .exam-phase-hint {
+      font-size: 12.5px;
+      color: var(--blue-light);
+      background: var(--blue-soft-bg);
+      border: 1px solid rgba(96, 165, 250, 0.28);
+      border-radius: 8px;
+      padding: 8px 12px;
+      margin-bottom: 12px;
+      text-align: center;
+    }
+
     .answers-yn {
-      display: flex;
+      display: grid;
+      grid-template-columns: repeat(2, minmax(140px, 230px));
       justify-content: center;
-      gap: 28px;
-      padding: 4px 0;
+      gap: 18px;
+      padding: 2px 0;
     }
 
     .btn-yn {
-      background: var(--blue);
-      color: #ffffff;
-      border: 0;
-      border-radius: 4px;
-      font-size: 16px;
-      font-weight: 700;
-      padding: 12px 16px;
-      min-width: 160px;
-      transition: background 0.12s ease, transform 0.06s ease;
+      background: var(--card-alt);
+      color: var(--text);
+      border: 1.5px solid var(--border-strong);
+      border-radius: 10px;
+      font-size: 16.5px;
+      font-weight: 800;
+      padding: 14px 18px;
+      min-height: 52px;
     }
 
-    .btn-yn:hover {
-      background: var(--blue-hover);
+    .btn-yn:hover:not(:disabled) {
+      background: var(--blue);
+      border-color: var(--blue-light);
+      color: #ffffff;
     }
 
     .answers-abc {
       display: flex;
       flex-direction: column;
-      gap: 8px;
+      gap: 10px;
     }
 
     .btn-abc {
       background: var(--card-alt);
       color: var(--text);
-      border: 0;
-      border-radius: 4px;
+      border: 1.5px solid var(--border);
+      border-radius: 10px;
       text-align: left;
       padding: 12px 14px;
       font-size: 15px;
-      font-weight: 700;
-      line-height: 1.38;
-      transition: background 0.12s ease;
+      font-weight: 600;
+      line-height: 1.42;
+      min-height: 50px;
+      display: flex;
+      align-items: center;
+      gap: 12px;
     }
 
-    .btn-abc:hover {
-      background: var(--blue);
-      color: #ffffff;
+    .abc-key {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 30px;
+      height: 30px;
+      border-radius: 7px;
+      background: rgba(255, 255, 255, 0.08);
+      border: 1px solid rgba(255, 255, 255, 0.14);
+      font-weight: 800;
+      font-size: 14px;
+      flex-shrink: 0;
+    }
+
+    .abc-label {
+      flex: 1;
+      min-width: 0;
+    }
+
+    .btn-abc:hover:not(:disabled) {
+      background: var(--card-hover);
+      border-color: var(--blue-light);
     }
 
     .ans-selected-study {
-      background: #1d4ed8 !important;
+      background: rgba(37, 99, 235, 0.25) !important;
+      border-color: var(--blue-light) !important;
       color: #ffffff !important;
+    }
+
+    .ans-selected-study .abc-key {
+      background: var(--blue);
+      border-color: var(--blue-light);
+      color: #ffffff;
     }
 
     .ans-selected-exam {
       background: var(--yellow) !important;
+      border-color: #fde047 !important;
       color: var(--yellow-text) !important;
+      font-weight: 800 !important;
+    }
+
+    .ans-selected-exam .abc-key {
+      background: rgba(9, 14, 26, 0.15);
+      border-color: rgba(9, 14, 26, 0.3);
+      color: var(--yellow-text);
     }
 
     .ans-correct {
-      background: var(--green) !important;
+      background: rgba(22, 163, 74, 0.26) !important;
+      border-color: var(--green-bright) !important;
       color: #ffffff !important;
     }
 
+    .ans-correct .abc-key {
+      background: var(--green);
+      border-color: var(--green-bright);
+      color: #ffffff;
+    }
+
     .ans-wrong {
-      background: var(--red) !important;
+      background: rgba(220, 38, 38, 0.26) !important;
+      border-color: var(--red-soft) !important;
       color: #ffffff !important;
+    }
+
+    .ans-wrong .abc-key {
+      background: var(--red);
+      border-color: var(--red-soft);
+      color: #ffffff;
+    }
+
+    /* STUDY ACTION BAR DIRECTLY UNDER ANSWERS */
+    .study-action-bar {
+      margin-top: 18px;
+      padding-top: 16px;
+      border-top: 1px solid var(--border);
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+    }
+
+    .study-check-btn {
+      border-radius: var(--radius-btn);
+      padding: 11px 18px;
+      font-size: 14px;
+      min-height: 44px;
+    }
+
+    .study-nav-pair {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+
+    .study-nav-btn {
+      border-radius: var(--radius-btn);
+      padding: 11px 18px;
+      font-size: 14px;
+      min-height: 44px;
     }
 
     /* LEGAL CARD */
@@ -470,36 +673,37 @@
       justify-content: space-between;
       align-items: center;
       gap: 8px;
-      margin-bottom: 8px;
+      margin-bottom: 10px;
     }
 
     .legal-title {
-      font-size: 20px;
-      font-weight: 700;
+      font-size: 18px;
+      font-weight: 800;
       color: var(--blue-light);
       margin: 0;
     }
 
     .check-result {
       font-size: 14px;
-      font-weight: 700;
+      font-weight: 800;
     }
 
     .legal-body {
-      font-size: 14px;
-      line-height: 1.5;
-      color: var(--muted);
+      font-size: 14.5px;
+      line-height: 1.55;
+      color: var(--text-soft);
       white-space: pre-wrap;
     }
 
     .json-details-box {
       background: var(--input-bg);
-      color: var(--text);
+      border: 1px solid var(--border);
+      color: var(--text-soft);
       font-family: var(--font-mono);
       font-size: 12px;
-      line-height: 1.5;
-      padding: 12px;
-      border-radius: 4px;
+      line-height: 1.55;
+      padding: 12px 14px;
+      border-radius: 8px;
       white-space: pre-wrap;
       word-break: break-word;
     }
@@ -507,28 +711,31 @@
     /* SIDEBAR CONTROLS */
     .side-btn-lg {
       width: 100%;
-      border-radius: 4px;
-      padding: 11px 12px;
+      border-radius: var(--radius-btn);
+      padding: 11px 14px;
       font-size: 14px;
       text-align: center;
+      min-height: 44px;
     }
 
     .side-btn-md {
       width: 100%;
-      border-radius: 4px;
+      border-radius: var(--radius-btn);
       padding: 9px 12px;
       font-size: 13px;
       text-align: center;
+      min-height: 40px;
     }
 
     .counter-box {
-      background: var(--blue);
+      background: var(--blue-soft-bg);
+      border: 1px solid rgba(96, 165, 250, 0.35);
       color: #ffffff;
       text-align: center;
       font-size: 14px;
-      font-weight: 700;
-      padding: 7px 10px;
-      border-radius: 4px;
+      font-weight: 800;
+      padding: 8px 10px;
+      border-radius: var(--radius-btn);
     }
 
     .slider-wrap {
@@ -539,7 +746,7 @@
       -webkit-appearance: none;
       appearance: none;
       width: 100%;
-      height: 6px;
+      height: 7px;
       border-radius: 999px;
       background: var(--slider-track);
       outline: none;
@@ -549,103 +756,112 @@
     input[type="range"].q-slider::-webkit-slider-thumb {
       -webkit-appearance: none;
       appearance: none;
-      width: 16px;
-      height: 16px;
+      width: 18px;
+      height: 18px;
       border-radius: 50%;
-      background: var(--slider-thumb);
-      border: 2px solid var(--blue-light);
+      background: #ffffff;
+      border: 3px solid var(--blue-light);
+      box-shadow: 0 1px 6px rgba(0, 0, 0, 0.4);
       cursor: pointer;
     }
 
     input[type="range"].q-slider::-moz-range-thumb {
-      width: 16px;
-      height: 16px;
+      width: 18px;
+      height: 18px;
       border-radius: 50%;
-      background: var(--slider-thumb);
-      border: 2px solid var(--blue-light);
+      background: #ffffff;
+      border: 3px solid var(--blue-light);
+      box-shadow: 0 1px 6px rgba(0, 0, 0, 0.4);
       cursor: pointer;
     }
 
     .stack-gap-8 {
       display: flex;
       flex-direction: column;
-      gap: 8px;
+      gap: 10px;
     }
 
     .checkbox-row {
       display: flex;
       align-items: center;
-      gap: 8px;
-      font-size: 12.5px;
+      gap: 9px;
+      font-size: 13px;
+      color: var(--text-soft);
       cursor: pointer;
       user-select: none;
+      padding: 2px 0;
     }
 
     .checkbox-row input {
       accent-color: var(--blue);
-      width: 15px;
-      height: 15px;
+      width: 16px;
+      height: 16px;
       cursor: pointer;
+      flex-shrink: 0;
     }
 
     .input-dark, .select-dark {
       background: var(--input-bg);
       color: var(--text);
       border: 1px solid var(--border);
-      border-radius: 4px;
-      padding: 6px 8px;
-      font-size: 12.5px;
+      border-radius: 7px;
+      padding: 7px 10px;
+      font-size: 13px;
       width: 100%;
+      min-height: 36px;
     }
 
     .input-dark:focus, .select-dark:focus {
       outline: none;
       border-color: var(--blue-light);
+      box-shadow: 0 0 0 2px rgba(96, 165, 250, 0.2);
     }
 
     .inline-row {
       display: flex;
       align-items: center;
-      gap: 6px;
+      gap: 8px;
     }
 
     .filter-grid {
       display: grid;
       grid-template-columns: 52px 1fr;
-      gap: 6px;
+      gap: 8px;
       align-items: center;
-      font-size: 12px;
+      font-size: 12.5px;
       color: var(--muted);
     }
 
     .btn-row-2 {
       display: grid;
       grid-template-columns: 1fr 1fr;
-      gap: 6px;
+      gap: 8px;
     }
 
     /* PROGRESS VIEW */
     .page-title {
       font-size: 24px;
-      font-weight: 700;
-      margin: 0 0 16px 0;
+      font-weight: 800;
+      margin: 0 0 18px 0;
+      letter-spacing: -0.01em;
     }
 
     .kpi-grid {
       display: grid;
       grid-template-columns: repeat(4, 1fr);
-      gap: 12px;
+      gap: 14px;
       margin-bottom: 16px;
     }
 
     .kpi-title {
       font-size: 12.5px;
+      font-weight: 600;
       color: var(--muted);
     }
 
     .kpi-val {
-      font-size: 24px;
-      font-weight: 700;
+      font-size: 26px;
+      font-weight: 800;
       margin: 6px 0 4px 0;
     }
 
@@ -659,7 +875,7 @@
       height: 14px;
       background: var(--input-bg);
       border: 1px solid var(--border);
-      border-radius: 4px;
+      border-radius: 999px;
       overflow: hidden;
     }
 
@@ -670,30 +886,31 @@
     .prog-bar-inner {
       height: 100%;
       width: 0%;
+      border-radius: 999px;
       transition: width 0.25s ease;
     }
 
     .split-2 {
       display: grid;
       grid-template-columns: 1fr 1fr;
-      gap: 14px;
+      gap: 16px;
       margin: 16px 0;
     }
 
     .breakdown-row {
-      margin-bottom: 10px;
+      margin-bottom: 12px;
     }
 
     .breakdown-lbl {
-      font-size: 12.5px;
-      color: var(--muted);
-      margin-bottom: 4px;
+      font-size: 13px;
+      color: var(--text-soft);
+      margin-bottom: 5px;
     }
 
     .quick-actions {
       display: flex;
       flex-wrap: wrap;
-      gap: 8px;
+      gap: 10px;
       justify-content: space-between;
       align-items: center;
     }
@@ -707,30 +924,51 @@
     /* EXAM SETUP & RUN & SUMMARY */
     .exam-setup-wrap {
       max-width: 920px;
-      margin: 24px auto;
+      margin: 20px auto;
     }
 
     .rules-box {
       background: var(--card-alt);
-      border-radius: 4px;
-      padding: 16px 18px;
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 16px 20px;
       margin: 18px 0 22px 0;
       font-size: 14px;
-      line-height: 1.6;
+      line-height: 1.65;
+      color: var(--text-soft);
     }
 
     .rules-box div {
       margin-bottom: 4px;
     }
 
+    .exam-sidebar-card {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .exam-hud-block {
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+    }
+
+    .exam-hud-lbl {
+      text-align: center;
+      font-size: 12px;
+      color: var(--muted);
+    }
+
     .timer-box {
       background: var(--card-alt);
+      border: 1px solid var(--border);
       text-align: center;
       font-family: var(--font-mono);
       font-size: 26px;
-      font-weight: 700;
+      font-weight: 800;
       padding: 8px;
-      border-radius: 4px;
+      border-radius: 8px;
     }
 
     .timer-box.q-timer {
@@ -747,15 +985,15 @@
 
     .summary-split {
       display: flex;
-      gap: 14px;
-      margin-top: 14px;
+      gap: 16px;
+      margin-top: 16px;
       align-items: flex-start;
     }
 
     .summary-list-card {
       width: 470px;
       flex-shrink: 0;
-      padding: 12px;
+      padding: 14px;
     }
 
     .summary-detail-card {
@@ -766,36 +1004,39 @@
     .table-scroll {
       max-height: 600px;
       overflow: auto;
+      -webkit-overflow-scrolling: touch;
       border: 1px solid var(--border);
-      border-radius: 4px;
+      border-radius: 8px;
+      background: var(--input-bg);
     }
 
     table.dark-table {
       width: 100%;
       border-collapse: collapse;
-      font-size: 12.5px;
+      font-size: 13px;
     }
 
     table.dark-table th {
       background: var(--card-alt);
       color: var(--text);
       text-align: center;
-      padding: 9px 8px;
+      padding: 10px 8px;
       position: sticky;
       top: 0;
       z-index: 2;
       border-bottom: 1px solid var(--border);
+      white-space: nowrap;
     }
 
     table.dark-table td {
-      padding: 8px 8px;
+      padding: 10px 8px;
       border-bottom: 1px solid var(--border);
       text-align: center;
       cursor: pointer;
     }
 
     table.dark-table tbody tr:hover {
-      background: #233148;
+      background: rgba(59, 130, 246, 0.14);
     }
 
     table.dark-table tbody tr.selected {
@@ -805,19 +1046,23 @@
 
     .sum-answers-box {
       background: var(--card-alt);
-      padding: 12px 14px;
-      border-radius: 4px;
+      border: 1px solid var(--border);
+      padding: 14px 16px;
+      border-radius: 8px;
       font-size: 13.5px;
-      line-height: 1.55;
+      line-height: 1.6;
       white-space: pre-wrap;
-      margin: 10px 0 14px 0;
+      margin: 12px 0 16px 0;
+      color: var(--text-soft);
     }
 
     /* LOADING OVERLAY & MODALS */
     .overlay {
       position: fixed;
       inset: 0;
-      background: rgba(11, 17, 32, 0.82);
+      background: rgba(5, 8, 17, 0.82);
+      backdrop-filter: blur(4px);
+      -webkit-backdrop-filter: blur(4px);
       display: flex;
       align-items: center;
       justify-content: center;
@@ -827,27 +1072,27 @@
 
     .modal-card {
       background: var(--card);
-      border: 1px solid var(--border);
-      border-radius: 6px;
+      border: 1px solid var(--border-strong);
+      border-radius: 12px;
       max-width: 520px;
       width: 100%;
-      padding: 20px 22px;
-      box-shadow: 0 20px 45px rgba(0, 0, 0, 0.5);
+      padding: 22px 24px;
+      box-shadow: 0 24px 55px rgba(0, 0, 0, 0.55);
     }
 
     .modal-title {
       font-size: 18px;
-      font-weight: 700;
+      font-weight: 800;
       margin: 0 0 10px 0;
       color: var(--yellow);
     }
 
     .modal-body {
       font-size: 14px;
-      line-height: 1.5;
-      color: var(--text);
+      line-height: 1.55;
+      color: var(--text-soft);
       white-space: pre-wrap;
-      margin-bottom: 18px;
+      margin-bottom: 20px;
     }
 
     .modal-actions {
@@ -858,13 +1103,13 @@
     }
 
     .spinner {
-      width: 36px;
-      height: 36px;
+      width: 38px;
+      height: 38px;
       border: 4px solid var(--border);
       border-top-color: var(--yellow);
       border-radius: 50%;
       animation: spin 0.8s linear infinite;
-      margin: 0 auto 12px auto;
+      margin: 0 auto 14px auto;
     }
 
     @keyframes spin {
@@ -872,18 +1117,18 @@
     }
 
     .db-error-banner {
-      background: #451a1a;
+      background: rgba(127, 29, 29, 0.45);
       border: 1px solid var(--red-soft);
       color: #fecaca;
       padding: 14px 16px;
-      border-radius: 6px;
-      margin-bottom: 14px;
+      border-radius: 10px;
+      margin-bottom: 16px;
       font-size: 13.5px;
-      line-height: 1.5;
+      line-height: 1.55;
     }
 
     /* RESPONSIVE */
-    @media (max-width: 1050px) {
+    @media (max-width: 1080px) {
       .kpi-grid {
         grid-template-columns: repeat(2, 1fr);
       }
@@ -895,7 +1140,7 @@
       }
     }
 
-    @media (max-width: 900px) {
+    @media (max-width: 960px) {
       .study-layout, .exam-run-layout {
         flex-direction: column;
       }
@@ -905,30 +1150,123 @@
       .split-2 {
         grid-template-columns: 1fr;
       }
+
+      /* Na telefonach/tabletach pasek zegarów egzaminu nad pytaniem w formie kompaktowego HUD */
+      .exam-run-layout .sidebar {
+        order: -1;
+      }
+
+      .exam-sidebar-card {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 8px 10px;
+        padding: 12px 14px;
+      }
+
+      .exam-hud-finish {
+        grid-column: 1 / 2;
+        grid-row: 4;
+      }
+
+      .exam-hud-next {
+        grid-column: 2 / 3;
+        grid-row: 4;
+      }
+
+      .exam-hud-global {
+        grid-column: 1 / 2;
+        grid-row: 1;
+      }
+
+      .exam-hud-qtimer {
+        grid-column: 2 / 3;
+        grid-row: 1;
+      }
+
+      .exam-hud-counter {
+        grid-column: 1 / 2;
+        grid-row: 2;
+      }
+
+      .exam-hud-phase {
+        grid-column: 2 / 3;
+        grid-row: 2;
+        justify-content: center;
+      }
+
+      .exam-hud-skip {
+        grid-column: 1 / 3;
+        grid-row: 3;
+      }
+
+      .exam-hud-note {
+        display: none;
+      }
+
+      .timer-box,
+      .timer-box.q-timer {
+        font-size: 20px;
+        padding: 6px;
+      }
+    }
+
+    @media (max-width: 768px) {
+      /* Zapobiega automatycznemu zoomowaniu ekranu przez iOS Safari przy kliknięciu input/select */
+      .input-dark,
+      .select-dark {
+        font-size: 16px;
+      }
     }
 
     @media (max-width: 600px) {
+      .top-nav {
+        padding: max(8px, env(safe-area-inset-top)) 12px 8px 12px;
+        gap: 8px;
+      }
+      .nav-btn {
+        padding: 7px 10px;
+        font-size: 12px;
+      }
+      .top-db-info {
+        display: none;
+      }
       .main-container {
-        padding: 10px 10px;
+        padding: 12px max(10px, env(safe-area-inset-right)) max(22px, env(safe-area-inset-bottom)) max(10px, env(safe-area-inset-left));
       }
       .card {
-        padding: 12px 14px;
+        padding: 14px 14px;
       }
       .kpi-grid {
         grid-template-columns: 1fr;
       }
       .answers-yn {
-        gap: 12px;
-      }
-      .btn-yn {
-        min-width: 0;
-        flex: 1;
+        grid-template-columns: 1fr 1fr;
+        gap: 10px;
       }
       .question-text {
-        font-size: 16px;
+        font-size: 16.5px;
       }
-      .nav-btn {
-        padding: 7px 10px;
+      .study-action-bar {
+        flex-direction: column;
+        align-items: stretch;
+      }
+      .study-check-btn {
+        width: 100%;
+      }
+      .study-nav-pair {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        width: 100%;
+      }
+      .study-nav-btn {
+        width: 100%;
+        padding: 11px 10px;
+        font-size: 13.5px;
+      }
+      .reading-title {
+        font-size: 14.5px;
+      }
+      .reading-desc {
         font-size: 12px;
       }
     }
@@ -939,16 +1277,16 @@
   <!-- TOP NAVIGATION -->
   <header class="top-nav">
     <nav class="nav-left" aria-label="Główna nawigacja">
-      <button class="nav-btn active" data-tab="all">Cała baza</button>
-      <button class="nav-btn" data-tab="difficult">Trudne pytania (0)</button>
-      <button class="nav-btn" data-tab="progress">Postęp</button>
-      <button class="nav-btn" data-tab="exam">Egzamin</button>
-      <button class="nav-btn" data-tab="results">Wyniki egzaminów (0)</button>
+      <button type="button" class="nav-btn active" data-tab="all">Cała baza</button>
+      <button type="button" class="nav-btn" data-tab="difficult">Trudne pytania (0)</button>
+      <button type="button" class="nav-btn" data-tab="progress">Postęp</button>
+      <button type="button" class="nav-btn" data-tab="exam">Egzamin</button>
+      <button type="button" class="nav-btn" data-tab="results">Wyniki egzaminów (0)</button>
     </nav>
     <div class="nav-right">
       <span id="lblTopDb" class="top-db-info">Baza: wczytywanie...</span>
-      <button id="btnProgressBackup" class="btn-sm btn-secondary" title="Eksport lub import postępów (.json)">Postęp (JSON)</button>
-      <button id="btnLoadDb" class="btn-sm btn-yellow">Wczytaj bazę...</button>
+      <button type="button" id="btnProgressBackup" class="btn-sm btn-secondary" title="Eksport lub import postępów (.json)">Postęp (JSON)</button>
+      <button type="button" id="btnLoadDb" class="btn-sm btn-yellow">Wczytaj bazę...</button>
       <input id="fileDbInput" type="file" accept=".txt,.json,application/json,text/plain" class="hidden" />
       <input id="fileProgressInput" type="file" accept=".json,application/json" class="hidden" />
     </div>
@@ -964,12 +1302,18 @@
         <div class="card">
           <div class="badges-row">
             <div class="badges-left">
-              <span class="badge-label">Wartość punktowa:</span>
-              <span id="studyBadgeWeight" class="badge-val">--</span>
-              <span class="badge-label">Aktualna kategoria:</span>
-              <span id="studyBadgeCat" class="badge-val">--</span>
-              <span class="badge-label">ID:</span>
-              <span id="studyBadgeId" class="badge-val">--</span>
+              <span class="badge-chip">
+                <span class="badge-label">Wartość:</span>
+                <span id="studyBadgeWeight" class="badge-val">--</span>
+              </span>
+              <span class="badge-chip">
+                <span class="badge-label">Kategoria:</span>
+                <span id="studyBadgeCat" class="badge-val">--</span>
+              </span>
+              <span class="badge-chip">
+                <span class="badge-label">ID:</span>
+                <span id="studyBadgeId" class="badge-val">--</span>
+              </span>
             </div>
             <div class="badges-right">
               <span id="studySolvedPill" class="pill pill-unsolved">NIEROZWIĄZANE</span>
@@ -980,6 +1324,15 @@
           <div id="studyMediaContainer" class="media-box"></div>
           <div id="studyQuestionText" class="question-text">Wczytaj bazę pytań, aby rozpocząć naukę.</div>
           <div id="studyAnswersContainer"></div>
+
+          <!-- PRZYCISKI BEZPOŚREDNIO POD ODPOWIEDZIAMI -->
+          <div class="study-action-bar">
+            <button type="button" id="btnStudyCheck" class="btn-outline-yellow study-check-btn">Sprawdź odpowiedź</button>
+            <div class="study-nav-pair">
+              <button type="button" id="btnStudyPrev" class="btn-outline-yellow study-nav-btn">← Poprzednie pytanie</button>
+              <button type="button" id="btnStudyNext" class="btn-yellow study-nav-btn">Następne pytanie →</button>
+            </div>
+          </div>
         </div>
 
         <!-- LEGAL SOURCE CARD -->
@@ -1000,19 +1353,18 @@
       <!-- SIDEBAR -->
       <aside class="sidebar">
         <div class="card stack-gap-8">
-          <button id="btnStudyFinish" class="btn-yellow side-btn-lg">Zakończ naukę</button>
-          <div style="text-align:center; font-size:13px; margin-top:4px;">Numer pytania</div>
+          <div class="sidebar-section-title">Nawigacja sesji</div>
+          <div style="text-align:center; font-size:12.5px; color:var(--muted);">Numer pytania</div>
           <div id="studyCounter" class="counter-box">0 z 0</div>
           <div class="slider-wrap">
             <input id="studySlider" type="range" min="0" max="0" value="0" class="q-slider" aria-label="Suwak numeru pytania" />
           </div>
-          <button id="btnStudyCheck" class="btn-outline-yellow side-btn-md">Sprawdź odpowiedź</button>
-          <button id="btnStudyDifficult" class="btn-outline-blue side-btn-md" style="margin-bottom:8px;">Dodaj do trudnych</button>
-          <button id="btnStudyNext" class="btn-yellow side-btn-lg">Następne pytanie</button>
-          <button id="btnStudyPrev" class="btn-outline-yellow side-btn-md">Poprzednie pytanie</button>
+          <button type="button" id="btnStudyDifficult" class="btn-outline-blue side-btn-md">Dodaj do trudnych</button>
+          <button type="button" id="btnStudyFinish" class="btn-yellow side-btn-lg">Zakończ naukę</button>
         </div>
 
         <div class="card stack-gap-8">
+          <div class="sidebar-section-title">Wyszukiwanie, losowanie i filtry</div>
           <label class="checkbox-row">
             <input id="chkBrowseMode" type="checkbox" />
             <span>Tryb przeglądania (odp. od razu)</span>
@@ -1022,12 +1374,12 @@
             <span>Pokaż szczegóły JSON rekordu</span>
           </label>
 
-          <button id="btnStudyRandom" class="btn-secondary side-btn-md" style="font-weight:700;">Losowe pytanie</button>
+          <button type="button" id="btnStudyRandom" class="btn-secondary side-btn-md" style="font-weight:700;">Losowe pytanie</button>
 
           <div class="inline-row">
-            <span style="font-size:11.5px; color:var(--muted); white-space:nowrap;">ID / Nr:</span>
+            <span style="font-size:12px; color:var(--muted); white-space:nowrap;">ID / Nr:</span>
             <input id="inpJump" type="text" class="input-dark" placeholder="np. 15 lub ID" />
-            <button id="btnJump" class="btn-blue btn-sm">Idź</button>
+            <button type="button" id="btnJump" class="btn-blue btn-sm">Idź</button>
           </div>
 
           <div class="filter-grid">
@@ -1053,12 +1405,12 @@
             </select>
           </div>
 
-          <div style="font-size:11.5px; color:var(--muted); margin-top:2px;">Szukaj (treść / ID / moduł):</div>
+          <div style="font-size:12px; color:var(--muted); margin-top:2px;">Szukaj (treść / ID / moduł):</div>
           <input id="inpSearch" type="text" class="input-dark" placeholder="Szukaj..." />
 
           <div class="btn-row-2">
-            <button id="btnApplyFilters" class="btn-blue btn-sm">Filtruj</button>
-            <button id="btnResetFilters" class="btn-secondary btn-sm">Reset</button>
+            <button type="button" id="btnApplyFilters" class="btn-blue btn-sm">Filtruj</button>
+            <button type="button" id="btnResetFilters" class="btn-secondary btn-sm">Reset</button>
           </div>
         </div>
       </aside>
@@ -1109,11 +1461,11 @@
         <div style="font-size:15px; font-weight:700; margin-bottom:12px;">Szybkie akcje</div>
         <div class="quick-actions">
           <div class="quick-actions-left">
-            <button id="btnActRepeatWrong" class="btn-red btn-sm" style="padding:10px 14px; font-size:13px;">Powtórz błędne pytania</button>
-            <button id="btnActUnsolved" class="btn-blue btn-sm" style="padding:10px 14px; font-size:13px;">Ucz się nierozwiązanych</button>
-            <button id="btnActDifficult" class="btn-yellow btn-sm" style="padding:10px 14px; font-size:13px;">Przejdź do trudnych</button>
+            <button type="button" id="btnActRepeatWrong" class="btn-red btn-sm" style="padding:10px 14px; font-size:13px;">Powtórz błędne pytania</button>
+            <button type="button" id="btnActUnsolved" class="btn-blue btn-sm" style="padding:10px 14px; font-size:13px;">Ucz się nierozwiązanych</button>
+            <button type="button" id="btnActDifficult" class="btn-yellow btn-sm" style="padding:10px 14px; font-size:13px;">Przejdź do trudnych</button>
           </div>
-          <button id="btnResetProgress" class="btn-secondary btn-sm" style="color:var(--red-soft); padding:10px 14px; font-size:13px;">
+          <button type="button" id="btnResetProgress" class="btn-secondary btn-sm" style="color:var(--red-soft); padding:10px 14px; font-size:13px;">
             Resetuj postęp nauki
           </button>
         </div>
@@ -1126,16 +1478,16 @@
       <div id="examSetupSub" class="exam-setup-wrap">
         <div class="card" style="padding:26px 28px;">
           <h1 style="margin:0 0 6px 0; font-size:24px; color:var(--yellow);">Egzamin Państwowy na Prawo Jazdy</h1>
-          <div style="font-size:13.5px; color:var(--muted);">
+          <div style="font-size:14px; color:var(--muted);">
             Symulacja zgodna z oficjalnymi zasadami egzaminu teoretycznego
           </div>
 
           <div class="rules-box">
-            <div>• Liczba pytań: 32 pytania losowane z całej bazy dla wybranej kategorii.</div>
+            <div>• Liczba pytań: 32 pytania losowane z wybranego zakresu bazy (domyślnie cała baza).</div>
             <div>• Maksymalny czas trwania egzaminu: 25 minut.</div>
             <div>• Maksymalna liczba punktów: 74 pkt • Wynik pozytywny: od 68 pkt.</div>
             <div>• Część podstawowa (20 pytań TAK/NIE): 10×3 pkt, 6×2 pkt, 4×1 pkt.</div>
-            <div>&nbsp;&nbsp;&nbsp;&nbsp;– Czas na pytanie: 20 s na zapoznanie z treścią/filmem + 15 s na odpowiedź (łącznie 35 s).</div>
+            <div>&nbsp;&nbsp;&nbsp;&nbsp;– Czas na pytanie: 20 s na zapoznanie z treścią pytania (bez multimediów, z możliwością pominięcia) + 15 s na odpowiedź wraz z filmem/zdjęciem.</div>
             <div>• Część specjalistyczna (12 pytań A/B/C): 6×3 pkt, 4×2 pkt, 2×1 pkt.</div>
             <div>&nbsp;&nbsp;&nbsp;&nbsp;– Czas na pytanie: łącznie 50 s na przeczytanie i zaznaczenie odpowiedzi.</div>
             <div>• Zasady: brak powrotu do poprzednich pytań; film odtwarza się tylko 1 raz i zatrzymuje na stopklatce;</div>
@@ -1143,13 +1495,13 @@
           </div>
 
           <div class="inline-row" style="gap:12px; margin-bottom:22px; flex-wrap:wrap;">
-            <label for="selExamCat" style="font-size:15px; font-weight:700;">Wybierz kategorię egzaminu:</label>
-            <select id="selExamCat" class="select-dark" style="width:220px; font-size:14px; font-weight:700;">
-              <option value="B">B</option>
+            <label for="selExamCat" style="font-size:15px; font-weight:700;">Wybierz zakres / kategorię egzaminu:</label>
+            <select id="selExamCat" class="select-dark" style="width:250px; font-size:14px; font-weight:700;">
+              <option value="Dowolna (cała baza)">Dowolna (cała baza)</option>
             </select>
           </div>
 
-          <button id="btnStartExam" class="btn-yellow" style="border:0; border-radius:4px; padding:13px 28px; font-size:16px;">
+          <button type="button" id="btnStartExam" class="btn-yellow" style="border:0; border-radius:8px; padding:13px 28px; font-size:16px; min-height:48px;">
             Rozpocznij egzamin
           </button>
         </div>
@@ -1161,43 +1513,66 @@
           <div class="card">
             <div class="badges-row">
               <div class="badges-left">
-                <span class="badge-label">Wartość punktowa:</span>
-                <span id="examBadgeWeight" class="badge-val">--</span>
-                <span class="badge-label">Kategoria:</span>
-                <span id="examBadgeCat" class="badge-val">--</span>
-                <span class="badge-label">ID:</span>
-                <span id="examBadgeId" class="badge-val">--</span>
+                <span class="badge-chip">
+                  <span class="badge-label">Wartość:</span>
+                  <span id="examBadgeWeight" class="badge-val">--</span>
+                </span>
+                <span class="badge-chip">
+                  <span class="badge-label">Kategoria:</span>
+                  <span id="examBadgeCat" class="badge-val">--</span>
+                </span>
+                <span class="badge-chip">
+                  <span class="badge-label">ID:</span>
+                  <span id="examBadgeId" class="badge-val">--</span>
+                </span>
               </div>
             </div>
 
             <div id="examMediaContainer" class="media-box"></div>
             <div id="examQuestionText" class="question-text"></div>
+            <div id="examPhaseHint" class="exam-phase-hint hidden"></div>
             <div id="examAnswersContainer"></div>
           </div>
         </div>
 
         <aside class="sidebar">
-          <div class="card stack-gap-8">
-            <button id="btnExamFinishEarly" class="btn-red side-btn-md">Zakończ egzamin</button>
-
-            <div style="text-align:center; font-size:12px; color:var(--muted); margin-top:6px;">Czas całkowity egzaminu</div>
-            <div id="lblExamGlobalTimer" class="timer-box" style="color:var(--yellow);">25:00</div>
-
-            <div style="text-align:center; font-size:12px; color:var(--muted); margin-top:6px;">Numer pytania</div>
-            <div id="lblExamCounter" class="counter-box">1 z 32</div>
-            <div id="lblExamPart" style="text-align:center; font-size:12.5px; font-weight:700; color:var(--blue-light); margin-bottom:6px;">
-              Część podstawowa
+          <div class="card exam-sidebar-card">
+            <div class="exam-hud-finish">
+              <button type="button" id="btnExamFinishEarly" class="btn-red side-btn-md">Zakończ egzamin</button>
             </div>
 
-            <div id="lblExamPhase" style="text-align:center; font-size:12.5px; font-weight:700; min-height:32px; display:flex; align-items:center; justify-content:center;"></div>
-            <div id="lblExamQTimer" class="timer-box q-timer" style="color:var(--green-bright);">20 s</div>
-            <div class="prog-bar-outer sm" style="margin-bottom:10px;">
-              <div id="examQProgress" class="prog-bar-inner" style="background:var(--blue); width:100%;"></div>
+            <div class="exam-hud-block exam-hud-global">
+              <div class="exam-hud-lbl">Czas całkowity</div>
+              <div id="lblExamGlobalTimer" class="timer-box" style="color:var(--yellow);">25:00</div>
             </div>
 
-            <button id="btnExamNext" class="btn-yellow side-btn-lg">Następne pytanie</button>
+            <div class="exam-hud-block exam-hud-counter">
+              <div class="exam-hud-lbl">Numer pytania</div>
+              <div id="lblExamCounter" class="counter-box">1 z 32</div>
+              <div id="lblExamPart" style="text-align:center; font-size:12px; font-weight:700; color:var(--blue-light);">
+                Część podstawowa
+              </div>
+            </div>
 
-            <div style="text-align:center; font-size:11.5px; color:var(--muted); margin-top:6px; line-height:1.4;">
+            <div class="exam-hud-block exam-hud-phase">
+              <div id="lblExamPhase" style="text-align:center; font-size:12px; font-weight:700; min-height:28px; display:flex; align-items:center; justify-content:center;"></div>
+              <div id="lblExamQTimer" class="timer-box q-timer" style="color:var(--green-bright);">20 s</div>
+              <div class="prog-bar-outer sm" style="margin-top:2px;">
+                <div id="examQProgress" class="prog-bar-inner" style="background:var(--blue); width:100%;"></div>
+              </div>
+            </div>
+
+            <div id="examSkipReadWrap" class="exam-hud-skip hidden">
+              <button type="button" id="btnExamSkipRead" class="btn-outline-blue side-btn-md">
+                Pomiń czas na zapoznanie →
+              </button>
+            </div>
+
+            <div class="exam-hud-next">
+              <button type="button" id="btnExamNext" class="btn-yellow side-btn-lg">Następne pytanie</button>
+            </div>
+
+            <div class="exam-hud-note" style="text-align:center; font-size:11.5px; color:var(--muted); margin-top:4px; line-height:1.45;">
               W trakcie egzaminu nie ma możliwości<br />powrotu do poprzednich pytań.
             </div>
           </div>
@@ -1208,18 +1583,18 @@
       <div id="examSummarySub" class="hidden">
         <div class="card">
           <div class="summary-header">
-            <div id="lblSumVerdict" style="font-size:21px; font-weight:700;">WYNIK POZYTYWNY</div>
+            <div id="lblSumVerdict" style="font-size:21px; font-weight:800;">WYNIK POZYTYWNY</div>
             <div class="inline-row">
-              <button id="btnSumBack" class="btn-secondary btn-sm" style="padding:8px 14px;">Wróć</button>
-              <button id="btnSumNewExam" class="btn-yellow btn-sm" style="padding:8px 14px;">Nowy egzamin</button>
+              <button type="button" id="btnSumBack" class="btn-secondary btn-sm" style="padding:8px 14px;">Wróć</button>
+              <button type="button" id="btnSumNewExam" class="btn-yellow btn-sm" style="padding:8px 14px;">Nowy egzamin</button>
             </div>
           </div>
-          <div id="lblSumMeta" style="font-size:13px; color:var(--muted); margin-top:8px; line-height:1.5;"></div>
+          <div id="lblSumMeta" style="font-size:13.5px; color:var(--text-soft); margin-top:10px; line-height:1.55;"></div>
         </div>
 
         <div class="summary-split">
           <div class="card summary-list-card">
-            <div style="font-size:12px; color:var(--muted); margin-bottom:8px;">
+            <div style="font-size:12.5px; color:var(--muted); margin-bottom:10px;">
               Kliknij pytanie, aby zobaczyć szczegóły i podstawę prawną:
             </div>
             <div class="table-scroll">
@@ -1240,20 +1615,20 @@
 
           <div class="card summary-detail-card">
             <div class="legal-head" style="margin-bottom:12px;">
-              <div id="lblSumQHeader" style="font-size:14.5px; font-weight:700; color:var(--blue-light);">
+              <div id="lblSumQHeader" style="font-size:15px; font-weight:800; color:var(--blue-light);">
                 Wybierz pytanie z listy
               </div>
-              <button id="btnSumDiff" class="btn-secondary btn-sm" style="color:var(--blue-light); font-weight:700;">
+              <button type="button" id="btnSumDiff" class="btn-secondary btn-sm" style="color:var(--blue-light); font-weight:700;">
                 Dodaj do trudnych
               </button>
             </div>
 
             <div id="sumMediaContainer" class="media-box"></div>
-            <div id="lblSumQText" class="question-text" style="font-size:16px;"></div>
+            <div id="lblSumQText" class="question-text" style="font-size:17px;"></div>
             <div id="lblSumQAnswers" class="sum-answers-box"></div>
 
-            <h3 style="margin:0 0 6px 0; font-size:16px; color:var(--blue-light);">Podstawa prawna</h3>
-            <div id="lblSumQLegal" class="legal-body" style="color:var(--text);"></div>
+            <h3 style="margin:0 0 8px 0; font-size:16px; color:var(--blue-light);">Podstawa prawna</h3>
+            <div id="lblSumQLegal" class="legal-body" style="color:var(--text-soft);"></div>
           </div>
         </div>
       </div>
@@ -1264,12 +1639,12 @@
       <div class="summary-header" style="margin-bottom:14px;">
         <h1 class="page-title" style="margin:0;">Historia wyników egzaminów</h1>
         <div class="inline-row">
-          <button id="btnResOpen" class="btn-yellow btn-sm" style="padding:8px 14px;">Otwórz podsumowanie i pytania</button>
-          <button id="btnResDelete" class="btn-secondary btn-sm" style="color:var(--red-soft); padding:8px 14px;">Usuń wybrany wynik</button>
+          <button type="button" id="btnResOpen" class="btn-yellow btn-sm" style="padding:8px 14px;">Otwórz podsumowanie i pytania</button>
+          <button type="button" id="btnResDelete" class="btn-secondary btn-sm" style="color:var(--red-soft); padding:8px 14px;">Usuń wybrany wynik</button>
         </div>
       </div>
 
-      <div class="card" style="padding:12px;">
+      <div class="card" style="padding:14px;">
         <div class="table-scroll">
           <table class="dark-table">
             <thead>
@@ -1287,8 +1662,8 @@
         </div>
       </div>
 
-      <div style="font-size:12px; color:var(--muted); margin-top:8px;">
-        Kliknij dwukrotnie dowolny egzamin na liście (lub zaznacz i kliknij «Otwórz podsumowanie i pytania»), aby przejrzeć pytania.
+      <div style="font-size:12.5px; color:var(--muted); margin-top:10px;">
+        Zaznacz dowolny egzamin i kliknij «Otwórz podsumowanie i pytania» (lub kliknij dwukrotnie wiersz na komputerze), aby przejrzeć pytania.
       </div>
     </section>
   </main>
@@ -1297,8 +1672,9 @@
   <div id="loadingOverlay" class="overlay hidden">
     <div class="modal-card" style="text-align:center; max-width:380px;">
       <div class="spinner"></div>
-      <div id="loadingText" style="font-size:15px; font-weight:700;">Wczytywanie bazy pytań...</div>
-      <div id="loadingSub" style="font-size:12px; color:var(--muted); margin-top:6px;"></div>
+      <div id="loadingText" style="font-size:15.5px; font-weight:800;">Wczytywanie bazy pytań...</div>
+      <div id="loadingSub" style="font-size:12.5px; color:var(--muted); margin-top:6px;"></div>
+      <button type="button" id="btnLoadingCancel" class="btn-sm btn-secondary hidden" style="margin-top:14px; padding:7px 16px;">Anuluj</button>
     </div>
   </div>
 
@@ -1316,13 +1692,14 @@
       "use strict";
 
       // =====================================================================
-      // KONFIGURACJA I STAŁE (1:1 Z APLIKACJĄ DESKTOPOWĄ)
+      // KONFIGURACJA I STAŁE
       // =====================================================================
       const DEFAULT_DB_URL = "./baza.txt";
       const ONLINE_BASE_URL = "https://bezpiecznykierowca.eu/internetmedia/640x360";
       const STORAGE_KEY = "prawo_jazdy_postep_v1";
       const IDB_NAME = "PrawoJazdyWebDB";
       const IDB_STORE = "progress";
+      const DEFAULT_EXAM_SCOPE = "Dowolna (cała baza)";
 
       const IMAGE_EXTENSIONS = new Set([".jpg", ".jpeg", ".png", ".bmp", ".gif", ".webp"]);
       const VIDEO_EXTENSIONS = new Set([".mp4", ".wmv", ".avi", ".mov", ".mkv", ".webm", ".m4v"]);
@@ -1336,13 +1713,14 @@
       const EXAM_SPEC_TOTAL_SEC = 50;
 
       const THEME = {
-        text: "#f1f5f9",
+        text: "#f8fafc",
+        textSoft: "#cbd5e1",
         muted: "#94a3b8",
         blueLight: "#60a5fa",
         yellow: "#f5b800",
-        greenBright: "#22c55e",
+        greenBright: "#4ade80",
         redSoft: "#f87171",
-        orange: "#ea580c",
+        orange: "#fb923c",
       };
 
       // =====================================================================
@@ -1369,7 +1747,6 @@
       }
 
       function encodeMediaFilename(cand) {
-        // Odpowiednik Python: urllib.parse.quote(cand, safe="._-()")
         return encodeURIComponent(cand).replace(/[!'*~]/g, (c) => "%" + c.charCodeAt(0).toString(16).toUpperCase());
       }
 
@@ -1473,12 +1850,6 @@
         return copy;
       }
 
-      function sampleArray(arr, count) {
-        if (count <= 0 || arr.length === 0) return [];
-        if (count >= arr.length) return shuffleArray(arr);
-        return shuffleArray(arr).slice(0, count);
-      }
-
       function uniqueNonEmpty(arr) {
         const seen = new Set();
         const out = [];
@@ -1491,20 +1862,244 @@
         return out;
       }
 
+      function buildMediaCandidates(mediaName, mediaType) {
+        const raw = String(mediaName ?? "").trim();
+        const clean = stripPolishAccents(raw).replace(/ /g, "_");
+        const { stem, ext } = pathParts(clean);
+        const { stem: rawStem } = pathParts(raw);
+
+        const isVideo = mediaType === "VIDEO" || VIDEO_EXTENSIONS.has(ext);
+
+        const videoCandsRaw = [];
+        if (isVideo) {
+          videoCandsRaw.push(`${stem}.mp4`, clean, `${stem}.wmv`, `${stem}.webm`, `${stem}.avi`, `${stem}.mov`);
+          if (raw !== clean) {
+            videoCandsRaw.push(`${rawStem}.mp4`, raw);
+          }
+        }
+
+        const playableVideoCands = uniqueNonEmpty(videoCandsRaw).filter((c) => {
+          const cExt = pathParts(c).ext;
+          return BROWSER_VIDEO_EXTS.has(cExt);
+        });
+
+        const imageCandsRaw = [];
+        if (IMAGE_EXTENSIONS.has(ext)) {
+          imageCandsRaw.push(clean);
+          if (raw !== clean) imageCandsRaw.push(raw);
+        }
+        imageCandsRaw.push(`${stem}.jpg`, `${stem}.jpeg`, `${stem}.png`, `${stem}.webp`);
+        if (rawStem !== stem) imageCandsRaw.push(`${rawStem}.jpg`);
+
+        return {
+          isVideo,
+          videoCands: playableVideoCands,
+          imageCands: uniqueNonEmpty(imageCandsRaw),
+        };
+      }
+
+      function probeImageUrl(url, timeoutMs = 7000) {
+        return new Promise((resolve) => {
+          const img = new Image();
+          let settled = false;
+          const finish = (ok) => {
+            if (settled) return;
+            settled = true;
+            clearTimeout(timer);
+            img.onload = null;
+            img.onerror = null;
+            resolve(ok);
+          };
+          const timer = setTimeout(() => finish(false), timeoutMs);
+          img.onload = () => finish(img.naturalWidth > 0);
+          img.onerror = () => finish(false);
+          img.src = url;
+        });
+      }
+
+      function probeVideoUrl(url, timeoutMs = 9000) {
+        return new Promise((resolve) => {
+          const video = document.createElement("video");
+          video.preload = "metadata";
+          video.muted = true;
+          video.playsInline = true;
+          video.setAttribute("playsinline", "");
+          video.style.cssText =
+            "position:fixed;left:-9999px;top:-9999px;width:1px;height:1px;opacity:0;pointer-events:none;";
+
+          let settled = false;
+          const cleanup = () => {
+            clearTimeout(timer);
+            video.onloadedmetadata = null;
+            video.onerror = null;
+            try {
+              video.pause();
+            } catch (_) {}
+            video.removeAttribute("src");
+            video.load();
+            video.remove();
+          };
+
+          const finish = (ok) => {
+            if (settled) return;
+            settled = true;
+            cleanup();
+            resolve(ok);
+          };
+
+          const timer = setTimeout(() => finish(false), timeoutMs);
+          video.onloadedmetadata = () => finish(video.videoWidth > 0);
+          video.onerror = () => finish(false);
+
+          if (document.body) {
+            document.body.appendChild(video);
+          }
+          video.src = url;
+          video.load();
+        });
+      }
+
+      // =====================================================================
+      // WERYFIKATOR I CACHE DOSTĘPNOŚCI MULTIMEDIÓW ONLINE
+      // =====================================================================
+      class MediaResolver {
+        constructor() {
+          this.cache = new Map();
+          this.inflight = new Map();
+        }
+
+        clear() {
+          this.cache.clear();
+          this.inflight.clear();
+        }
+
+        _key(mediaName, mediaType) {
+          return `${String(mediaName ?? "").trim()}||${String(mediaType ?? "").trim().toUpperCase()}`;
+        }
+
+        getCached(mediaName, mediaType) {
+          const name = String(mediaName ?? "").trim();
+          if (!name) return { exists: true, kind: "none", url: "" };
+          return this.cache.get(this._key(name, mediaType)) || null;
+        }
+
+        isKnownMissingItem(item) {
+          if (!item || !item.question) return false;
+          const [mediaName, mediaType] = getMediaInfo(item.question);
+          if (!mediaName) return false;
+          const cached = this.getCached(mediaName, mediaType);
+          return cached !== null && cached.exists === false;
+        }
+
+        async _probeGroup(cands, kind, probeFn, parallelFallback) {
+          if (cands.length === 0) return null;
+
+          const firstUrl = `${ONLINE_BASE_URL}/${encodeMediaFilename(cands[0])}`;
+          if (await probeFn(firstUrl)) {
+            return { exists: true, kind, url: firstUrl };
+          }
+
+          const rest = cands.slice(1);
+          if (rest.length === 0) return null;
+
+          if (parallelFallback) {
+            const urls = rest.map((c) => `${ONLINE_BASE_URL}/${encodeMediaFilename(c)}`);
+            const results = await Promise.all(urls.map((u) => probeFn(u)));
+            const hitIdx = results.findIndex(Boolean);
+            if (hitIdx >= 0) {
+              return { exists: true, kind, url: urls[hitIdx] };
+            }
+          } else {
+            for (const cand of rest) {
+              const url = `${ONLINE_BASE_URL}/${encodeMediaFilename(cand)}`;
+              if (await probeFn(url)) {
+                return { exists: true, kind, url };
+              }
+            }
+          }
+
+          return null;
+        }
+
+        async resolve(mediaName, mediaType, { parallelFallback = true } = {}) {
+          const name = String(mediaName ?? "").trim();
+          if (!name) {
+            return { exists: true, kind: "none", url: "" };
+          }
+
+          const key = this._key(name, mediaType);
+          if (this.cache.has(key)) {
+            return this.cache.get(key);
+          }
+          if (this.inflight.has(key)) {
+            return this.inflight.get(key);
+          }
+
+          const promise = (async () => {
+            const { videoCands, imageCands } = buildMediaCandidates(name, mediaType);
+
+            const videoHit = await this._probeGroup(videoCands, "video", probeVideoUrl, parallelFallback);
+            if (videoHit) {
+              this.cache.set(key, videoHit);
+              return videoHit;
+            }
+
+            const imageHit = await this._probeGroup(imageCands, "image", probeImageUrl, parallelFallback);
+            if (imageHit) {
+              this.cache.set(key, imageHit);
+              return imageHit;
+            }
+
+            const missing = { exists: false, kind: "none", url: "" };
+            this.cache.set(key, missing);
+            return missing;
+          })();
+
+          this.inflight.set(key, promise);
+          try {
+            return await promise;
+          } finally {
+            this.inflight.delete(key);
+          }
+        }
+
+        resolveItem(item, opts = {}) {
+          if (!item || !item.question) {
+            return Promise.resolve({ exists: false, kind: "none", url: "" });
+          }
+          const [mediaName, mediaType] = getMediaInfo(item.question);
+          return this.resolve(mediaName, mediaType, opts);
+        }
+      }
+
+      const mediaResolver = new MediaResolver();
+
       // =====================================================================
       // MODALE I OVERLAY ŁADOWANIA
       // =====================================================================
       const loadingOverlay = document.getElementById("loadingOverlay");
       const loadingText = document.getElementById("loadingText");
       const loadingSub = document.getElementById("loadingSub");
+      const btnLoadingCancel = document.getElementById("btnLoadingCancel");
+      let _loadingCancelHandler = null;
 
-      function showLoading(text, sub = "") {
+      btnLoadingCancel.addEventListener("click", () => {
+        if (typeof _loadingCancelHandler === "function") {
+          _loadingCancelHandler();
+        }
+      });
+
+      function showLoading(text, sub = "", onCancel = null) {
         loadingText.textContent = text;
         loadingSub.textContent = sub;
+        _loadingCancelHandler = onCancel;
+        btnLoadingCancel.classList.toggle("hidden", typeof onCancel !== "function");
         loadingOverlay.classList.remove("hidden");
       }
 
       function hideLoading() {
+        _loadingCancelHandler = null;
+        btnLoadingCancel.classList.add("hidden");
         loadingOverlay.classList.add("hidden");
       }
 
@@ -1525,9 +2120,10 @@
           modalActions.innerHTML = "";
           for (const b of buttons) {
             const btn = document.createElement("button");
+            btn.type = "button";
             btn.textContent = b.label;
             btn.className = b.className || "btn-sm btn-secondary";
-            btn.style.padding = "8px 14px";
+            btn.style.padding = "9px 15px";
             btn.style.fontSize = "13px";
             btn.addEventListener("click", () => {
               modalOverlay.classList.add("hidden");
@@ -1698,7 +2294,6 @@
         async syncFromIndexedDB() {
           const idbData = await this._idbGet();
           if (!idbData) return false;
-          // Jeśli localStorage był pusty albo IndexedDB ma nowszą wersję (np. po przekroczeniu limitu localStorage)
           const idbTime = String(idbData.updated_at || "");
           if (
             this._lsQuotaExceeded ||
@@ -1833,7 +2428,7 @@
       }
 
       // =====================================================================
-      // KOMPONENT MULTIMEDIALNY 640x360 (TYLKO ONLINE + STOP-KLATKA)
+      // KOMPONENT MULTIMEDIALNY 640x360 (ONLINE + STOP-KLATKA + PRELOAD FAZY 1)
       // =====================================================================
       class MediaPlayerBox {
         constructor(containerEl) {
@@ -1845,6 +2440,8 @@
           this.activeStatusColor = THEME.muted;
           this.currentUrl = "";
           this._probeTimer = null;
+          this._pendingMedia = null;
+          this._onSkipRead = null;
 
           this.container.innerHTML = "";
 
@@ -1853,6 +2450,40 @@
 
           this.placeholder = document.createElement("div");
           this.placeholder.className = "media-placeholder";
+
+          this.readingOverlay = document.createElement("div");
+          this.readingOverlay.className = "media-reading-overlay hidden";
+
+          const rBadge = document.createElement("div");
+          rBadge.className = "reading-badge";
+          rBadge.textContent = "Faza 1/2 • Zapoznanie z pytaniem";
+
+          const rTitle = document.createElement("div");
+          rTitle.className = "reading-title";
+          rTitle.textContent = "Przeczytaj uważnie treść pytania poniżej";
+
+          const rDesc = document.createElement("div");
+          rDesc.className = "reading-desc";
+          rDesc.textContent =
+            "Materiał multimedialny (zdjęcie lub film) wyświetli się automatycznie po zakończeniu czasu na zapoznanie albo od razu po kliknięciu przycisku poniżej.";
+
+          this.btnStageSkipRead = document.createElement("button");
+          this.btnStageSkipRead.type = "button";
+          this.btnStageSkipRead.className = "btn-yellow btn-sm";
+          this.btnStageSkipRead.style.padding = "10px 18px";
+          this.btnStageSkipRead.style.fontSize = "13.5px";
+          this.btnStageSkipRead.style.marginTop = "4px";
+          this.btnStageSkipRead.textContent = "Pomiń czas na zapoznanie →";
+          this.btnStageSkipRead.addEventListener("click", () => {
+            if (typeof this._onSkipRead === "function") {
+              this._onSkipRead();
+            }
+          });
+
+          this.readingOverlay.appendChild(rBadge);
+          this.readingOverlay.appendChild(rTitle);
+          this.readingOverlay.appendChild(rDesc);
+          this.readingOverlay.appendChild(this.btnStageSkipRead);
 
           this.imgEl = document.createElement("img");
           this.imgEl.className = "hidden";
@@ -1871,8 +2502,9 @@
           this.playOverlay = document.createElement("div");
           this.playOverlay.className = "media-play-overlay hidden";
           this.btnOverlayPlay = document.createElement("button");
+          this.btnOverlayPlay.type = "button";
           this.btnOverlayPlay.className = "btn-yellow btn-sm";
-          this.btnOverlayPlay.style.padding = "10px 18px";
+          this.btnOverlayPlay.style.padding = "11px 20px";
           this.btnOverlayPlay.style.fontSize = "14px";
           this.btnOverlayPlay.textContent = "▶ Odtwórz film";
           this.btnOverlayPlay.addEventListener("click", () => {
@@ -1885,6 +2517,7 @@
           this.playOverlay.appendChild(this.btnOverlayPlay);
 
           this.stage.appendChild(this.placeholder);
+          this.stage.appendChild(this.readingOverlay);
           this.stage.appendChild(this.imgEl);
           this.stage.appendChild(this.videoEl);
           this.stage.appendChild(this.playOverlay);
@@ -1900,12 +2533,14 @@
           this.actions.className = "media-actions";
 
           this.btnToggle = document.createElement("button");
+          this.btnToggle.type = "button";
           this.btnToggle.className = "media-btn hidden";
-          this.btnToggle.style.background = "#2b59c3";
+          this.btnToggle.style.background = "#2563eb";
           this.btnToggle.textContent = "Pauza";
           this.btnToggle.addEventListener("click", () => this.toggleVideo());
 
           this.btnOpenExt = document.createElement("button");
+          this.btnOpenExt.type = "button";
           this.btnOpenExt.className = "media-btn hidden";
           this.btnOpenExt.style.background = "#0f766e";
           this.btnOpenExt.textContent = "Otwórz w nowej karcie";
@@ -1924,43 +2559,6 @@
           this.videoEl.addEventListener("ended", () => this._onVideoEnded());
         }
 
-        _buildCandidates(mediaName, mediaType) {
-          const raw = String(mediaName ?? "").trim();
-          const clean = stripPolishAccents(raw).replace(/ /g, "_");
-          const { stem, ext } = pathParts(clean);
-          const { stem: rawStem } = pathParts(raw);
-
-          const isVideo = mediaType === "VIDEO" || VIDEO_EXTENSIONS.has(ext);
-
-          const videoCandsRaw = [];
-          if (isVideo) {
-            videoCandsRaw.push(`${stem}.mp4`, clean, `${stem}.wmv`, `${stem}.webm`, `${stem}.avi`, `${stem}.mov`);
-            if (raw !== clean) {
-              videoCandsRaw.push(`${rawStem}.mp4`, raw);
-            }
-          }
-
-          // Przeglądarka natywnie dekoduje .mp4/.webm/.mov/.m4v; .wmv/.avi odfiltrowujemy z próby <video>
-          const playableVideoCands = uniqueNonEmpty(videoCandsRaw).filter((c) => {
-            const cExt = pathParts(c).ext;
-            return BROWSER_VIDEO_EXTS.has(cExt);
-          });
-
-          const imageCandsRaw = [];
-          if (IMAGE_EXTENSIONS.has(ext)) {
-            imageCandsRaw.push(clean);
-            if (raw !== clean) imageCandsRaw.push(raw);
-          }
-          imageCandsRaw.push(`${stem}.jpg`, `${stem}.jpeg`, `${stem}.png`, `${stem}.webp`);
-          if (rawStem !== stem) imageCandsRaw.push(`${rawStem}.jpg`);
-
-          return {
-            isVideo,
-            videoCands: playableVideoCands,
-            imageCands: uniqueNonEmpty(imageCandsRaw),
-          };
-        }
-
         _clearProbeTimer() {
           if (this._probeTimer !== null) {
             clearTimeout(this._probeTimer);
@@ -1975,6 +2573,9 @@
 
         stop() {
           this._clearProbeTimer();
+          this._pendingMedia = null;
+          this._onSkipRead = null;
+          this.readingOverlay.classList.add("hidden");
           this.playOverlay.classList.add("hidden");
           this.videoEl.onloadeddata = null;
           this.videoEl.onerror = null;
@@ -2004,7 +2605,121 @@
           this._setStatus(status, color);
         }
 
-        async load(mediaName, mediaType, allowPauseControls = true) {
+        prepareForReadingPhase(mediaName, mediaType, allowPauseControls = false, preResolved = null, onSkipRead = null) {
+          this.requestId++;
+          this.stop();
+
+          this.allowPauseControls = allowPauseControls;
+          this.videoFinished = false;
+          this.currentUrl = "";
+          this.btnToggle.classList.add("hidden");
+          this.btnOpenExt.classList.add("hidden");
+
+          if (allowPauseControls) {
+            this.videoEl.classList.remove("exam-locked");
+          } else {
+            this.videoEl.classList.add("exam-locked");
+          }
+
+          this._pendingMedia = { mediaName, mediaType, allowPauseControls, preResolved };
+          this._onSkipRead = onSkipRead;
+
+          this.placeholder.classList.add("hidden");
+          this.readingOverlay.classList.remove("hidden");
+          this._setStatus("[FAZA 1/2] Czas na zapoznanie z treścią pytania — multimedia ukryte", THEME.blueLight);
+
+          // Dyskretne buforowanie w tle (elementy pozostają całkowicie ukryte i zatrzymane)
+          if (preResolved && preResolved.exists) {
+            if (preResolved.kind === "image" && preResolved.url) {
+              this.imgEl.src = preResolved.url;
+            } else if (preResolved.kind === "video" && preResolved.url) {
+              this.videoEl.preload = "auto";
+              this.videoEl.muted = false;
+              this.videoEl.src = preResolved.url;
+              this.videoEl.load();
+            }
+          }
+        }
+
+        revealPreparedMedia() {
+          const pending = this._pendingMedia;
+          const reqId = this.requestId;
+          this._pendingMedia = null;
+          this._onSkipRead = null;
+          this.readingOverlay.classList.add("hidden");
+
+          if (!pending) return;
+
+          const { mediaName, mediaType, allowPauseControls, preResolved } = pending;
+          if (!mediaName) {
+            this.showPlaceholder("Brak materiału multimedialnego dla tego pytania.", "Media: brak w bazie", THEME.muted);
+            return;
+          }
+
+          if (preResolved && preResolved.exists) {
+            if (
+              preResolved.kind === "image" &&
+              preResolved.url &&
+              this.imgEl.complete &&
+              this.imgEl.naturalWidth > 0 &&
+              this.imgEl.src === preResolved.url
+            ) {
+              this._activateImage(preResolved.url);
+              return;
+            }
+
+            if (
+              preResolved.kind === "video" &&
+              preResolved.url &&
+              this.videoEl.readyState >= 2 &&
+              !this.videoEl.error &&
+              this.videoEl.videoWidth > 0
+            ) {
+              try {
+                this.videoEl.currentTime = 0;
+              } catch (_) {}
+              this._activateVideo(preResolved.url, reqId);
+              return;
+            }
+          }
+
+          this.load(mediaName, mediaType, allowPauseControls, preResolved);
+        }
+
+        _activateVideo(url, reqId) {
+          this.currentUrl = url;
+          this.readingOverlay.classList.add("hidden");
+          this.placeholder.classList.add("hidden");
+          this.videoEl.classList.remove("hidden");
+          this.videoEl.loop = false;
+          this.videoEl.controls = false;
+          this.videoFinished = false;
+
+          if (this.allowPauseControls) {
+            this.btnToggle.textContent = "Pauza";
+            this.btnToggle.classList.remove("hidden");
+            this.btnOpenExt.classList.remove("hidden");
+          }
+
+          this.activeStatusText = `[ONLINE • WIDEO] ${url}`;
+          this.activeStatusColor = THEME.blueLight;
+          this._setStatus(this.activeStatusText, this.activeStatusColor);
+          this._playVideoSafely(reqId);
+        }
+
+        _activateImage(url) {
+          this.currentUrl = url;
+          this.readingOverlay.classList.add("hidden");
+          this.placeholder.classList.add("hidden");
+          this.imgEl.src = url;
+          this.imgEl.classList.remove("hidden");
+          if (this.allowPauseControls) {
+            this.btnOpenExt.classList.remove("hidden");
+          }
+          this._setStatus(`[ONLINE] ${url}`, THEME.blueLight);
+        }
+
+        async load(mediaName, mediaType, allowPauseControls = true, preResolved = null) {
           this.requestId++;
           const reqId = this.requestId;
           this.stop();
@@ -2029,7 +2744,7 @@
             return;
           }
 
-          const { isVideo, videoCands, imageCands } = this._buildCandidates(mediaName, mediaType);
+          const { isVideo, videoCands, imageCands } = buildMediaCandidates(mediaName, mediaType);
           const loadingMsg = isVideo ? "Ładowanie filmu online" : "Ładowanie obrazu online";
 
           this.placeholder.textContent = `${loadingMsg}:\n${mediaName}...`;
@@ -2037,7 +2752,33 @@
           this.placeholder.classList.remove("hidden");
           this._setStatus(`[ONLINE] ${loadingMsg}: ${mediaName}...`, THEME.blueLight);
 
-          // 1. Próba załadowania wideo (dla pytań wideo)
+          if (preResolved) {
+            if (!preResolved.exists) {
+              this.placeholder.textContent = `Brak materiału online dla:\n${mediaName}`;
+              this.placeholder.style.color = THEME.redSoft;
+              this.placeholder.classList.remove("hidden");
+              this._setStatus(`[NIE ZNALEZIONO] ${mediaName}`, THEME.redSoft);
+              return;
+            }
+            if (preResolved.kind === "video" && preResolved.url) {
+              const ok = await this._probeVideoOnElement(preResolved.url, reqId);
+              if (reqId !== this.requestId) return;
+              if (ok) {
+                this._activateVideo(preResolved.url, reqId);
+                return;
+              }
+              this.videoEl.removeAttribute("src");
+              this.videoEl.load();
+            } else if (preResolved.kind === "image" && preResolved.url) {
+              const ok = await this._probeImage(preResolved.url, reqId);
+              if (reqId !== this.requestId) return;
+              if (ok) {
+                this._activateImage(preResolved.url);
+                return;
+              }
+            }
+          }
+
           if (videoCands.length > 0) {
             for (const cand of videoCands) {
               if (reqId !== this.requestId) return;
@@ -2046,52 +2787,26 @@
               const ok = await this._probeVideoOnElement(url, reqId);
               if (reqId !== this.requestId) return;
               if (ok) {
-                this.currentUrl = url;
-                this.placeholder.classList.add("hidden");
-                this.videoEl.classList.remove("hidden");
-                this.videoEl.loop = false;
-                this.videoEl.controls = false;
-                this.videoFinished = false;
-
-                if (this.allowPauseControls) {
-                  this.btnToggle.textContent = "Pauza";
-                  this.btnToggle.classList.remove("hidden");
-                  this.btnOpenExt.classList.remove("hidden");
-                }
-
-                this.activeStatusText = `[ONLINE • WIDEO] ${url}`;
-                this.activeStatusColor = THEME.blueLight;
-                this._setStatus(this.activeStatusText, this.activeStatusColor);
-                this._playVideoSafely(reqId);
+                this._activateVideo(url, reqId);
                 return;
               }
             }
           }
 
-          // Czyścimy video element przed próbą obrazów
           this.videoEl.removeAttribute("src");
           this.videoEl.load();
 
-          // 2. Próba załadowania obrazu / miniatury
           for (const cand of imageCands) {
             if (reqId !== this.requestId) return;
             const url = `${ONLINE_BASE_URL}/${encodeMediaFilename(cand)}`;
             const ok = await this._probeImage(url, reqId);
             if (reqId !== this.requestId) return;
             if (ok) {
-              this.currentUrl = url;
-              this.placeholder.classList.add("hidden");
-              this.imgEl.src = url;
-              this.imgEl.classList.remove("hidden");
-              if (this.allowPauseControls) {
-                this.btnOpenExt.classList.remove("hidden");
-              }
-              this._setStatus(`[ONLINE] ${url}`, THEME.blueLight);
+              this._activateImage(url);
               return;
             }
           }
 
-          // 3. Brak mediów online
           if (reqId !== this.requestId) return;
           this.placeholder.textContent = `Brak materiału online dla:\n${mediaName}`;
           this.placeholder.style.color = THEME.redSoft;
@@ -2159,7 +2874,6 @@
             await this.videoEl.play();
           } catch (_) {
             if (reqId !== this.requestId) return;
-            // Fallback dla polityki autoplay przeglądarek (np. iOS/Chrome po automatycznej zmianie pytania)
             this.videoEl.muted = true;
             try {
               await this.videoEl.play();
@@ -2173,7 +2887,6 @@
 
         _onVideoEnded() {
           this.videoFinished = true;
-          // HTML5 <video> bez loop naturalnie zatrzymuje się na ostatniej klatce (stopklatka)
           if (this.allowPauseControls) {
             this.btnToggle.textContent = "Odtwórz ponownie";
             this._setStatus(
@@ -2256,12 +2969,28 @@
               const btn = document.createElement("button");
               btn.type = "button";
               btn.className = "btn-abc";
-              btn.textContent = `  ${key})  ${text}`;
+
+              const keyBadge = document.createElement("span");
+              keyBadge.className = "abc-key";
+              keyBadge.textContent = key;
+
+              const labelSpan = document.createElement("span");
+              labelSpan.className = "abc-label";
+              labelSpan.textContent = text;
+
+              btn.appendChild(keyBadge);
+              btn.appendChild(labelSpan);
               btn.addEventListener("click", () => this.onSelect(key));
               col.appendChild(btn);
               this.buttons.set(key, btn);
             }
             this.container.appendChild(col);
+          }
+        }
+
+        setDisabled(disabled) {
+          for (const btn of this.buttons.values()) {
+            btn.disabled = Boolean(disabled);
           }
         }
 
@@ -2287,7 +3016,7 @@
       }
 
       // =====================================================================
-      // SILNIK EGZAMINU (1:1 Z PYTHONOWYM ExamEngine)
+      // SILNIK EGZAMINU
       // =====================================================================
       class ExamEngine {
         constructor() {
@@ -2296,17 +3025,20 @@
           this.idx = 0;
           this.answers = {};
           this.qTimes = {};
-          this.category = "B";
+          this.category = DEFAULT_EXAM_SCOPE;
           this.startMono = 0;
           this.qStartMono = 0;
+          this.qPhaseStartMono = 0;
+          this.qPhase = 1;
           this.startDt = "";
         }
 
-        static analyzeAndBuildPool(allItems, category) {
-          const candidates =
-            category === "Dowolna (cała baza)"
+        static async analyzeAndBuildVerifiedPool(allItems, category, resolver, { onProgress, signal } = {}) {
+          const candidates = (
+            category === DEFAULT_EXAM_SCOPE
               ? allItems.slice()
-              : allItems.filter((it) => extractCategories(it.question.categories).includes(category));
+              : allItems.filter((it) => extractCategories(it.question.categories).includes(category))
+          ).filter((it) => !resolver.isKnownMissingItem(it));
 
           const basicByW = { 3: [], 2: [], 1: [] };
           const specByW = { 3: [], 2: [], 1: [] };
@@ -2322,34 +3054,86 @@
             }
           }
 
-          const reqBasic = { 3: 10, 2: 6, 1: 4 };
-          const reqSpec = { 3: 6, 2: 4, 1: 2 };
+          const buckets = [
+            { label: "Podstawowa (3 pkt)", list: shuffleArray(basicByW[3]), needed: 10, chosen: [], isBasic: true, cursor: 0, inFlight: 0 },
+            { label: "Podstawowa (2 pkt)", list: shuffleArray(basicByW[2]), needed: 6, chosen: [], isBasic: true, cursor: 0, inFlight: 0 },
+            { label: "Podstawowa (1 pkt)", list: shuffleArray(basicByW[1]), needed: 4, chosen: [], isBasic: true, cursor: 0, inFlight: 0 },
+            { label: "Specjalistyczna (3 pkt)", list: shuffleArray(specByW[3]), needed: 6, chosen: [], isBasic: false, cursor: 0, inFlight: 0 },
+            { label: "Specjalistyczna (2 pkt)", list: shuffleArray(specByW[2]), needed: 4, chosen: [], isBasic: false, cursor: 0, inFlight: 0 },
+            { label: "Specjalistyczna (1 pkt)", list: shuffleArray(specByW[1]), needed: 2, chosen: [], isBasic: false, cursor: 0, inFlight: 0 },
+          ];
+
+          const targetTotal = buckets.reduce((sum, b) => sum + Math.min(b.needed, b.list.length), 0);
+          let verifiedTotal = 0;
+          let skippedTotal = 0;
+
+          if (typeof onProgress === "function") {
+            onProgress(verifiedTotal, targetTotal, skippedTotal);
+          }
+
+          const nextTask = () => {
+            if (signal?.aborted) return null;
+            for (const b of buckets) {
+              if (b.chosen.length + b.inFlight < b.needed && b.cursor < b.list.length) {
+                const item = b.list[b.cursor++];
+                b.inFlight++;
+                return { bucket: b, item };
+              }
+            }
+            return null;
+          };
+
+          const workerCount = 6;
+          const runWorker = async () => {
+            while (!signal?.aborted) {
+              const task = nextTask();
+              if (!task) return;
+              const { bucket, item } = task;
+              try {
+                const res = await resolver.resolveItem(item, { parallelFallback: false });
+                if (signal?.aborted) return;
+                if (res.exists) {
+                  if (bucket.chosen.length < bucket.needed) {
+                    bucket.chosen.push(item);
+                    verifiedTotal++;
+                  }
+                } else {
+                  skippedTotal++;
+                }
+              } finally {
+                bucket.inFlight--;
+                if (!signal?.aborted && typeof onProgress === "function") {
+                  onProgress(verifiedTotal, targetTotal, skippedTotal);
+                }
+              }
+            }
+          };
+
+          await Promise.all(Array.from({ length: workerCount }, () => runWorker()));
+
+          if (signal?.aborted) {
+            return { aborted: true, pool: [], missingMsgs: [] };
+          }
 
           const missingMsgs = [];
-          for (const w of [3, 2, 1]) {
-            if (basicByW[w].length < reqBasic[w]) {
-              missingMsgs.push(`Podstawowa (${w} pkt): dostępne ${basicByW[w].length}/${reqBasic[w]}`);
-            }
-          }
-          for (const w of [3, 2, 1]) {
-            if (specByW[w].length < reqSpec[w]) {
-              missingMsgs.push(`Specjalistyczna (${w} pkt): dostępne ${specByW[w].length}/${reqSpec[w]}`);
-            }
-          }
-
           let basicChosen = [];
-          for (const w of [3, 2, 1]) {
-            basicChosen = basicChosen.concat(sampleArray(basicByW[w], reqBasic[w]));
-          }
-          basicChosen = shuffleArray(basicChosen);
-
           let specChosen = [];
-          for (const w of [3, 2, 1]) {
-            specChosen = specChosen.concat(sampleArray(specByW[w], reqSpec[w]));
+
+          for (const b of buckets) {
+            if (b.chosen.length < b.needed) {
+              missingMsgs.push(`${b.label}: dostępne ${b.chosen.length}/${b.needed}`);
+            }
+            if (b.isBasic) {
+              basicChosen = basicChosen.concat(b.chosen);
+            } else {
+              specChosen = specChosen.concat(b.chosen);
+            }
           }
+
+          basicChosen = shuffleArray(basicChosen);
           specChosen = shuffleArray(specChosen);
 
-          return { pool: basicChosen.concat(specChosen), missingMsgs };
+          return { aborted: false, pool: basicChosen.concat(specChosen), missingMsgs };
         }
 
         start(pool, category) {
@@ -2359,10 +3143,9 @@
           this.answers = {};
           this.qTimes = {};
           this.active = true;
-          const now = performance.now() / 1000;
-          this.startMono = now;
-          this.qStartMono = now;
+          this.startMono = performance.now() / 1000;
           this.startDt = formatNowTimestamp();
+          this.resetQuestionClock();
         }
 
         abort() {
@@ -2376,11 +3159,23 @@
         }
 
         resetQuestionClock() {
-          this.qStartMono = performance.now() / 1000;
+          const now = performance.now() / 1000;
+          this.qStartMono = now;
+          this.qPhaseStartMono = now;
+          const item = this.currentItem();
+          const qt = item ? getQuestionType(item.question) : "TAK/NIE";
+          this.qPhase = qt === "TAK/NIE" ? 1 : 2;
+        }
+
+        skipReadPhase() {
+          if (!this.active || this.qPhase !== 1) return false;
+          this.qPhase = 2;
+          this.qPhaseStartMono = performance.now() / 1000;
+          return true;
         }
 
         selectAnswer(ans) {
-          if (this.active) {
+          if (this.active && this.qPhase === 2) {
             this.answers[this.idx] = ans;
           }
         }
@@ -2395,7 +3190,7 @@
           this.qTimes[this.idx] = Math.trunc(performance.now() / 1000 - this.qStartMono);
           if (this.idx < this.pool.length - 1) {
             this.idx++;
-            this.qStartMono = performance.now() / 1000;
+            this.resetQuestionClock();
             return true;
           }
           return false;
@@ -2411,38 +3206,55 @@
 
           const item = this.pool[this.idx];
           const qt = getQuestionType(item.question);
-          const qElapsed = now - this.qStartMono;
-
-          let limit, rem, phaseTxt, phaseColor, timerColor, pct;
+          let phaseJustChangedTo2 = false;
+          let rem = 0;
+          let phaseTxt = "";
+          let phaseColor = THEME.text;
+          let timerColor = THEME.greenBright;
+          let pct = 100;
+          let qExpired = false;
 
           if (qt === "TAK/NIE") {
-            limit = EXAM_BASIC_READ_SEC + EXAM_BASIC_ANSWER_SEC;
-            if (qElapsed < EXAM_BASIC_READ_SEC) {
-              rem = Math.max(1, Math.trunc(EXAM_BASIC_READ_SEC - qElapsed + 0.999));
-              phaseTxt = "Faza 1/2: Zapoznanie z treścią / filmem";
-              phaseColor = THEME.blueLight;
-              timerColor = THEME.blueLight;
-              pct = Math.max(0, ((EXAM_BASIC_READ_SEC - qElapsed) / EXAM_BASIC_READ_SEC) * 100);
-            } else {
-              rem = Math.max(0, Math.trunc(limit - qElapsed + 0.999));
-              phaseTxt = "Faza 2/2: Czas na udzielenie odpowiedzi";
+            if (this.qPhase === 1) {
+              const readElapsed = now - this.qPhaseStartMono;
+              if (readElapsed >= EXAM_BASIC_READ_SEC) {
+                this.qPhase = 2;
+                this.qPhaseStartMono = now;
+                phaseJustChangedTo2 = true;
+              } else {
+                rem = Math.max(1, Math.trunc(EXAM_BASIC_READ_SEC - readElapsed + 0.999));
+                phaseTxt = "Faza 1/2: Zapoznanie z pytaniem";
+                phaseColor = THEME.blueLight;
+                timerColor = THEME.blueLight;
+                pct = Math.max(0, ((EXAM_BASIC_READ_SEC - readElapsed) / EXAM_BASIC_READ_SEC) * 100);
+              }
+            }
+
+            if (this.qPhase === 2) {
+              const ansElapsed = now - this.qPhaseStartMono;
+              rem = Math.max(0, Math.trunc(EXAM_BASIC_ANSWER_SEC - ansElapsed + 0.999));
+              phaseTxt = "Faza 2/2: Czas na odpowiedź";
               phaseColor = rem <= 5 ? THEME.orange : THEME.greenBright;
               timerColor = rem <= 5 ? THEME.redSoft : THEME.greenBright;
-              pct = Math.max(0, ((limit - qElapsed) / EXAM_BASIC_ANSWER_SEC) * 100);
+              pct = Math.max(0, ((EXAM_BASIC_ANSWER_SEC - ansElapsed) / EXAM_BASIC_ANSWER_SEC) * 100);
+              qExpired = ansElapsed >= EXAM_BASIC_ANSWER_SEC;
             }
           } else {
-            limit = EXAM_SPEC_TOTAL_SEC;
-            rem = Math.max(0, Math.trunc(limit - qElapsed + 0.999));
+            const specElapsed = now - this.qPhaseStartMono;
+            rem = Math.max(0, Math.trunc(EXAM_SPEC_TOTAL_SEC - specElapsed + 0.999));
             phaseTxt = "Przeczytaj pytanie i zaznacz odpowiedź";
             phaseColor = THEME.text;
             timerColor = rem <= 10 ? THEME.redSoft : THEME.greenBright;
-            pct = Math.max(0, ((limit - qElapsed) / limit) * 100);
+            pct = Math.max(0, ((EXAM_SPEC_TOTAL_SEC - specElapsed) / EXAM_SPEC_TOTAL_SEC) * 100);
+            qExpired = specElapsed >= EXAM_SPEC_TOTAL_SEC;
           }
 
           return {
             globalExpired: false,
             globalRem,
-            qExpired: qElapsed >= limit,
+            qPhase: this.qPhase,
+            phaseJustChangedTo2,
+            qExpired,
             qRem: rem,
             phaseTxt,
             phaseColor,
@@ -2546,6 +3358,10 @@
           this.filtered = [];
           this.index = 0;
           this.selectedAnswer = "";
+          this._loadReqId = 0;
+          this._displayedItem = null;
+          this._isLoadingQuestion = false;
+          this._checkingTimer = null;
 
           this.el = {
             section: document.getElementById("viewStudy"),
@@ -2598,7 +3414,7 @@
           this.el.btnDifficult.addEventListener("click", () => this.toggleCurrentDifficult());
           this.el.btnNext.addEventListener("click", () => this.nextQuestion());
           this.el.btnPrev.addEventListener("click", () => this.prevQuestion());
-          this.el.chkBrowse.addEventListener("change", () => this.loadQuestion());
+          this.el.chkBrowse.addEventListener("change", () => this.loadQuestion("next"));
           this.el.chkJson.addEventListener("change", () => {
             this.el.jsonCard.classList.toggle("hidden", !this.el.chkJson.checked);
           });
@@ -2626,16 +3442,48 @@
             const idx = Number(this.el.slider.value);
             if (this.filtered.length > 0 && idx >= 0 && idx < this.filtered.length) {
               this.index = idx;
-              this.loadQuestion();
+              this.loadQuestion("next");
             }
           });
+        }
+
+        _clearCheckingTimer() {
+          if (this._checkingTimer !== null) {
+            clearTimeout(this._checkingTimer);
+            this._checkingTimer = null;
+          }
+        }
+
+        cancelPendingLoad() {
+          this._loadReqId++;
+          this._clearCheckingTimer();
+          this._isLoadingQuestion = false;
         }
 
         _updateSliderFill() {
           const max = Number(this.el.slider.max) || 0;
           const val = Number(this.el.slider.value) || 0;
           const pct = max > 0 ? (val / max) * 100 : 0;
-          this.el.slider.style.background = `linear-gradient(to right, #2b59c3 0%, #2b59c3 ${pct}%, #334155 ${pct}%, #334155 100%)`;
+          this.el.slider.style.background = `linear-gradient(to right, #2563eb 0%, #2563eb ${pct}%, #263552 ${pct}%, #263552 100%)`;
+        }
+
+        _syncCounterAndSlider() {
+          const total = this.filtered.length;
+          if (total === 0) {
+            this.el.counter.textContent = "0 z 0";
+            this.el.slider.min = "0";
+            this.el.slider.max = "0";
+            this.el.slider.value = "0";
+            this._updateSliderFill();
+            return;
+          }
+          if (this.index < 0) this.index = 0;
+          if (this.index >= total) this.index = total - 1;
+          this.el.counter.textContent = `${this.index + 1} z ${total}`;
+          this.el.slider.min = "0";
+          this.el.slider.max = String(Math.max(0, total - 1));
+          this.el.slider.value = String(this.index);
+          this._updateSliderFill();
         }
 
         setCategories(categories) {
@@ -2665,6 +3513,7 @@
         }
 
         applyFilters(restoreLast = false) {
+          this._displayedItem = null;
           const tFilter = this.el.selType.value;
           const cFilter = this.el.selCat.value;
           const sFilter = this.el.selStatus.value;
@@ -2672,6 +3521,8 @@
 
           const filtered = [];
           for (const item of this.dbRepo.items) {
+            if (mediaResolver.isKnownMissingItem(item)) continue;
+
             const qid = item._qid;
             if (this.mode === "difficult" && !this.progressRepo.difficultIds.has(qid)) continue;
 
@@ -2719,17 +3570,20 @@
           }
 
           if (this.filtered.length > 0) {
-            this.loadQuestion();
+            this.loadQuestion("next");
           } else {
+            this.cancelPendingLoad();
             this._clearView();
           }
         }
 
-        _clearView() {
+        _clearView(customMsg = null) {
+          this._displayedItem = null;
           const emptyMsg =
-            this.mode === "all"
+            customMsg ||
+            (this.mode === "all"
               ? "Brak pytań w tym widoku."
-              : "Brak pytań na liście trudnych.\nMożesz dodać pytanie przyciskiem «Dodaj do trudnych».";
+              : "Brak pytań na liście trudnych.\nMożesz dodać pytanie przyciskiem «Dodaj do trudnych».");
           this.mediaBox.showPlaceholder(emptyMsg);
           this.el.badgeWeight.textContent = "--";
           this.el.badgeCat.textContent = "--";
@@ -2737,38 +3591,162 @@
           this.el.solvedPill.textContent = "";
           this.el.solvedPill.className = "pill";
           this.el.modePill.textContent = this.mode === "difficult" ? "TRUDNE PYTANIA" : "CAŁA BAZA";
-          this.el.counter.textContent = "0 z 0";
-          this.el.slider.min = "0";
-          this.el.slider.max = "0";
-          this.el.slider.value = "0";
-          this._updateSliderFill();
+          this._syncCounterAndSlider();
           this.el.questionText.textContent =
-            this.mode === "all"
+            customMsg ||
+            (this.mode === "all"
               ? "Brak pytań spełniających wybrane kryteria."
-              : "Lista trudnych pytań jest pusta.";
+              : "Lista trudnych pytań jest pusta.");
           this.answerGroup.clear();
           this.el.checkResult.textContent = "";
           this.el.legalSource.textContent = "--";
           this.el.legalSource.style.color = THEME.muted;
         }
 
-        loadQuestion() {
+        async loadQuestion(direction = "next", options = {}) {
+          const reqId = ++this._loadReqId;
+          this._clearCheckingTimer();
+
           if (this.filtered.length === 0) {
+            this._isLoadingQuestion = false;
             this._clearView();
             return;
           }
-          if (this.index >= this.filtered.length) {
-            this.index = this.filtered.length - 1;
+
+          if (this.index < 0) this.index = 0;
+          if (this.index >= this.filtered.length) this.index = this.filtered.length - 1;
+
+          this._isLoadingQuestion = true;
+          let dir = direction;
+          let skippedCount = 0;
+          let placeholderShown = false;
+          const isExactJump = Boolean(options.exactJump);
+          const jumpQuery = options.jumpQuery || "";
+          const prevDisplayedQid = this._displayedItem ? this._displayedItem._qid : null;
+
+          const showCheckingPlaceholder = () => {
+            if (reqId !== this._loadReqId) return;
+            placeholderShown = true;
+            this.answerGroup.clear();
+            this.el.questionText.textContent = "Sprawdzanie dostępności pytania w bazie online...";
+            this.el.checkResult.textContent = "";
+            this.el.legalSource.textContent = "Trwa weryfikacja pliku multimedialnego...";
+            this.el.legalSource.style.color = THEME.muted;
+            const skipInfo = skippedCount > 0 ? ` (pominięto ${skippedCount} bez multimediów)` : "";
+            this.mediaBox.showPlaceholder(
+              `Sprawdzanie pliku multimedialnego online...${skipInfo}`,
+              `Media: sprawdzanie...${skipInfo}`,
+              THEME.blueLight
+            );
+          };
+
+          if (!this._displayedItem) {
+            showCheckingPlaceholder();
+          } else {
+            this._checkingTimer = setTimeout(showCheckingPlaceholder, 150);
           }
 
-          const item = this.filtered[this.index];
+          try {
+            while (this.filtered.length > 0) {
+              if (reqId !== this._loadReqId) return;
+
+              if (this.index < 0) this.index = 0;
+              if (this.index >= this.filtered.length) this.index = this.filtered.length - 1;
+
+              const candidate = this.filtered[this.index];
+              const mediaRes = await mediaResolver.resolveItem(candidate);
+
+              if (reqId !== this._loadReqId) return;
+
+              if (mediaRes.exists) {
+                this._clearCheckingTimer();
+                this._isLoadingQuestion = false;
+                this._renderVerifiedQuestion(candidate, mediaRes);
+                return;
+              }
+
+              skippedCount++;
+              this.filtered.splice(this.index, 1);
+
+              if (isExactJump) {
+                this._clearCheckingTimer();
+                this._isLoadingQuestion = false;
+                if (prevDisplayedQid) {
+                  const restoredIdx = this.filtered.findIndex((it) => it._qid === prevDisplayedQid);
+                  if (restoredIdx >= 0) {
+                    this.index = restoredIdx;
+                    if (placeholderShown) {
+                      this.loadQuestion("next");
+                    } else {
+                      this._syncCounterAndSlider();
+                    }
+                  } else if (this.filtered.length > 0) {
+                    this.index = Math.min(this.index, this.filtered.length - 1);
+                    this.loadQuestion("next");
+                  } else {
+                    this._clearView("Brak pytań z dostępnymi plikami multimedialnymi online.");
+                  }
+                } else if (this.filtered.length === 0) {
+                  this._clearView("Brak pytań z dostępnymi plikami multimedialnymi online.");
+                } else {
+                  this.loadQuestion("next");
+                }
+                await showAlert(
+                  "Brak pliku multimedialnego",
+                  `Pytanie o ID '${jumpQuery}' nie ma dostępnego pliku multimedialnego w bazie online i nie zostało wyświetlone.`
+                );
+                return;
+              }
+
+              if (this.filtered.length === 0) {
+                break;
+              }
+
+              if (dir === "random") {
+                if (this.filtered.length === 1) {
+                  this.index = 0;
+                } else {
+                  const poolIdx = [];
+                  for (let i = 0; i < this.filtered.length; i++) {
+                    if (this.filtered[i]._qid !== prevDisplayedQid) poolIdx.push(i);
+                  }
+                  const choices = poolIdx.length > 0 ? poolIdx : [0];
+                  this.index = choices[Math.floor(Math.random() * choices.length)];
+                }
+              } else if (dir === "prev") {
+                this.index--;
+                if (this.index < 0) {
+                  this.index = 0;
+                  dir = "next";
+                }
+              } else {
+                if (this.index >= this.filtered.length) {
+                  this.index = this.filtered.length - 1;
+                  dir = "prev";
+                }
+              }
+            }
+
+            this._clearCheckingTimer();
+            this._isLoadingQuestion = false;
+            this._clearView("Brak pytań z dostępnymi plikami multimedialnymi online.");
+          } finally {
+            if (reqId === this._loadReqId) {
+              this._clearCheckingTimer();
+              this._isLoadingQuestion = false;
+            }
+          }
+        }
+
+        _renderVerifiedQuestion(item, mediaRes) {
+          this._displayedItem = item;
           const q = item.question;
           const qid = item._qid;
           this.progressRepo.lastStudyQid[this.mode] = qid;
           this.progressRepo.scheduleSave();
           this.selectedAnswer = "";
 
-          this.el.badgeWeight.textContent = String(getQuestionWeight(q));
+          this.el.badgeWeight.textContent = `${getQuestionWeight(q)} pkt`;
           let cats = String(q.categories || "--");
           if (this.el.selCat.value !== "Wszystkie") cats = this.el.selCat.value;
           this.el.badgeCat.textContent = cats;
@@ -2778,12 +3756,7 @@
           const prevRec = this.progressRepo.answered[qid];
           this._updateSolvedPill(prevRec);
 
-          const total = this.filtered.length;
-          this.el.counter.textContent = `${this.index + 1} z ${total}`;
-          this.el.slider.min = "0";
-          this.el.slider.max = String(Math.max(0, total - 1));
-          this.el.slider.value = String(this.index);
-          this._updateSliderFill();
+          this._syncCounterAndSlider();
           this._refreshDifficultBtn(qid);
 
           this.el.questionText.textContent = String(q.questionText ?? "");
@@ -2804,8 +3777,8 @@
           }
 
           const [mediaName, mediaType] = getMediaInfo(q);
-          this.mediaBox.load(mediaName, mediaType, true);
-          window.scrollTo({ top: 0, behavior: "instant" });
+          this.mediaBox.load(mediaName, mediaType, true, mediaRes);
+          window.scrollTo(0, 0);
         }
 
         _updateSolvedPill(rec) {
@@ -2822,14 +3795,14 @@
         }
 
         selectAnswer(ans) {
-          if (this.filtered.length === 0) return;
+          if (this._isLoadingQuestion || !this._displayedItem) return;
           this.selectedAnswer = ans;
           this.answerGroup.setSelected(ans);
         }
 
         checkAnswer(recordProgress = true) {
-          if (this.filtered.length === 0) return;
-          const item = this.filtered[this.index];
+          if (this._isLoadingQuestion || !this._displayedItem) return;
+          const item = this._displayedItem;
           const q = item.question;
           const qid = item._qid;
           const correct = normalizeCorrectValue(q.correct ?? "");
@@ -2857,7 +3830,7 @@
           }
 
           this.el.legalSource.textContent = getLegalText(q);
-          this.el.legalSource.style.color = THEME.text;
+          this.el.legalSource.style.color = THEME.textSoft;
         }
 
         _refreshDifficultBtn(qid) {
@@ -2871,8 +3844,8 @@
         }
 
         toggleCurrentDifficult() {
-          if (this.filtered.length === 0) return;
-          const qid = this.filtered[this.index]._qid;
+          if (this._isLoadingQuestion || !this._displayedItem) return;
+          const qid = this._displayedItem._qid;
           this.progressRepo.toggleDifficult(qid);
           this.callbacks.onBadgesChanged();
           if (this.mode === "difficult") {
@@ -2898,14 +3871,14 @@
         nextQuestion() {
           if (this.filtered.length > 0 && this.index < this.filtered.length - 1) {
             this.index++;
-            this.loadQuestion();
+            this.loadQuestion("next");
           }
         }
 
         prevQuestion() {
           if (this.filtered.length > 0 && this.index > 0) {
             this.index--;
-            this.loadQuestion();
+            this.loadQuestion("prev");
           }
         }
 
@@ -2916,7 +3889,10 @@
               newIdx = Math.floor(Math.random() * this.filtered.length);
             }
             this.index = newIdx;
-            this.loadQuestion();
+            this.loadQuestion("random");
+          } else if (this.filtered.length === 1 && !this._displayedItem) {
+            this.index = 0;
+            this.loadQuestion("random");
           }
         }
 
@@ -2928,7 +3904,7 @@
             const q = this.filtered[idx].question;
             if (String(q.id ?? "") === raw || String(q.externalId ?? "") === raw) {
               this.index = idx;
-              this.loadQuestion();
+              this.loadQuestion("next", { exactJump: true, jumpQuery: raw });
               return;
             }
           }
@@ -2937,9 +3913,24 @@
             const pos = parseInt(raw, 10) - 1;
             if (pos >= 0 && pos < this.filtered.length) {
               this.index = pos;
-              this.loadQuestion();
+              this.loadQuestion("next");
               return;
             }
+          }
+
+          const missingInDb = this.dbRepo.items.find((it) => {
+            const q = it.question;
+            return (
+              (String(q.id ?? "") === raw || String(q.externalId ?? "") === raw) &&
+              mediaResolver.isKnownMissingItem(it)
+            );
+          });
+          if (missingInDb) {
+            showAlert(
+              "Brak pliku multimedialnego",
+              `Pytanie o ID '${raw}' nie ma dostępnego pliku multimedialnego w bazie online i zostało pominięte.`
+            );
+            return;
           }
 
           showAlert("Nie znaleziono", `Nie znaleziono pytania o ID lub numerze '${raw}'.`);
@@ -3063,7 +4054,7 @@
               [1, "Niskie znaczenie (1 pkt)"],
             ],
             weightStats,
-            "#2b59c3"
+            "#2563eb"
           );
 
           this._renderBreakdown(
@@ -3083,7 +4074,7 @@
           container.innerHTML = "";
           const h = document.createElement("div");
           h.style.fontSize = "15px";
-          h.style.fontWeight = "700";
+          h.style.fontWeight = "800";
           h.style.marginBottom = "12px";
           h.textContent = title;
           container.appendChild(h);
@@ -3128,6 +4119,10 @@
           this.currentSummaryExam = null;
           this.currentSummaryQid = null;
           this.summaryOrigin = "exam";
+          this._startingExam = false;
+          this._isLoadingQuestion = false;
+          this._examLoadReqId = 0;
+          this._summaryReqId = 0;
 
           this.el = {
             section: document.getElementById("viewExam"),
@@ -3141,6 +4136,7 @@
             badgeCat: document.getElementById("examBadgeCat"),
             badgeId: document.getElementById("examBadgeId"),
             questionText: document.getElementById("examQuestionText"),
+            phaseHint: document.getElementById("examPhaseHint"),
             btnFinishEarly: document.getElementById("btnExamFinishEarly"),
             lblGlobalTimer: document.getElementById("lblExamGlobalTimer"),
             lblCounter: document.getElementById("lblExamCounter"),
@@ -3148,6 +4144,8 @@
             lblPhase: document.getElementById("lblExamPhase"),
             lblQTimer: document.getElementById("lblExamQTimer"),
             qProgress: document.getElementById("examQProgress"),
+            skipReadWrap: document.getElementById("examSkipReadWrap"),
+            btnSkipRead: document.getElementById("btnExamSkipRead"),
             btnNext: document.getElementById("btnExamNext"),
 
             lblSumVerdict: document.getElementById("lblSumVerdict"),
@@ -3181,9 +4179,11 @@
         _bindEvents() {
           this.el.btnStart.addEventListener("click", () => this.startExam());
           this.el.btnNext.addEventListener("click", () => this.nextQuestion());
+          this.el.btnSkipRead.addEventListener("click", () => this.skipReadPhase());
           this.el.btnFinishEarly.addEventListener("click", () => this._confirmFinishEarly());
           this.el.btnSumBack.addEventListener("click", () => this._onSummaryBack());
           this.el.btnSumNewExam.addEventListener("click", () => {
+            this._summaryReqId++;
             this.summaryMediaBox.stop();
             this.showSubview("setup");
           });
@@ -3197,15 +4197,14 @@
         }
 
         stopAllMedia() {
+          this._examLoadReqId++;
+          this._summaryReqId++;
           this.examMediaBox.stop();
           this.summaryMediaBox.stop();
         }
 
         setCategories(categories) {
-          const examCats = categories.length > 0 ? categories.slice() : ["B"];
-          if (!examCats.includes("Dowolna (cała baza)")) {
-            examCats.push("Dowolna (cała baza)");
-          }
+          const examCats = [DEFAULT_EXAM_SCOPE, ...categories.filter((c) => c !== DEFAULT_EXAM_SCOPE)];
           this.el.selCat.innerHTML = "";
           for (const c of examCats) {
             const opt = document.createElement("option");
@@ -3213,74 +4212,161 @@
             opt.textContent = c;
             this.el.selCat.appendChild(opt);
           }
-          this.el.selCat.value = examCats.includes("B") ? "B" : examCats[0];
+          this.el.selCat.value = DEFAULT_EXAM_SCOPE;
         }
 
         async startExam() {
+          if (this._startingExam) return;
           if (this.dbRepo.items.length === 0) {
             await showAlert("Brak bazy", "Najpierw wczytaj bazę pytań.");
             return;
           }
 
-          const cat = this.el.selCat.value || "B";
-          const { pool, missingMsgs } = ExamEngine.analyzeAndBuildPool(this.dbRepo.items, cat);
-          if (pool.length === 0) {
-            await showAlert("Brak pytań", "Nie znaleziono żadnych pytań do utworzenia egzaminu.");
+          this._startingExam = true;
+          const cat = this.el.selCat.value || DEFAULT_EXAM_SCOPE;
+          const abortController = new AbortController();
+          let res;
+
+          try {
+            showLoading(
+              "Losowanie i weryfikacja pytań egzaminacyjnych...",
+              "Sprawdzanie dostępności multimediów online: 0 / 32",
+              () => abortController.abort()
+            );
+
+            res = await ExamEngine.analyzeAndBuildVerifiedPool(this.dbRepo.items, cat, mediaResolver, {
+              signal: abortController.signal,
+              onProgress: (verified, target, skipped) => {
+                const skipText = skipped > 0 ? ` (pominięto ${skipped} bez multimediów)` : "";
+                loadingSub.textContent = `Sprawdzanie dostępności multimediów online: ${verified} / ${target}${skipText}`;
+              },
+            });
+          } finally {
+            hideLoading();
+            this._startingExam = false;
+          }
+
+          if (!res || res.aborted) return;
+
+          if (res.pool.length === 0) {
+            await showAlert(
+              "Brak pytań",
+              "Nie znaleziono żadnych pytań z dostępnymi plikami multimedialnymi online do utworzenia egzaminu."
+            );
             return;
           }
 
-          if (missingMsgs.length > 0) {
+          if (res.missingMsgs.length > 0) {
             const proceed = await showConfirm(
               "Niepełna pula pytań dla wybranej kategorii",
-              `W aktualnie wczytanej bazie dla kategorii '${cat}' brakuje części pytań do pełnego zestawu 32 pytań (74 pkt):\n\n` +
-                missingMsgs.join("\n") +
+              `W aktualnie wczytanej bazie dla kategorii '${cat}' brakuje części pytań z dostępnymi multimediami online do pełnego zestawu 32 pytań (74 pkt):\n\n` +
+                res.missingMsgs.join("\n") +
                 "\n\nCzy mimo to rozpocząć egzamin z dostępnych pytań?"
             );
             if (!proceed) return;
           }
 
-          this.engine.start(pool, cat);
+          this.engine.start(res.pool, cat);
           this.showSubview("run");
-          this._loadCurrentQuestion();
-          this._startTick();
+          const loaded = await this._loadCurrentQuestion();
+          if (loaded && this.engine.active) {
+            this._startTick();
+          }
         }
 
-        _loadCurrentQuestion() {
-          const item = this.engine.currentItem();
-          if (!item) return;
+        async _loadCurrentQuestion() {
+          const reqId = ++this._examLoadReqId;
+          this._isLoadingQuestion = true;
 
-          this.engine.resetQuestionClock();
-          const q = item.question;
-          const qt = getQuestionType(q);
-          const total = this.engine.pool.length;
+          try {
+            while (this.engine.active) {
+              const item = this.engine.currentItem();
+              if (!item) return false;
 
-          this.el.badgeWeight.textContent = String(getQuestionWeight(q));
-          this.el.badgeCat.textContent = this.engine.category;
-          this.el.badgeId.textContent = String(q.id ?? q.externalId ?? item._qid);
+              const mediaRes = await mediaResolver.resolveItem(item);
+              if (reqId !== this._examLoadReqId || !this.engine.active) return false;
 
-          this.el.lblCounter.textContent = `${this.engine.idx + 1} z ${total}`;
-          const basicTotal = this.engine.pool.filter((x) => getQuestionType(x.question) === "TAK/NIE").length;
-          if (qt === "TAK/NIE") {
-            this.el.lblPart.textContent = `Część podstawowa (${this.engine.idx + 1} / ${basicTotal})`;
-          } else {
-            const specIdx = this.engine.idx - basicTotal + 1;
-            const specTotal = total - basicTotal;
-            this.el.lblPart.textContent = `Część specjalistyczna (${specIdx} / ${specTotal})`;
+              if (!mediaRes.exists) {
+                if (this.engine.advanceOrFinish()) {
+                  continue;
+                } else {
+                  await this._finishExam(null);
+                  return false;
+                }
+              }
+
+              this.engine.resetQuestionClock();
+              const q = item.question;
+              const qt = getQuestionType(q);
+              const total = this.engine.pool.length;
+
+              this.el.badgeWeight.textContent = `${getQuestionWeight(q)} pkt`;
+              this.el.badgeCat.textContent = this.engine.category;
+              this.el.badgeId.textContent = String(q.id ?? q.externalId ?? item._qid);
+
+              this.el.lblCounter.textContent = `${this.engine.idx + 1} z ${total}`;
+              const basicTotal = this.engine.pool.filter((x) => getQuestionType(x.question) === "TAK/NIE").length;
+              if (qt === "TAK/NIE") {
+                this.el.lblPart.textContent = `Część podstawowa (${this.engine.idx + 1} / ${basicTotal})`;
+              } else {
+                const specIdx = this.engine.idx - basicTotal + 1;
+                const specTotal = total - basicTotal;
+                this.el.lblPart.textContent = `Część specjalistyczna (${specIdx} / ${specTotal})`;
+              }
+
+              this.el.btnNext.textContent =
+                this.engine.idx === total - 1 ? "Zakończ i sprawdź egzamin" : "Następne pytanie";
+              this.el.questionText.textContent = String(q.questionText ?? "");
+              this.answerGroup.render(q);
+
+              const [mediaName, mediaType] = getMediaInfo(q);
+
+              if (qt === "TAK/NIE") {
+                // Faza 1: zapoznanie z pytaniem — multimedia ukryte, przyciski odpowiedzi zablokowane do czasu Fazy 2
+                this.answerGroup.setDisabled(true);
+                this.el.phaseHint.textContent =
+                  "Najpierw zapoznaj się z treścią pytania. Materiał multimedialny oraz możliwość wyboru odpowiedzi pojawią się w Fazie 2 (lub po pominięciu).";
+                this.el.phaseHint.classList.remove("hidden");
+                this.el.skipReadWrap.classList.remove("hidden");
+                this.examMediaBox.prepareForReadingPhase(mediaName, mediaType, false, mediaRes, () =>
+                  this.skipReadPhase()
+                );
+              } else {
+                this.answerGroup.setDisabled(false);
+                this.el.phaseHint.classList.add("hidden");
+                this.el.skipReadWrap.classList.add("hidden");
+                this.examMediaBox.load(mediaName, mediaType, false, mediaRes);
+              }
+
+              window.scrollTo(0, 0);
+              return true;
+            }
+            return false;
+          } finally {
+            if (reqId === this._examLoadReqId) {
+              this._isLoadingQuestion = false;
+            }
           }
+        }
 
-          this.el.btnNext.textContent =
-            this.engine.idx === total - 1 ? "Zakończ i sprawdź egzamin" : "Następne pytanie";
-          this.el.questionText.textContent = String(q.questionText ?? "");
-          this.answerGroup.render(q);
+        _enterAnswerPhase() {
+          this.el.skipReadWrap.classList.add("hidden");
+          this.el.phaseHint.classList.add("hidden");
+          this.answerGroup.setDisabled(false);
+          this.examMediaBox.revealPreparedMedia();
+        }
 
-          const [mediaName, mediaType] = getMediaInfo(q);
-          // W trakcie egzaminu: brak pauzy/powtórzenia, odtwarza się raz i zostaje na stopklatce
-          this.examMediaBox.load(mediaName, mediaType, false);
-          window.scrollTo({ top: 0, behavior: "instant" });
+        skipReadPhase() {
+          if (!this.engine.active || this._isLoadingQuestion) return;
+          if (this.engine.skipReadPhase()) {
+            this._enterAnswerPhase();
+            this._tick();
+          }
         }
 
         _selectAnswer(ans) {
-          if (!this.engine.active) return;
+          if (!this.engine.active || this._isLoadingQuestion) return;
+          if (this.engine.qPhase === 1) return;
           this.engine.selectAnswer(ans);
           this.answerGroup.setSelected(ans);
         }
@@ -3299,7 +4385,7 @@
         }
 
         _tick() {
-          if (!this.engine.active) return;
+          if (!this.engine.active || this._isLoadingQuestion) return;
           const info = this.engine.getTickInfo();
 
           this.el.lblGlobalTimer.textContent = formatMmSs(info.globalRem);
@@ -3309,6 +4395,10 @@
             this.engine.recordCurrentQTime();
             this._finishExam("Upłynął maksymalny czas egzaminu (25 minut).");
             return;
+          }
+
+          if (info.phaseJustChangedTo2) {
+            this._enterAnswerPhase();
           }
 
           this.el.lblPhase.textContent = info.phaseTxt;
@@ -3327,7 +4417,7 @@
         }
 
         nextQuestion() {
-          if (!this.engine.active) return;
+          if (!this.engine.active || this._isLoadingQuestion) return;
           if (this.engine.advanceOrFinish()) {
             this._loadCurrentQuestion();
           } else {
@@ -3354,6 +4444,8 @@
         }
 
         abort() {
+          this._examLoadReqId++;
+          this._isLoadingQuestion = false;
           this.engine.abort();
           this._stopTick();
           this.examMediaBox.stop();
@@ -3362,6 +4454,8 @@
 
         async _finishExam(reason = null) {
           if (!this.engine.active) return;
+          this._examLoadReqId++;
+          this._isLoadingQuestion = false;
           this._stopTick();
           this.examMediaBox.stop();
 
@@ -3426,7 +4520,7 @@
               td.textContent = val;
               if (cIdx === 1) td.style.textAlign = "left";
               if (cIdx === 4) {
-                td.style.fontWeight = "700";
+                td.style.fontWeight = "800";
                 td.style.color = qr.is_correct ? THEME.greenBright : THEME.redSoft;
               }
               tr.appendChild(td);
@@ -3447,11 +4541,12 @@
           this._displaySummaryQuestion(idx);
         }
 
-        _displaySummaryQuestion(idx) {
+        async _displaySummaryQuestion(idx) {
           if (!this.currentSummaryExam) return;
           const questions = this.currentSummaryExam.questions || [];
           if (idx < 0 || idx >= questions.length) return;
 
+          const reqId = ++this._summaryReqId;
           const qr = questions[idx];
           const qid = String(qr.qid ?? "");
           this.currentSummaryQid = qid;
@@ -3464,12 +4559,46 @@
           const mediaName = qr.media || qDb.media || "";
           const mediaType = qr.mediaType || (dbItem ? getMediaInfo(qDb)[1] : "");
 
+          this._refreshSummaryDiffBtn();
+
+          const cached = mediaResolver.getCached(mediaName, mediaType);
+          if (!cached) {
+            this.el.lblSumQHeader.textContent = `Pytanie ${qr.nr ?? idx + 1} • ID: ${qid} • Sprawdzanie multimediów...`;
+            this.el.lblSumQHeader.style.color = THEME.blueLight;
+            this.summaryMediaBox.showPlaceholder(
+              `Sprawdzanie pliku multimedialnego online:\n${mediaName}...`,
+              "Media: sprawdzanie...",
+              THEME.blueLight
+            );
+            this.el.lblSumQText.textContent = "Trwa weryfikacja dostępności pytania w bazie online...";
+            this.el.lblSumQAnswers.textContent = "";
+            this.el.lblSumQLegal.textContent = "--";
+          }
+
+          const mediaRes = await mediaResolver.resolve(mediaName, mediaType);
+          if (reqId !== this._summaryReqId) return;
+
+          if (!mediaRes.exists) {
+            this.el.lblSumQHeader.textContent =
+              `Pytanie ${qr.nr ?? idx + 1} • ID: ${qid} • NIEDOSTĘPNE ONLINE`;
+            this.el.lblSumQHeader.style.color = THEME.redSoft;
+            this.summaryMediaBox.showPlaceholder(
+              `Brak materiału online dla:\n${mediaName}\n\nPytanie nie może zostać wyświetlone.`,
+              `[NIE ZNALEZIONO] ${mediaName}`,
+              THEME.redSoft
+            );
+            this.el.lblSumQText.textContent =
+              "Pytanie nie zostało wyświetlone, ponieważ jego plik multimedialny nie istnieje w bazie online.";
+            this.el.lblSumQAnswers.textContent = "";
+            this.el.lblSumQLegal.textContent = "--";
+            return;
+          }
+
           const statusStr = qr.is_correct ? "POPRAWNIE" : "BŁĘDNIE";
           this.el.lblSumQHeader.textContent =
             `Pytanie ${qr.nr ?? idx + 1} • ID: ${qid} • ${qr.part} (${qr.weight} pkt) • ${statusStr}`;
           this.el.lblSumQHeader.style.color = qr.is_correct ? THEME.greenBright : THEME.redSoft;
 
-          this._refreshSummaryDiffBtn();
           this.el.lblSumQText.textContent = qText;
 
           const uAns = qr.user_answer || "Brak odpowiedzi (0 pkt)";
@@ -3489,7 +4618,7 @@
           this.el.lblSumQAnswers.textContent = ansLines.join("\n");
           this.el.lblSumQLegal.textContent = legal;
 
-          this.summaryMediaBox.load(mediaName, mediaType, true);
+          this.summaryMediaBox.load(mediaName, mediaType, true, mediaRes);
         }
 
         _refreshSummaryDiffBtn() {
@@ -3510,6 +4639,7 @@
         }
 
         _onSummaryBack() {
+          this._summaryReqId++;
           this.summaryMediaBox.stop();
           if (this.summaryOrigin === "results") {
             this.callbacks.onBackToResults();
@@ -3570,7 +4700,7 @@
               const td = document.createElement("td");
               td.textContent = val;
               if (cIdx === 5) {
-                td.style.fontWeight = "700";
+                td.style.fontWeight = "800";
                 td.style.color = ex.passed ? THEME.greenBright : THEME.redSoft;
               }
               tr.appendChild(td);
@@ -3692,7 +4822,6 @@
         }
 
         async init() {
-          // Przywracanie ewentualnych nowszych danych z IndexedDB
           const idbRestored = await this.progressRepo.syncFromIndexedDB();
           if (idbRestored) {
             this.updateNavBadges();
@@ -3709,7 +4838,6 @@
             }
             const text = await resp.text();
             showLoading("Przetwarzanie pytań...", "Budowanie indeksów i kategorii");
-            // Krótki yield do przeglądarki, by pokazać status przed JSON.parse
             await new Promise((r) => setTimeout(r, 20));
             const res = this.dbRepo.parseRawText(text, "baza.txt");
             if (!res.ok) {
@@ -3735,6 +4863,7 @@
           span.textContent = msg;
           span.style.whiteSpace = "pre-wrap";
           const btn = document.createElement("button");
+          btn.type = "button";
           btn.textContent = "Wybierz plik bazy (.txt / .json)";
           btn.className = "btn-yellow btn-sm";
           btn.style.marginTop = "10px";
@@ -3779,6 +4908,7 @@
         }
 
         _onDatabaseLoaded() {
+          mediaResolver.clear();
           this.studyView.setCategories(this.dbRepo.categories);
           this.examView.setCategories(this.dbRepo.categories);
           this.elTopDb.textContent = `Baza: ${this.dbRepo.currentName} (${this.dbRepo.items.length} pytań) | Media: ONLINE`;
@@ -3804,6 +4934,7 @@
           }
 
           if (tabKey !== "all" && tabKey !== "difficult") {
+            this.studyView.cancelPendingLoad();
             this.studyView.mediaBox.stop();
           }
           if (tabKey !== "exam") {
@@ -3824,7 +4955,7 @@
             if (this.studyView.mode !== tabKey || tabKey === "difficult") {
               this.studyView.setMode(tabKey, true);
             } else if (this.studyView.filtered.length > 0) {
-              this.studyView.loadQuestion();
+              this.studyView.loadQuestion("next");
             }
           } else if (tabKey === "progress") {
             this.progressView.refresh();
